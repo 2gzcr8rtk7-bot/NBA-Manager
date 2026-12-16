@@ -20,3 +20,11 @@
 .hcfx:checked+.hcf .hcfr.x{display:flex}.hcfx:checked+.hcf .hcfcut{display:block}
 .hcfmore{display:block;text-align:center;margin:3px 0 6px;font:700 11.5px var(--body);color:#93c5fd;cursor:pointer}
 .hcfmore .b,.hcfx:checked~.hcfmore .a{display:none}.hcfx:checked~.hcfmore .b{display:inline}
+/* HOME: bacheca in alto (Turno / Classifica) */
+.hbach{margin:2px 0 10px}
+.hbach .hmslot{padding-top:2px}
+.hbach .hcf{margin-top:6px}
+.hbach .hmscroll{max-height:330px;overflow-y:auto}
+.drfm em { font-size: 11px; color: rgb(139, 143, 184); font-style: normal; }
+/* bacheca sotto: una sola scheda «Risultati della notte», larga */
+.hmtabs .hmtab:only-child{flex:1 1 auto;max-width:none;white-space:nowrap}

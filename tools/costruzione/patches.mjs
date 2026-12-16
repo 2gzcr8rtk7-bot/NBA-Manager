@@ -36,9 +36,16 @@ export const PATCHES = [
 
   // HOME: al posto della fila di 30 loghi piccoli, le due classifiche Est e Ovest (tocca una squadra per aprirla)
   ['home: classifiche Est e Ovest', '<div class="hmrail" style="--rc:${N<=8?N:Math.ceil(N/2)}">${claEW(st).map(x=>`<button class="hrl" data-cd="team" data-t="${x.t}" style="--tc:${TM[x.t].bg}" aria-label="${TM[x.t].name} ${x.w}-${x.l}">${badgeT(x.t)}<small>${x.w}-${x.l}</small></button>`).join("")}</div>',
-    '${NBAM()?hConf(st):`<div class="hmrail" style="--rc:${N<=8?N:Math.ceil(N/2)}">${claEW(st).map(x=>`<button class="hrl" data-cd="team" data-t="${x.t}" style="--tc:${TM[x.t].bg}" aria-label="${TM[x.t].name} ${x.w}-${x.l}">${badgeT(x.t)}<small>${x.w}-${x.l}</small></button>`).join("")}</div>`}'],
+    '${NBAM()?hBach(st):`<div class="hmrail" style="--rc:${N<=8?N:Math.ceil(N/2)}">${claEW(st).map(x=>`<button class="hrl" data-cd="team" data-t="${x.t}" style="--tc:${TM[x.t].bg}" aria-label="${TM[x.t].name} ${x.w}-${x.l}">${badgeT(x.t)}<small>${x.w}-${x.l}</small></button>`).join("")}</div>`}'],
   ['home: funzione classifiche', 'function vHome(){if(!roseBase())',
     'function hConf(st){const C=G.cfg.conf||{},tab=(c,tit)=>{const L=st.filter(x=>(C[x.t]==="E")===(c==="E"));return`<div class="hcfc"><div class="hcfh"><span>${tit}</span><span>V-P</span></div>${L.map((x,i)=>`${i===8?`<div class="hcfcut"></div>`:""}<button class="hcfr${x.t===ME?" me":""}${i<8?" po":i===8&&false?"":x.t===ME?"":" x"}" data-cd="team" data-t="${x.t}" style="--tc:${TM[x.t].bg}" aria-label="${H(TM[x.t].name)} ${x.w}-${x.l}"><span class="hcfp">${i+1}</span>${badgeT(x.t)}<span class="hcfn">${H(TM[x.t].nick)}</span><span class="hcfwl">${x.w}-${x.l}</span></button>`).join("")}</div>`};return`<input type="checkbox" id="hcfx" class="hcfx" hidden><div class="hcf">${tab("E","Est")}${tab("W","Ovest")}</div><label for="hcfx" class="hcfmore"><span class="a">Classifica completa ▾</span><span class="b">Solo le prime 8 ▴</span></label>`}\nfunction vHome(){if(!roseBase())'],
+
+  // HOME (bacheca in alto): schede Turno (tutte le sfide) e Classifica (Est e Ovest); via la striscia delle sfide con gli infortunati
+  ['home: bacheca Turno/Classifica', 'function hConf(st){',
+    'function hBach(st){const t=BDV.hbt==="c"?"c":"t";let body="";try{body=t==="c"?hConf(st):hTurno()}catch(e){console.error(e);body=`<p class="hmvu">Non disponibile.</p>`}return`<div class="hmcard m all hbach"><div class="hmtabs" role="tablist">${[["t","Turno"],["c","Classifica"]].map(([k,n])=>`<button type="button" class="hmtab${k===t?" on":""}" data-cd="hbt" data-k="${k}" role="tab" aria-selected="${k===t}">${n}</button>`).join("")}</div><div class="hmslot">${body}</div></div>`}\nfunction hConf(st){'],
+  ['home: tasti della bacheca', 'else if(a==="hpg"){BDV.hpg=+d.k;top=false}', 'else if(a==="hpg"){BDV.hpg=+d.k;top=false}\n  else if(a==="hbt"){BDV.hbt=d.k;top=false}'],
+  ['home: via la striscia sfide/infortunati', '<div class="hmqrow hsxf">${hSfide()}</div>', '${NBAM()?"":`<div class="hmqrow hsxf">${hSfide()}</div>`}'],
+  ['home: bacheca sotto solo risultati della notte', 'const st=classifica(),pg=BDV.hpg||0,PGN=["Risultati","Turno","Classifica"]', 'const st=classifica(),pg=NBAM()?0:(BDV.hpg||0),PGN=NBAM()?["Risultati della notte"]:["Risultati","Turno","Classifica"]'],
 
   // parole rimaste sullo schermo
   ['valore Dreamers', /valore Dreamers/g, 'valore base'],
