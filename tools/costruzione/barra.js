@@ -1,5 +1,5 @@
 /* ============ BARRA IN BASSO (Front Office) ============
-   5 tasti con simbolo: Home · Lega · TV · Statistiche · Altro. «Altro» apre un pannello dal basso con tutte le altre voci.
+   6 tasti con simbolo: Home · Lega · TV · Statistiche · Gestione (Centro gestione: Roster, Centro medico, Regolamento) · Altro. «Altro» apre un pannello dal basso con tutte le altre voci.
    I tasti usano gli stessi comandi del gioco (data-cd="tab"/"gmgo"): li gestisce il motore Bleepers. */
 const FO_IC={
  home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h5v-5.5h3v5.5h5V10"/>',
@@ -14,19 +14,19 @@ const FO_IC={
  reg:'<path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M15 3.5V7h3.5M9 11h6M9 14h6M9 17h4"/>',
  trofei:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
  lot:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c3 2.5 3 14.5 0 17M3.5 12h17M6 6.3c3.5 2 8.5 2 12 0M6 17.7c3.5-2 8.5-2 12 0"/>',
+ gest:'<rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3.5 12.5h17M10.5 12.5v1.5h3v-1.5"/>',
  salvi:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>'
 };
 const foSvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${FO_IC[k]}</svg>`;
 const FO_LEGA=["turno","cal","cla","po","dr"];
-function foSel(){const V=window.BDV||{};if(V.open)return"lega";if(V.pl||V.sq)return"";const t=V.tab||"home";return t==="home"?"home":FO_LEGA.includes(t)?"lega":t==="tv"?"tv":t==="stat"?"stat":"altro"}
+function foSel(){const V=window.BDV||{};if(V.open)return"lega";if(V.pl||V.sq)return"";const t=V.tab||"home";return t==="home"?"home":FO_LEGA.includes(t)?"lega":t==="tv"?"tv":t==="stat"?"stat":t==="gest"?"gest":"altro"}
 function foBar(){let b=document.getElementById("fobar");if(!b){b=document.createElement("div");b.id="fobar";b.setAttribute("role","navigation");b.setAttribute("aria-label","Menu principale");document.body.appendChild(b)}
-  const s=foSel(),it=[["home","Home","tab","home"],["lega","Lega","tab","turno"],["tv","Office TV","tab","tv"],["stat","Statistiche","tab","stat"]];
+  const s=foSel(),it=[["home","Home","tab","home"],["lega","Lega","tab","turno"],["tv","Office TV","tab","tv"],["stat","Statistiche","tab","stat"],["gest","Gestione","gmgo","roster"]];
   b.innerHTML=it.map(([k,l,cd,v])=>`<button type="button" class="fob${s===k?" on":""}" data-cd="${cd}" data-k="${v}" aria-label="${l}"${s===k?' aria-current="page"':""}>${foSvg(k)}<small>${l==="Office TV"?"TV":l==="Statistiche"?"Stat":l}</small></button>`).join("")+
    `<button type="button" class="fob${s==="altro"?" on":""}" data-fo="altro" aria-label="Altre sezioni" aria-haspopup="true">${foSvg("altro")}<small>Altro</small></button>`;
   document.body.classList.add("fo-bar")}
 function foAltro(){let p=document.getElementById("fosheet");if(p){p.remove();return}const V=window.BDV||{},t=V.tab,gs=V.gs||"roster";
-  const it=[["merc","Mercato","tab","fa",t==="fa"||t==="merc"],["chat","Chat","tab","chat",t==="chat"],["rosa","Rosa","gmgo","roster",t==="gest"&&gs==="roster"],["med","Centro medico","gmgo","med",t==="gest"&&gs==="med"],
-    ["reg","Regolamento","gmgo","reg",t==="gest"&&gs==="reg"],["trofei","Sala trofei","tab","trofei",t==="trofei"],["lot","Lottery","tab","lot",t==="lot"],["salvi","Salvataggi","tab","salvi",t==="salvi"]];
+  const it=[["merc","Mercato","tab","fa",t==="fa"||t==="merc"],["chat","Chat","tab","chat",t==="chat"],["trofei","Sala trofei","tab","trofei",t==="trofei"],["lot","Lottery","tab","lot",t==="lot"],["salvi","Salvataggi","tab","salvi",t==="salvi"]];
   p=document.createElement("div");p.id="fosheet";p.innerHTML=`<div class="fosb" data-fo="chiudi"></div><div class="fosp" role="menu" aria-label="Altre sezioni"><i class="fosg" aria-hidden="true"></i><div class="fosgr">${it.map(([k,l,cd,v,on])=>`<button type="button" role="menuitem" class="fosi${on?" on":""}" data-cd="${cd}" data-k="${v}">${foSvg(k)}<span>${l}</span></button>`).join("")}</div></div>`;
   document.body.appendChild(p);requestAnimationFrame(()=>p.classList.add("su"))}
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-fo]");if(a){if(a.dataset.fo==="altro")foAltro();else{const p=document.getElementById("fosheet");if(p)p.remove()}return}
