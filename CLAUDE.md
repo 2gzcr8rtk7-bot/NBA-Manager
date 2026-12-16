@@ -5,7 +5,7 @@
 - **Mai dati inventati**: solo dati veri NBA da ESPN (scaricati da `tools/espn_dati.mjs`).
 - **Immagini e file grafici**: quando cambiano, cambia nome o versione (es. `icone/icon-192-v2.png`, `stile.css?v=2`) così il telefono non tiene quelli vecchi.
 - **Pubblicazione**: aumenta sempre `CACHE` in `sw.js` (e i `?v=` in `index.html` e nella lista `BASE` di `sw.js` per i file cambiati).
-- Menu in alto: Home, Lega (sfide del fanta), Office TV (partite NBA e tabellini, `tools/costruzione/officetv.js`), Statistiche, Centro gestione, Sala trofei, Lottery, Salvataggi.
+- Menu: barra in basso (`tools/costruzione/barra.js`) con Home, Lega, TV (Office TV, `officetv.js`), Statistiche e Altro (pannello con Mercato, Chat, Rosa, Centro medico, Regolamento, Sala trofei, Lottery, Salvataggi). Il vecchio menu in alto è nascosto.
 - Il progetto **Dynasty-league** (2gzcr8rtk7-bot/Dynasty-league) **non va mai modificato**: si usa solo in lettura per copiare quello che serve.
 
 ## Cos'è

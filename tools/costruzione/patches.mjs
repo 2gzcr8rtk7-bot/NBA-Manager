@@ -59,6 +59,9 @@ export const PATCHES = [
   ['freccia del valore rispetto a inizio stagione', 'const vDelta0=n=>{try{const a=VAL_MAN[n],', 'const vDelta0=n=>{try{const a=foBaseDR(n),'],
   ['valori come in Dreamers', 'function dVal(n){if(LB_MAN[n]!=null)return LB_MAN[n];', 'function dVal(n){{const z=foValDR(n);if(z!=null)return z}if(LB_MAN[n]!=null)return LB_MAN[n];'],
 
+  // BARRA IN BASSO: i tocchi sulla barra e sul pannello «Altro» valgono come quelli dentro il gioco
+  ['tocchi dalla barra in basso', 'const b=e.target.closest("[data-cd]");if(!b||!b.closest(".bdroom")){', 'const b=e.target.closest("[data-cd]");if(!b||!b.closest(".bdroom,#fobar,#fosheet")){'],
+
   // parole rimaste sullo schermo
   ['valore Dreamers', /valore Dreamers/g, 'valore base'],
   ['valori Dreamers', /([Vv])alori Dreamers/g, '$1alori base'],

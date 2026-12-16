@@ -3,7 +3,7 @@
    Le parti dell'app originale che Front Office non ha (Dreamers, Dynasty TV, valori Dreamers) sono vuote. */
 let cur="bdream",curTeam=null,curPlayer=null;
 const VIEWS={};
-function render(){const m=document.getElementById("main");if(!m)return;const f=VIEWS[cur]||VIEWS.bdream;m.innerHTML=`<div class="view">${f?f():""}</div>`}
+function render(){const m=document.getElementById("main");if(!m)return;const f=VIEWS[cur]||VIEWS.bdream;m.innerHTML=`<div class="view">${f?f():""}</div>`;try{foBar()}catch(e){}}
 /* niente lega Dynasty / Dreamers */
 const ROSTER={},TEAMS={},VALORI={},VALORI_AGG=(typeof VALORI_DR!=="undefined"&&VALORI_DR.agg)||(typeof TV!=="undefined"&&TV.upd||"").slice(0,10),VAL_MAN={},VAL_CR={},TRADES=[],CREDITI={},DEBITI=[],SPECIALI=[],GM_DICH={},GM_OBJ={},GM_GUSTI={},INF_STELLE={},COLDRAFT=null;
 const CY_PESI=(typeof VALORI_DR!=="undefined"&&VALORI_DR.cy)?{k:VALORI_DR.cy}:null;

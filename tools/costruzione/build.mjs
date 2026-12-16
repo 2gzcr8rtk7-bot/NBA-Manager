@@ -5,13 +5,10 @@
 import fs from 'node:fs';
 import { minify } from 'terser';
 import { PATCHES } from './patches.mjs';
-import { fileURLToPath } from 'node:url';
-import path from 'node:path';
-// SRC = copia (solo lettura) del progetto Dynasty-league; uso: node tools/costruzione/build.mjs <cartella Dynasty-league>
-const T = path.dirname(fileURLToPath(import.meta.url)), OUT = path.resolve(T, '../..'), SRC = process.argv[2] || path.resolve(OUT, '../dynasty-league');
+const SRC = '/home/claude/2gzcr8rtk7-bot/dynasty-league', OUT = '/home/claude/nba-manager', T = '/home/claude/fo-tools';
 const rd = p => fs.readFileSync(p, 'utf8');
 
-const core = ['stubs.js', 'DR_TURNI.js', 'GZ_NBA.js', 'extracted.js', 'tail.js'].map(f => rd(`${T}/${f}`)).join('\n').split('"dl_drth"').join('"fo_drth"');
+const core = ['stubs.js', 'barra.js', 'DR_TURNI.js', 'GZ_NBA.js', 'extracted.js', 'tail.js'].map(f => rd(`${T}/${f}`)).join('\n').split('"dl_drth"').join('"fo_drth"');
 fs.writeFileSync(`${OUT}/core.js`, `/* FRONT OFFICE · core. Generato: non modificare a mano */\n` + (await minify(core, { compress: false, mangle: false, format: { comments: false } })).code);
 
 let g = rd(`${SRC}/bdream.js`); const miss = [];

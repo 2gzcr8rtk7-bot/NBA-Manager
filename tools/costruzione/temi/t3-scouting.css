@@ -1,0 +1,60 @@
+/* TEMA 3 · SCOUTING REPORT — carta chiara e inchiostro, numeri da macchina da scrivere, timbri rossi: le schede degli osservatori */
+:root,html body .drroom,html body .cdroom,html body .bdroom{--bg:#efe9dc;--panel:#fbf8f1;--panel2:#f4efe3;--pn1:#fbf8f1;--pn2:#f4efe3;--hd1:#16181d;--hd2:#16181d;--line:#d8cfbd;--muted:#6f6858;--fg:#16181d;
+  --red:#c8102e;--red2:#e01e3c;--onred:#fff;--gold:#c8102e;--display:"Oswald","Barlow Condensed",sans-serif;--body:"Inter",system-ui,sans-serif;--topc:#16181d;
+  --hnbg:#fbf8f1;--hnbd:#d8cfbd;--hnfg:#16181d;--hnh:#c8102e;--hns:#c8102e;--hnmu:#6f6858;--hnsub:#6f6858;--hnem:#16181d}
+html,body{background:#efe9dc!important}
+body{background:repeating-linear-gradient(0deg,rgba(0,0,0,.018) 0 1px,transparent 1px 26px),#efe9dc!important;color:#16181d}
+main,.view,.cdroom{color:#16181d!important}
+header{background:#16181d!important;border-bottom:4px solid #c8102e!important;box-shadow:none!important}
+header::after{display:none!important}
+.brand,.drlogo{font-family:Oswald!important;font-style:normal!important;font-weight:700!important;letter-spacing:.08em!important;color:#fff}
+.cdnav{background:rgba(239,233,220,.95)!important;border-bottom:1px solid #d8cfbd}
+.cdnav button{background:#e4dcc9!important;border:1px solid #cfc4ad!important;border-bottom:0!important;border-radius:8px 8px 0 0!important;transform:none!important;font-family:Oswald!important;font-style:normal!important;font-weight:500!important;letter-spacing:.08em!important;color:#4a4537!important;box-shadow:none!important}
+.cdnav button>span{transform:none!important}
+.cdnav button[aria-pressed="true"]{background:#fbf8f1!important;color:#c8102e!important;border-color:#cfc4ad!important}
+h2 .t{background:transparent!important;color:#c8102e!important;border:2px solid #c8102e;border-radius:4px;transform:rotate(-2deg)!important;font-family:Oswald!important;font-style:normal!important;letter-spacing:.14em!important}
+h2 .t>span{transform:none!important}
+h2 em{color:#6f6858!important}
+.drplh,h4.drplh{font-family:Oswald!important;font-style:normal!important;font-weight:600!important;letter-spacing:.1em!important;color:#16181d!important;border-left:4px solid #c8102e!important}
+.drplh span{color:#6f6858!important}
+.hmcard,.hcfc,.otvme,.otvg,.otvsc{background:#fbf8f1!important;border:1px solid #d8cfbd!important;border-radius:6px!important;box-shadow:0 2px 0 #e2d9c6,0 8px 18px rgba(60,45,20,.08)!important;color:#16181d!important}
+.hmtabs{background:#efe9dc!important;border-radius:6px!important}
+.hmtab{color:#6f6858!important;font-family:Oswald!important;font-style:normal!important;letter-spacing:.1em!important}
+.hmtab.on{background:#16181d!important;color:#fff!important;box-shadow:none!important}
+.cdbtn,.cdcta button,.bdsqb button[data-uf=nbio]{background:#c8102e!important;border-radius:4px!important;font-family:Oswald!important;font-style:normal!important;letter-spacing:.12em!important;box-shadow:none!important}
+.htnv{background:#fbf8f1!important;box-shadow:0 6px 8px -6px rgba(0,0,0,.15)!important}
+.htnv b,.otvnav b{color:#c8102e!important;font-family:Oswald!important;font-style:normal!important}
+.htnv,.htnv span,.otvnav small{color:#6f6858!important}
+.htr{background:transparent!important;border-bottom:1px dashed #d8cfbd!important;border-radius:0!important;color:#16181d!important}
+.htn,.hcfn,.otvt b,.otvmn,.bdvn b{color:#16181d!important}
+.hts,.hcfwl,.hcfp,.otvs b,.bdvv b,.otvbr span{font-family:Plex!important;font-style:normal!important;color:#16181d!important;font-weight:700!important}
+.hts.w,.otvs b.w{color:#c8102e!important}.hts.l{color:#8a8270!important}
+.htr.me,.hcfr.me{background:#fff3c4!important;box-shadow:inset 0 0 0 1px #d4a72c!important}
+.hcfh{color:#16181d!important;border-bottom-color:#c8102e!important;font-family:Oswald!important;font-style:normal!important}
+.hcfh span:last-child,.hcfr.po .hcfp{color:#c8102e!important}
+.hcfr{color:#16181d!important}.hcfcut{border-top-color:#c8102e!important}
+.bdvr{background:#fbf8f1!important;border:1px solid #e2d9c6!important;border-radius:4px!important;color:#16181d!important}
+.bdvr small,.bdvn small{color:#6f6858!important}
+.bdvv.pt b{color:#4a5a78!important}
+.cdhbar .hsrch,.bdhq,#bdclq{background:#fbf8f1!important;border:1px solid #d8cfbd!important;color:#16181d!important}
+.hsrch input{color:#16181d!important}
+.hdrm,.bdtb{background:#2a2d34!important;border:0!important;box-shadow:none!important}
+.note,.hmvu,.cdnote{color:#6f6858!important}
+.cdnews,.cdnews *{color:#16181d!important}
+
+/* stanza del gioco e sua barra in alto */
+html body .drroom.cdroom.bdroom{background:repeating-linear-gradient(0deg,rgba(0,0,0,.02) 0 1px,transparent 1px 26px),#efe9dc!important;color:var(--fg)!important}
+html body.dreamfs,html.dreamfs{background:var(--bg)!important}
+html body .cdroom.bdroom>.bdtop{background:#16181d!important;border-bottom:4px solid #c8102e!important;margin:0 -16px!important;width:calc(100% + 32px)!important;padding-left:16px!important;padding-right:16px!important}
+.bdtopb b{font-family:Oswald!important;font-style:normal!important;font-weight:700!important;letter-spacing:.1em!important;color:#fff!important}
+
+/* ritocchi */
+.bdtk{background:#16181d!important;border:0!important;border-radius:4px!important}.bdtkl{background:#c8102e!important;font-family:Oswald!important;font-style:normal!important}
+.gback{font-family:Oswald!important;font-style:normal!important;letter-spacing:.12em!important;color:#c8102e!important}
+.drtabs button{font-family:Oswald!important;font-style:normal!important;letter-spacing:.1em!important;border-radius:4px!important;background:#fbf8f1!important;border:1px solid #d8cfbd!important;color:#16181d!important;box-shadow:none!important}
+.drtabs button[aria-pressed="true"]{background:#16181d!important;color:#fff!important;border-color:#16181d!important}
+.drhd .drlogo{background:none!important;-webkit-text-fill-color:#16181d!important;color:#16181d!important}
+.hsrch input{border:0!important;background:transparent!important;outline:0}
+.drhd small{color:#6f6858!important}
+
+html body .drroom .drhd .drlogo,html body .drroom .drhd .drlogo *{background:none!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#16181d!important;color:#16181d!important;filter:none!important;text-shadow:none!important}

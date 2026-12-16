@@ -1,0 +1,44 @@
+/* TEMA 2 · ARENA — blu notte e arancione pallone, linee del campo sullo sfondo, scritte grandi da palazzetto */
+:root,html body .drroom,html body .cdroom,html body .bdroom{--bg:#06101f;--panel:#0b1a30;--panel2:#10233f;--pn1:#0f2442;--pn2:#0a1628;--hd1:#0a1a33;--hd2:#071226;--line:#1b3358;--muted:#8fa3c2;--fg:#f2f6ff;
+  --red:#f26b1d;--red2:#ff8a3d;--onred:#fff;--gold:#ffb347;--display:"Bebas","Barlow Condensed",sans-serif;--topc:#0a1a33;
+  --hnbg:linear-gradient(160deg,#0f2442,#0a1628);--hnbd:#1b3358;--hnh:#ffb347;--hns:#ff8a3d}
+html,body{background:#06101f!important}
+body{background:
+  radial-gradient(circle at 50% 120px,transparent 0 118px,rgba(255,255,255,.05) 119px 121px,transparent 122px),
+  linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.04) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),
+  radial-gradient(90% 50% at 50% 0%,#12305a 0%,#06101f 70%)!important;background-attachment:fixed!important}
+header{background:linear-gradient(180deg,#0d2241,#081631)!important;border-bottom:3px solid #f26b1d!important}
+header::after{background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 22px)!important}
+.brand,.drlogo{font-family:Bebas!important;font-style:normal!important;font-weight:400!important;font-size:34px!important;letter-spacing:.06em!important}
+.cdnav{background:rgba(6,16,31,.9)!important}
+.cdnav button{font-family:Bebas!important;font-style:normal!important;font-weight:400!important;font-size:19px!important;letter-spacing:.06em!important;background:#0c1d36!important;border:1px solid #1b3358!important;border-radius:999px!important;transform:none!important;color:#cfdcf2!important}
+.cdnav button>span{transform:none!important}
+.cdnav button[aria-pressed="true"]{background:linear-gradient(180deg,#ff8a3d,#e5560c)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 4px 16px rgba(242,107,29,.5)!important}
+h2 .t{background:linear-gradient(180deg,#ff8a3d,#e5560c)!important;font-family:Bebas!important;font-style:normal!important;font-weight:400!important;font-size:24px!important;letter-spacing:.06em!important;border-radius:6px;transform:none!important}
+h2 .t>span{transform:none!important}
+.drplh,h4.drplh{font-family:Bebas!important;font-style:normal!important;font-weight:400!important;font-size:24px!important;letter-spacing:.05em!important;color:#fff!important;border-left:4px solid #f26b1d!important}
+.hmcard{border-radius:16px!important;border:1px solid #1b3358!important;box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)!important}
+.hmtab{font-family:Bebas!important;font-style:normal!important;font-weight:400!important;font-size:18px!important;letter-spacing:.06em!important}
+.hmtab.on{background:linear-gradient(180deg,#ff8a3d,#e5560c)!important;box-shadow:0 4px 14px rgba(242,107,29,.45)!important}
+.cdbtn,.cdcta button,.bdsqb button[data-uf=nbio]{background:linear-gradient(180deg,#ff8a3d,#e5560c)!important;border-radius:999px!important;font-family:Bebas!important;font-style:normal!important;font-weight:400!important;font-size:20px!important;letter-spacing:.06em!important;box-shadow:0 6px 18px rgba(242,107,29,.4)!important}
+.htnv b,.otvnav b{font-family:Bebas!important;font-style:normal!important;font-size:20px!important;color:#ffb347!important}
+.hts,.otvs b,.hcfwl,.bdvv b,.htnv b{font-family:Bebas!important;font-style:normal!important;font-weight:400!important;letter-spacing:.03em}
+.hts{font-size:19px!important}.hts.w,.otvs b.w,.bdvv b{color:#ffb347!important}.bdvv.pt b{color:#9cc6ff!important}
+.htr.me,.hcfr.me{box-shadow:inset 0 0 0 1.5px #ff8a3d!important;background:rgba(242,107,29,.1)!important}
+.hcfh{border-bottom-color:#f26b1d!important;font-family:Bebas!important;font-style:normal!important;font-size:16px!important}
+.hcfr.po .hcfp{color:#ffb347!important}
+.hdrm,.bdtb{background:#0f2442!important;border:1px solid #1b3358!important;border-radius:50%!important}
+
+/* stanza del gioco e sua barra in alto */
+html body .drroom.cdroom.bdroom{background:radial-gradient(circle at 50% 210px,transparent 0 118px,rgba(255,255,255,.05) 119px 121px,transparent 122px),linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.04) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),radial-gradient(90% 50% at 50% 0%,#12305a 0%,#06101f 70%) #06101f!important;color:var(--fg)!important}
+html body.dreamfs,html.dreamfs{background:var(--bg)!important}
+html body .cdroom.bdroom>.bdtop{background:linear-gradient(180deg,#0d2241,#081631)!important;border-bottom:3px solid #f26b1d!important;margin:0 -16px!important;width:calc(100% + 32px)!important;padding-left:16px!important;padding-right:16px!important}
+.bdtopb b{font-family:Bebas!important;font-style:normal!important;font-weight:400!important;font-size:34px!important;letter-spacing:.06em!important}
+
+/* ritocchi */
+.htnv{background:#0f2442!important}
+.bdtk{background:#0b1a30!important;border:1px solid #1b3358!important;border-radius:999px!important}.bdtkl{background:linear-gradient(180deg,#ff8a3d,#e5560c)!important;font-family:Bebas!important;font-style:normal!important;font-size:15px!important}
+.gback{font-family:Bebas!important;font-style:normal!important;font-size:20px!important;letter-spacing:.05em!important;color:#ff8a3d!important}
+.drtabs button{font-family:Bebas!important;font-style:normal!important;font-weight:400!important;font-size:19px!important;letter-spacing:.05em!important;border-radius:999px!important;background:#0c1d36!important;border:1px solid #1b3358!important;color:#cfdcf2!important;box-shadow:none!important}
+.drtabs button[aria-pressed="true"]{background:linear-gradient(180deg,#ff8a3d,#e5560c)!important;color:#fff!important;border-color:transparent!important}
+.drhd .drlogo{font-size:48px!important}
