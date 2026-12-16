@@ -24,7 +24,7 @@ function foBar(){let b=document.getElementById("fobar");if(!b){b=document.create
   const s=foSel(),it=[["home","Home","tab","home"],["lega","Lega","tab","turno"],["tv","Office TV","tab","tv"],["stat","Statistiche","tab","stat"],["gest","Gestione","gmgo","roster"]];
   b.innerHTML=it.map(([k,l,cd,v])=>`<button type="button" class="fob${s===k?" on":""}" data-cd="${cd}" data-k="${v}" aria-label="${l}"${s===k?' aria-current="page"':""}>${foSvg(k)}<small>${l==="Office TV"?"TV":l==="Statistiche"?"Stat":l}</small></button>`).join("")+
    `<button type="button" class="fob${s==="altro"?" on":""}" data-fo="altro" aria-label="Altre sezioni" aria-haspopup="true">${foSvg("altro")}<small>Altro</small></button>`;
-  document.body.classList.add("fo-bar")}
+  document.body.classList.add("fo-bar");requestAnimationFrame(()=>{try{foFitBach()}catch(e){}})}
 function foAltro(){let p=document.getElementById("fosheet");if(p){p.remove();return}const V=window.BDV||{},t=V.tab,gs=V.gs||"roster";
   const it=[["merc","Mercato","tab","fa",t==="fa"||t==="merc"],["chat","Chat","tab","chat",t==="chat"],["trofei","Sala trofei","tab","trofei",t==="trofei"],["lot","Lottery","tab","lot",t==="lot"],["salvi","Salvataggi","tab","salvi",t==="salvi"]];
   p=document.createElement("div");p.id="fosheet";p.innerHTML=`<div class="fosb" data-fo="chiudi"></div><div class="fosp" role="menu" aria-label="Altre sezioni"><i class="fosg" aria-hidden="true"></i><div class="fosgr">${it.map(([k,l,cd,v,on])=>`<button type="button" role="menuitem" class="fosi${on?" on":""}" data-cd="${cd}" data-k="${v}">${foSvg(k)}<span>${l}</span></button>`).join("")}</div></div>`;
@@ -32,3 +32,6 @@ function foAltro(){let p=document.getElementById("fosheet");if(p){p.remove();ret
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-fo]");if(a){if(a.dataset.fo==="altro")foAltro();else{const p=document.getElementById("fosheet");if(p)p.remove()}return}
   if(e.target.closest&&e.target.closest("#fosheet [data-cd]")){setTimeout(()=>{const p=document.getElementById("fosheet");if(p)p.remove();scrollTo(0,0)},0)}
   else if(e.target.closest&&e.target.closest("#fobar [data-cd]"))setTimeout(()=>scrollTo(0,0),0)});
+/* bacheca della Home: alta quanto lo schermo libero (finisce appena sopra la barra in basso, su qualsiasi iPhone) */
+function foFitBach(){const h=document.querySelector(".hbs"),bar=document.getElementById("fobar");if(!h)return;const top=h.getBoundingClientRect().top+scrollY,bh=bar?bar.offsetHeight:0;h.style.setProperty("height",Math.max(360,Math.round(innerHeight-top-bh-22))+"px","important")}
+addEventListener("resize",()=>{try{foFitBach()}catch(e){}});

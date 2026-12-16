@@ -60,3 +60,6 @@ html body .drroom .nkord{zoom:.86}
 body.fo-bar main{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))!important}
 html body .effbig span{font-size:20px!important}
 html body .effbig i{width:24px!important;height:24px!important;line-height:22px!important}
+/* spazio per la barra di stato dell'iPhone (app aperta dalla schermata Home): una volta sola, nella barra in alto */
+html:root{padding-top:0!important}
+html body .drroom.bdroom,html body.dreamfs .drroom.bdroom,html body .cdroom.bdroom{padding-top:0!important}

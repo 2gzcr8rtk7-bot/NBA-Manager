@@ -2344,3 +2344,50 @@ html body .drroom .nkord{zoom:.86}
 body.fo-bar main{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))!important}
 html body .effbig span{font-size:20px!important}
 html body .effbig i{width:24px!important;height:24px!important;line-height:22px!important}
+/* spazio per la barra di stato dell'iPhone (app aperta dalla schermata Home): una volta sola, nella barra in alto */
+html:root{padding-top:0!important}
+html body .drroom.bdroom,html body.dreamfs .drroom.bdroom,html body .cdroom.bdroom{padding-top:0!important}
+
+/* ===== HOME MODERNA (bacheca Classifica / Turno / Risultati) — più grande, riempie lo schermo ===== */
+html body .hbach{margin:4px 0 12px!important;padding:8px 8px 10px!important;border-radius:22px!important;background:linear-gradient(180deg,#17245a 0%,#0e1740 55%,#0b1334 100%)!important;border:1px solid rgba(255,255,255,.08)!important;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)!important}
+html body .hbach .hmtabs{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:3px!important;padding:3px!important;margin:0 0 8px!important;border-radius:14px!important;background:rgba(0,0,0,.32)!important;border:0!important}
+html body .hbach .hmtab{height:34px!important;border-radius:11px!important;font:700 13px/1 var(--body,"Barlow",sans-serif)!important;font-style:normal!important;letter-spacing:.07em!important;text-transform:uppercase!important;color:#9aa6c7!important;background:transparent!important;box-shadow:none!important}
+html body .hbach .hmtab.on{color:#fff!important;background:linear-gradient(180deg,#ff3b5c,#d10f3a)!important;box-shadow:0 4px 14px rgba(225,29,72,.35)!important}
+html body .hbs{height:max(430px,calc(100dvh - 318px - env(safe-area-inset-bottom,0px)))!important;max-height:none!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+/* classifica */
+html body .hbs .hcf{gap:8px!important;margin:0!important}
+html body .hbs .hcfc{background:rgba(255,255,255,.035)!important;border:0!important;border-radius:16px!important;padding:6px 6px 8px!important}
+html body .hbs .hcfh{font:800 15px/1 var(--display)!important;font-style:normal!important;letter-spacing:.08em!important;padding:4px 6px 7px!important;margin-bottom:4px!important;border-bottom:2px solid #ff3b5c!important}
+html body .hbs .hcfh span:last-child{font:700 10.5px/1 var(--body,"Barlow",sans-serif)!important;color:#8e98b8!important}
+html body .hbs .hcfr{height:28px!important;gap:6px!important;padding:0 6px!important;border-radius:9px!important;font:600 14px/1 var(--body,"Barlow",sans-serif)!important}
+html body .hbs .hcfr .badge{width:19px!important;height:19px!important;min-width:19px!important;flex:0 0 19px!important}
+html body .hbs .hcfp{width:16px!important;flex:0 0 16px!important;font:800 13px/1 var(--display)!important;font-style:normal!important}
+html body .hbs .hcfwl{font:800 15px/1 var(--display)!important;font-style:normal!important}
+html body .hbs .hcfr.me{background:rgba(252,211,77,.13)!important;box-shadow:inset 0 0 0 1.5px #fcd34d!important}
+html body .hbs .hcfcut{margin:4px 6px!important;border-top:1px dashed rgba(252,211,77,.4)!important}
+/* turno */
+html body .hbs .htnv{position:sticky;top:0;z-index:2;background:#121c47!important;padding:4px 2px 8px!important;font:600 12px/1.2 var(--body,"Barlow",sans-serif)!important}
+html body .hbs .htnv b{font:800 16px/1 var(--display)!important;font-style:normal!important;letter-spacing:.05em!important}
+html body .hbs .htnv .hmar{width:34px!important;height:30px!important;border-radius:10px!important}
+html body .hbs .htl{gap:4px!important}
+html body .hbs .htr{height:40px!important;border-radius:12px!important;padding:0 10px!important;font:600 14px/1 var(--body,"Barlow",sans-serif)!important;grid-template-columns:minmax(0,1fr) 52px 10px 52px minmax(0,1fr)!important;background:rgba(255,255,255,.04)!important}
+html body .hbs .htr:nth-child(even){background:rgba(255,255,255,.065)!important}
+html body .hbs .htt .badge{width:22px!important;height:22px!important;min-width:22px!important;flex:0 0 22px!important}
+html body .hbs .hts{font:800 17px/1 var(--display)!important;font-style:normal!important}
+/* risultati della notte */
+.hnf{display:flex;gap:6px;margin:0 0 6px}
+.hnf button{display:flex;align-items:center;gap:5px;height:28px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:transparent;color:#cbd5e1;font:700 12px/1 var(--body,"Barlow",sans-serif);cursor:pointer}
+.hnf button.on{background:#fff;color:#0b1334;border-color:#fff}
+.hnf .badge{width:16px;height:16px;min-width:16px;font-size:0;border:0;box-shadow:none}
+.hnl{display:flex;flex-direction:column}
+.hnr{display:grid;grid-template-columns:24px minmax(0,1fr) auto;column-gap:9px;row-gap:5px;align-items:center;width:100%;padding:9px 6px;border:0;border-bottom:1px solid rgba(255,255,255,.06);background:transparent;color:#e2e8f0;text-align:left;cursor:pointer;font:inherit}
+.hnr.me{background:rgba(252,211,77,.07);border-radius:12px}
+.hno .badge{width:24px;height:24px;min-width:24px;font-size:0;border:0;box-shadow:none}
+.hnm{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hnm b{font:700 15px/1.1 var(--body,"Barlow",sans-serif);color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hnm small{font:500 11.5px/1.2 var(--body,"Barlow",sans-serif);color:#8e98b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hnp{display:flex;align-items:center;gap:4px}.hnp small{font-size:10px;color:#8e98b8;text-transform:uppercase}
+.hns{grid-column:2/4;display:flex;flex-wrap:wrap;gap:4px 10px;font:800 14px/1 var(--display);font-style:normal;color:#e2e8f0;font-variant-numeric:tabular-nums}
+.hns i{font:600 10.5px/1 var(--body,"Barlow",sans-serif);font-style:normal;color:#8e98b8;margin-left:2px;text-transform:uppercase}
+.hns .dd{color:#4ade80}.hns .neg{color:#f87171}
+.hnr.nb{padding:7px 6px}
