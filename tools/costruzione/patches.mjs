@@ -34,6 +34,12 @@ export const PATCHES = [
   // via gli strumenti dell'app originale (College, Efficienza Cup, Trend, Comparatore) che Front Office non ha
   ['via gli strumenti esterni nelle Statistiche', 'function statTools(){return`', 'function statTools(){return"";return`'],
 
+  // HOME: al posto della fila di 30 loghi piccoli, le due classifiche Est e Ovest (tocca una squadra per aprirla)
+  ['home: classifiche Est e Ovest', '<div class="hmrail" style="--rc:${N<=8?N:Math.ceil(N/2)}">${claEW(st).map(x=>`<button class="hrl" data-cd="team" data-t="${x.t}" style="--tc:${TM[x.t].bg}" aria-label="${TM[x.t].name} ${x.w}-${x.l}">${badgeT(x.t)}<small>${x.w}-${x.l}</small></button>`).join("")}</div>',
+    '${NBAM()?hConf(st):`<div class="hmrail" style="--rc:${N<=8?N:Math.ceil(N/2)}">${claEW(st).map(x=>`<button class="hrl" data-cd="team" data-t="${x.t}" style="--tc:${TM[x.t].bg}" aria-label="${TM[x.t].name} ${x.w}-${x.l}">${badgeT(x.t)}<small>${x.w}-${x.l}</small></button>`).join("")}</div>`}'],
+  ['home: funzione classifiche', 'function vHome(){if(!roseBase())',
+    'function hConf(st){const C=G.cfg.conf||{},tab=(c,tit)=>{const L=st.filter(x=>(C[x.t]==="E")===(c==="E"));return`<div class="hcfc"><div class="hcfh"><span>${tit}</span><span>V-P</span></div>${L.map((x,i)=>`${i===8?`<div class="hcfcut"></div>`:""}<button class="hcfr${x.t===ME?" me":""}${i<8?" po":""}" data-cd="team" data-t="${x.t}" style="--tc:${TM[x.t].bg}" aria-label="${H(TM[x.t].name)} ${x.w}-${x.l}"><span class="hcfp">${i+1}</span>${badgeT(x.t)}<span class="hcfn">${H(TM[x.t].nick)}</span><span class="hcfwl">${x.w}-${x.l}</span></button>`).join("")}</div>`};return`<div class="hcf">${tab("E","Est")}${tab("W","Ovest")}</div><p class="hcfnote">Le prime 8 di ogni conference vanno ai playoff. Tocca una squadra per aprirla.</p>`}\nfunction vHome(){if(!roseBase())'],
+
   // parole rimaste sullo schermo
   ['valore Dreamers', /valore Dreamers/g, 'valore base'],
   ['valori Dreamers', /([Vv])alori Dreamers/g, '$1alori base'],
