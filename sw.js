@@ -2,8 +2,8 @@
    CACHE: a ogni pubblicazione aumenta il numero, così i telefoni prendono i file nuovi.
    - Dati NBA (dati/*.js): prima la rete (si aggiornano ogni notte), se non c'è rete la copia salvata.
    - Tutto il resto: la copia salvata, aggiornata in sottofondo. */
-const CACHE = "front-office-v3";
-const BASE = ["./", "index.html", "stile.css?v=3", "core.js?v=3", "gioco.js?v=3", "dati/stagione.js?v=1", "dati/giocatori.js?v=1", "dati/valori.js?v=1",
+const CACHE = "front-office-v4";
+const BASE = ["./", "index.html", "stile.css?v=4", "core.js?v=4", "gioco.js?v=4", "dati/stagione.js?v=1", "dati/giocatori.js?v=1", "dati/valori.js?v=1",
   "manifest.webmanifest", "icone/icon-180-v1.png", "icone/icon-192-v1.png", "icone/icon-512-v1.png",
   "font/barlow-latin-400-normal.woff2", "font/barlow-latin-600-normal.woff2", "font/barlow-latin-700-normal.woff2",
   "font/barlow-condensed-latin-800-italic.woff2", "font/barlow-condensed-latin-700-normal.woff2"];

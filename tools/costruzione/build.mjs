@@ -27,5 +27,5 @@ const ff = [['Barlow', 400, 'normal', 'barlow-latin-400-normal'], ['Barlow', 500
   .map(([f, w, s, n]) => `@font-face{font-family:"${f}";font-style:${s};font-weight:${w};font-display:swap;src:url(font/${n}.woff2) format("woff2")}`).join('\n');
 let css = rd(`${T}/purged.css`).replace(/\/\* sheet \d+ [^*]*\*\/\n/g, '');
 // il CSS del gioco lo inserisce già gioco.js (bdcss): lo togliamo dal file per non averlo due volte
-fs.writeFileSync(`${OUT}/stile.css`, ff + '\n' + rd(`${T}/extra.css`) + '\n' + css + '\n' + rd(`${T}/compatto.css`) + '\n' + rd(`${T}/home.css`));
+fs.writeFileSync(`${OUT}/stile.css`, ff + '\n' + rd(`${T}/extra.css`) + '\n' + css + '\n' + rd(`${T}/compatto.css`) + '\n' + rd(`${T}/home.css`) + '\n' + rd(`${T}/nero.css`));
 console.log('core.js', fs.statSync(`${OUT}/core.js`).size, '· gioco.js', fs.statSync(`${OUT}/gioco.js`).size, '· stile.css', fs.statSync(`${OUT}/stile.css`).size);

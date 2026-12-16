@@ -15,3 +15,12 @@ function hNotteC(){const D=notti();if(!D.length)return`<p class="hmvu">Nessuna p
     return`<button type="button" class="hnr nb${x.t===ME?" me":""}" data-cd="pl" data-n="${H(x.n)}"><span class="hno">${own}</span><span class="hnm"><b>${H(x.n)}</b><small>${sub}</small></span><span class="hnp">${x.st==="S"&&x.o&&x.o.avg!=null?`<small>media</small>${pdkBx(x.o.avg)}`:pdkBx(null)}</span></button>`};
   return`${nav}${filt}<div class="hnl">${L.length?L.map(row).join(""):`<p class="hmvu">Nessun giocatore delle rose in campo questa notte.</p>`}</div>`}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-fohso]");if(!b||cur!=="bdream")return;BDV.hso=ME;const y=scrollY;render();scrollTo(0,y)});
+
+/* CLASSIFICA della Home in stile tabella (come l'app NBA): V, P, %, distacco, serie; linea tratteggiata dopo l'8ª (playoff) */
+function hStand(st){const C=G.cfg.conf||{};
+  const pc=x=>{const n=x.w+x.l;if(!n)return".000";const v=x.w/n;return v>=1?"1.000":"."+String(Math.round(v*1000)).padStart(3,"0")};
+  const sr=f=>{if(!f||!f.length)return["–",""];const u=f[f.length-1];let n=0;for(let i=f.length-1;i>=0&&f[i]===u;i--)n++;return[u+n,u==="V"?"v":"p"]};
+  const tab=(c,tit)=>{const L=st.filter(x=>(C[x.t]==="E")===(c==="E")),T=L[0]||{w:0,l:0};
+    return`<div class="hst"><div class="hstr hd"><span class="hstt">${tit}</span><span>V</span><span>P</span><span>%</span><span>DIST</span><span>SERIE</span></div>${L.map((x,i)=>{const gb=((T.w-x.w)+(x.l-T.l))/2,[s,sc]=sr(x.f);
+      return`<button type="button" class="hstr${x.t===ME?" me":""}${i===7?" cut":""}" data-cd="team" data-t="${x.t}" aria-label="${i+1}. ${H(TM[x.t].name)}, ${x.w} vinte ${x.l} perse"><span class="hstt"><i>${i+1}</i>${badgeT(x.t)}<b>${H(x.t)}</b></span><span>${x.w}</span><span>${x.l}</span><span>${pc(x)}</span><span>${i===0||gb===0?"--":String(gb).replace(/^0\./,".")}</span><span class="${sc}">${s}</span></button>`}).join("")}</div>`};
+  return`<div class="hsts">${tab("E","EST")}${tab("W","OVEST")}<p class="hstn">Le prime 8 di ogni conference vanno ai playoff (sopra la linea tratteggiata). DIST = partite di distacco dalla prima, SERIE = vittorie (V) o sconfitte (P) di fila.</p></div>`}

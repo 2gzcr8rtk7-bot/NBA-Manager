@@ -33,5 +33,5 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
   if(e.target.closest&&e.target.closest("#fosheet [data-cd]")){setTimeout(()=>{const p=document.getElementById("fosheet");if(p)p.remove();scrollTo(0,0)},0)}
   else if(e.target.closest&&e.target.closest("#fobar [data-cd]"))setTimeout(()=>scrollTo(0,0),0)});
 /* bacheca della Home: alta quanto lo schermo libero (finisce appena sopra la barra in basso, su qualsiasi iPhone) */
-function foFitBach(){const h=document.querySelector(".hbs"),bar=document.getElementById("fobar");if(!h)return;const top=h.getBoundingClientRect().top+scrollY,bh=bar?bar.offsetHeight:0;h.style.setProperty("height",Math.max(360,Math.round(innerHeight-top-bh-22))+"px","important")}
+function foFitBach(){const h=document.querySelector(".hbs"),bar=document.getElementById("fobar");if(!h)return;const top=h.getBoundingClientRect().top+scrollY,bh=bar?Math.max(0,innerHeight-bar.getBoundingClientRect().top):0;h.style.setProperty("height",Math.max(360,Math.round(innerHeight-top-bh-22))+"px","important")}
 addEventListener("resize",()=>{try{foFitBach()}catch(e){}});

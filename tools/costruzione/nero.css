@@ -1,0 +1,79 @@
+/* ===== STILE "NERO" (Front Office v4): sfondo nero, schede grigio scuro, titoli condensati dritti, barra a pillola ===== */
+html:root{--bg:#000;--panel:#16181d;--panel2:#1c1f26;--line:#2a2e37;--fg:#fff;--muted:#9a9ea8;--red:#2f80ed;--red2:#5aa9f8;--accent:#5aa9f8;--gold:#f5b400;--glow:#000;--hd1:#000;--hd2:#000;--pn1:#1c1f26;--pn2:#16181d;--win:#4cd964;--loss:#ff5a4f}
+html body,html body.dreamfs,html body .drroom,html body .cdroom,html body .bdroom,html body .drroom[data-th]{background:#000!important}
+html body .drroom :is(h1,h2,h3,h4,h5,b,strong,em,i,span,button,div,small,p,label){font-style:normal!important}
+/* barra in alto */
+html body .bdtop{background:#000!important;border:0!important;box-shadow:none!important}
+html body .bdtopb b{font:800 26px/1 var(--display)!important;letter-spacing:.01em!important;text-transform:uppercase!important;color:#fff!important}
+html body .bdtopr .bdtb{background:#1c1f26!important;border:0!important;border-radius:50%!important;box-shadow:none!important;width:40px!important;height:40px!important}
+/* bacheca Home: niente riquadro, schede sottolineate come l'app NBA */
+html body .hbach{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;margin:2px -4px 8px!important}
+html body .hbach .hmtabs{display:flex!important;gap:26px!important;padding:0 6px!important;margin:0 0 0!important;background:transparent!important;border-radius:0!important;border-bottom:1px solid #1f2229!important}
+html body .hbach .hmtab{flex:0 0 auto!important;height:40px!important;padding:0 2px!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#8b8f98!important;font:700 19px/1 var(--body)!important;letter-spacing:0!important;text-transform:none!important;border-bottom:3px solid transparent!important}
+html body .hbach .hmtab.on{color:#fff!important;background:transparent!important;box-shadow:none!important;border-bottom-color:var(--gold)!important}
+html body .hbs{border-radius:0!important}
+/* tabella classifica */
+.hsts{display:flex;flex-direction:column}
+.hst{margin:0 0 10px}
+.hstr{display:grid;grid-template-columns:minmax(0,1fr) 28px 28px 46px 38px 46px;align-items:center;width:100%;height:46px;padding:0 8px 0 0;border:0;border-bottom:1px solid #2a2e37;background:#16181d;color:#fff;font:500 16px/1 var(--body);text-align:center;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hstr.hd{height:36px;background:#000;font:700 13px/1 var(--body);letter-spacing:.03em;color:#fff;cursor:default;border-bottom:1px solid #2a2e37}
+.hstr .hstt{display:flex;align-items:center;gap:8px;height:100%;padding-left:6px;border-right:1px solid #2a2e37;text-align:left;min-width:0}
+.hstr.hd .hstt{padding-left:10px;font-size:14px}
+.hstt i{width:22px;flex:0 0 22px;text-align:right;font:700 16px/1 var(--body);color:#fff}
+.hstt .badge{width:26px!important;height:26px!important;min-width:26px!important;flex:0 0 26px;font-size:0!important;border:0!important;box-shadow:none!important;background-color:transparent!important}
+.hstt b{font:500 16px/1 var(--body);letter-spacing:.01em}
+.hstr .v{color:#4cd964}.hstr .p{color:#ff5a4f}
+.hstr.cut{border-bottom:2px dashed #e8e8e8}
+.hstr.me{background:#1d2a3f}
+.hstr.me .hstt b{font-weight:800}
+.hstn{margin:2px 6px 8px;color:#8b8f98;font:500 12px/1.35 var(--body)}
+/* turno e risultati: schede scure */
+html body .hbs .htnv{background:#000!important}
+html body .hbs .htr,html body .hbs .hnr{background:#16181d!important;border-color:#2a2e37!important}
+/* OFFICE TV come l'app NBA */
+.otvmon{display:flex;align-items:center;justify-content:space-between;margin:4px 0 6px}
+.otvmon span{display:flex;align-items:center;gap:8px;font:600 21px/1 var(--body);color:#fff}
+.otvmon svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round}
+.otvwk{width:36px;height:36px;border:0;border-radius:50%;background:#1c1f26;color:#fff;font:600 22px/1 var(--body);cursor:pointer}
+.otvwk:disabled{opacity:.25}
+.otvweek{display:grid;grid-template-columns:repeat(7,1fr);margin:0 -4px 10px;padding-bottom:10px;border-bottom:1px solid #2a2e37}
+.otvday{display:flex;flex-direction:column;align-items:center;gap:10px;border:0;background:transparent;color:#fff;cursor:pointer;padding:4px 0;-webkit-tap-highlight-color:transparent}
+.otvday i{font:500 17px/1 var(--body);color:#b4b7be}
+.otvday b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font:500 21px/1 var(--body)}
+.otvday.on b{background:#5aa9f8;color:#04101f;font-weight:600}
+.otvday.oggi:not(.on) b{box-shadow:inset 0 0 0 1.5px #5aa9f8}
+.otvday:disabled{opacity:.3;cursor:default}
+.otvl{display:flex;flex-direction:column;gap:8px}
+.otvc{display:flex;flex-direction:column;width:100%;padding:0;border:0;border-radius:14px;background:#1a1d23;color:#fff;font:inherit;text-align:center;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.otvc.nb{cursor:default}
+.otvc.mine{box-shadow:inset 3px 0 0 var(--gold)}
+.otvmain{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;padding:12px 10px 12px}
+.otvsq{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.otvlg .badge{width:46px!important;height:46px!important;min-width:46px!important;font-size:0!important;border:0!important;box-shadow:none!important;background-color:transparent!important}
+.otvsq b{font:500 16px/1.15 var(--body);color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.otvsq small{font:500 15px/1 var(--body);color:#a3a6ad}
+.otvmid{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:118px}
+.otvmid small{font:500 14px/1 var(--body);color:#a3a6ad}
+.otvora{font:800 40px/1 var(--display);color:#fff;letter-spacing:.01em}
+.otvsco{display:flex;gap:16px;font:800 38px/1 var(--display);font-variant-numeric:tabular-nums}
+.otvsco b.w{color:#fff}.otvsco b.l{color:#7d8089}
+.otvft{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 10px;border-top:1px solid #2a2e37;font:600 14px/1 var(--body);color:#fff}
+.otvft>span{display:flex;align-items:center;gap:6px}
+.otvtb i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#000;font-size:9px;font-style:normal}
+.otvmio{color:#e6e7ea}
+.otvmio .badge{width:18px!important;height:18px!important;min-width:18px!important;font-size:0!important;border:0!important;box-shadow:none!important;background-color:transparent!important}
+.otvdot{color:#6b6f78;font-style:normal}
+.otvhead{margin-bottom:10px}
+.otvbk{color:#5aa9f8!important}
+.otvbr.hd{border-bottom-color:var(--gold)!important}
+/* barra in basso a pillola */
+#fobar{left:12px!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important;padding:5px!important;border-radius:999px!important;background:rgba(32,34,40,.88)!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 10px 30px rgba(0,0,0,.6)!important}
+.fob{border-radius:999px!important;padding:7px 0 6px!important;color:#e9eaee!important;font:600 11px/1 var(--body)!important}
+.fob.on{background:#0c0d10!important;color:#fff!important}
+.fob.on svg{stroke:#fff!important}.fob.on[data-fo="altro"] svg circle{fill:#fff!important}
+.fob svg{width:24px!important;height:24px!important}
+.fosp{background:#16181d!important}
+#fobar{background:rgba(28,30,36,.97)!important}
+html body .hbach{margin-top:-6px!important}
+.otvside button{border-radius:999px!important}
+.fostand{margin:0 -4px}
