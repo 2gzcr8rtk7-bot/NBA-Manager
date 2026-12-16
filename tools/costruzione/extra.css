@@ -3,18 +3,20 @@
 /* tasto «Gioca con loro» nella scelta della franchigia: stile dei tasti dell'app (nell'originale era grigio) */
 .bdsqb button[data-uf=nbio]{border:0;border-radius:12px;padding:10px 12px;background:linear-gradient(180deg,#f43f5e,#be123c);color:#fff;font-family:var(--display);font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.04em;font-size:15px;box-shadow:0 4px 14px rgba(225,29,72,.35)}
 .cdsqc.me .bdsqb button[data-uf=nbio]{background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 4px 14px rgba(34,197,94,.35)}
-/* HOME: classifiche Est e Ovest al posto della fila di loghi */
-.hcf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 2px}
-.hcfc{background:rgba(15,27,68,.72);border:1px solid rgba(148,163,184,.18);border-radius:14px;padding:6px 6px 8px;min-width:0}
-.hcfh{display:flex;justify-content:space-between;align-items:baseline;padding:2px 6px 6px;font-family:var(--display);font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.06em;font-size:15px;color:#fff;border-bottom:2px solid #e11d48;margin-bottom:4px}
-.hcfh span:last-child{font-size:11px;color:#94a3b8;font-style:normal;letter-spacing:.08em}
-.hcfr{display:flex;align-items:center;gap:6px;width:100%;min-width:0;padding:4px 6px;margin:0;border:0;border-radius:9px;background:transparent;color:#e2e8f0;font:600 13px/1.2 var(--body);text-align:left;cursor:pointer}
-.hcfr:nth-of-type(odd){background:rgba(255,255,255,.035)}
-.hcfr.me{background:color-mix(in srgb,var(--tc) 45%,transparent);box-shadow:inset 0 0 0 1.5px #fcd34d;color:#fff}
-.hcfr .badge{width:22px;height:22px;min-width:22px;flex:0 0 22px;font-size:0}
-.hcfp{width:16px;flex:0 0 16px;text-align:right;font-family:var(--display);font-weight:800;color:#94a3b8;font-size:13px}
+/* HOME: classifiche Est e Ovest al posto della fila di loghi (compatte: prime 8 + la tua squadra, il resto col tasto) */
+.hcf{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0 0}
+.hcfc{background:rgba(15,27,68,.72);border:1px solid rgba(148,163,184,.16);border-radius:12px;padding:3px 4px 4px;min-width:0}
+.hcfh{display:flex;justify-content:space-between;align-items:baseline;padding:1px 5px 3px;font-family:var(--display);font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.06em;font-size:12px;color:#fff;border-bottom:1.5px solid #e11d48;margin-bottom:2px}
+.hcfh span:last-child{font-size:9.5px;color:#94a3b8;font-style:normal;letter-spacing:.08em}
+.hcfr{display:flex;align-items:center;gap:4px;width:100%;min-width:0;height:19px;padding:0 4px;margin:0;border:0;border-radius:6px;background:transparent;color:#e2e8f0;font:600 11.5px/1 var(--body);text-align:left;cursor:pointer}
+.hcfr.me{background:color-mix(in srgb,var(--tc) 45%,transparent);box-shadow:inset 0 0 0 1px #fcd34d;color:#fff}
+.hcfr .badge{width:14px;height:14px;min-width:14px;flex:0 0 14px;font-size:0;border:0;box-shadow:none}
+.hcfp{width:13px;flex:0 0 13px;text-align:right;font-family:var(--display);font-weight:800;color:#94a3b8;font-size:11px}
 .hcfr.po .hcfp{color:#fcd34d}
 .hcfn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hcfwl{flex:0 0 auto;font-family:var(--display);font-weight:800;font-size:14px;color:#fff;font-variant-numeric:tabular-nums}
-.hcfcut{height:0;border-top:1.5px dashed rgba(252,211,77,.55);margin:4px 6px}
-.hcfnote{margin:4px 2px 8px;font-size:12px;color:#94a3b8}
+.hcfwl{flex:0 0 auto;font-family:var(--display);font-weight:800;font-size:12px;color:#fff;font-variant-numeric:tabular-nums}
+.hcfcut{height:0;border-top:1px dashed rgba(252,211,77,.5);margin:2px 4px}
+.hcfr.x,.hcfcut{display:none}
+.hcfx:checked+.hcf .hcfr.x{display:flex}.hcfx:checked+.hcf .hcfcut{display:block}
+.hcfmore{display:block;text-align:center;margin:3px 0 6px;font:700 11.5px var(--body);color:#93c5fd;cursor:pointer}
+.hcfmore .b,.hcfx:checked~.hcfmore .a{display:none}.hcfx:checked~.hcfmore .b{display:inline}
