@@ -30,14 +30,31 @@
 .hcfx:checked+.hcf .hcfr.x{display:flex}.hcfx:checked+.hcf .hcfcut{display:block}
 .hcfmore{display:block;text-align:center;margin:3px 0 6px;font:700 11.5px var(--body);color:#93c5fd;cursor:pointer}
 .hcfmore .b,.hcfx:checked~.hcfmore .a{display:none}.hcfx:checked~.hcfmore .b{display:inline}
-/* HOME: bacheca in alto (Turno / Classifica) */
+/* HOME: un'unica bacheca a schede (Turno / Classifica / Risultati), contenuto che scorre dentro */
+.hfo-off{display:none!important}
 .hbach{margin:2px 0 10px}
-.hbach .hmslot{padding-top:2px}
-.hbach .hcf{margin-top:6px}
-.hbach .hmscroll{max-height:330px;overflow-y:auto}
-.drfm em { font-size: 11px; color: rgb(139, 143, 184); font-style: normal; }
-/* bacheca sotto: una sola scheda «Risultati della notte», larga */
-.hmtabs .hmtab:only-child{flex:1 1 auto;max-width:none;white-space:nowrap}
+.hbach .hmtabs{margin-bottom:4px}
+.hbs{max-height:min(56vh,470px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.hbs .hmscroll{max-height:none!important;overflow:visible!important}
+.hbs .hcf{margin-top:2px}
+.hcfcut{display:block}
+/* turno compatto: una riga per sfida */
+.htnv{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 2px 6px;font:600 11.5px var(--body);color:#94a3b8;position:sticky;top:0;z-index:2;background:#131b45;box-shadow:0 6px 8px -6px rgba(0,0,0,.6)}
+.htnv b{font-family:var(--display);font-style:italic;font-weight:800;color:#fcd34d;font-size:14px;letter-spacing:.04em}
+.htnv .hmar{width:30px;height:26px;min-width:30px;padding:0}
+.htlv{font-style:normal;color:#fff;background:#e11d48;border-radius:5px;padding:1px 5px;font-weight:800}
+.htl{display:flex;flex-direction:column;gap:2px}
+.htr{display:grid;grid-template-columns:minmax(0,1fr) 46px 8px 46px minmax(0,1fr);align-items:center;gap:4px;width:100%;height:30px;padding:0 6px;border:0;border-radius:8px;background:rgba(255,255,255,.04);color:#e2e8f0;font:600 12.5px/1 var(--body);cursor:pointer}
+.htr:nth-child(even){background:rgba(255,255,255,.07)}
+.htr.me{box-shadow:inset 0 0 0 1.5px #fcd34d;background:rgba(252,211,77,.08)}
+.htt{display:flex;align-items:center;gap:5px;min-width:0}
+.htt.r{justify-content:flex-end;text-align:right}
+.htt .badge{width:18px;height:18px;min-width:18px;flex:0 0 18px;font-size:0;border:0;box-shadow:none}
+.htn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hts{font-family:var(--display);font-weight:800;font-size:15px;text-align:center;color:#cbd5e1;font-variant-numeric:tabular-nums}
+.hts.w{color:#fcd34d}.hts.l{color:#94a3b8;opacity:.8}
+.htd{font-style:normal;color:#64748b;text-align:center}
+.htrp{margin:6px 2px 0;font-size:11.5px}
 
 html::after { content: ""; position: fixed; left: 0px; right: 0px; top: 0px; height: env(safe-area-inset-top,0px); background: var(--topc,var(--hd1,#0f1b44)); z-index: 898; pointer-events: none; }
 html:not(#z) { background-color: var(--topc,var(--hd1,#0f1b44)) !important; }
