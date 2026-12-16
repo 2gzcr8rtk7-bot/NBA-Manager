@@ -1,0 +1,49 @@
+# FRONT OFFICE · DATI NBA DA ESPN, OGNI NOTTE (nessuno deve lanciare niente a mano, non usa Claude)
+# tools/espn_dati.mjs scarica da ESPN le notti nuove (risultati e tabellini con PDK), il calendario, le rose e gli infortuni
+# e riscrive dati/stagione.js e dati/giocatori.js. Se ESPN non risponde o i controlli non tornano NON scrive niente
+# (restano i dati di prima) e riprova alla corsa dopo.
+# Orari in UTC (Italia d'inverno = UTC+1, d'estate UTC+2). Le partite NBA finiscono verso le 06:00-07:00 italiane:
+#   dalle 07:30 alle 11:00 italiane una corsa ogni 15 minuti, poi ogni 2 ore fino a sera (infortuni e calendario aggiornati).
+#   Minuti "storti" (2, 17, 32, 47) perché GitHub a volte salta le corse ai minuti :00 e :30.
+# Se la notte è già caricata la corsa aggiorna solo infortuni e rose (pochi secondi) e salva solo se qualcosa è cambiato.
+# Lancio a mano: scheda Actions › dati-espn › Run workflow.
+name: dati-espn
+on:
+  schedule:
+    - cron: "2,17,32,47 5-9 * * *"
+    - cron: "2 11-21/2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dati-espn
+  cancel-in-progress: false
+jobs:
+  dati:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Stagioni passate (solo se mancano)
+        run: '[ -f dati/scorse.json ] || node tools/espn_scorse.mjs'
+      - name: Dati ESPN e pubblicazione
+        shell: bash
+        run: |
+          git config user.name "dati-bot"
+          git config user.email "dati-bot@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch origin main && git reset --hard origin/main
+            ok=0; for t in 1 2 3; do if node tools/espn_dati.mjs; then ok=1; break; fi; git checkout -- dati; sleep 120; done
+            if [ $ok = 0 ]; then echo "::warning::ESPN non disponibile o dati incompleti: riprovo alla prossima corsa"; exit 0; fi
+            # lo script riscrive i file solo se sono cambiati partite, rose o infortuni (l'ora da sola non conta)
+            if git diff --quiet -- dati && [ -z "$(git ls-files --others -- dati)" ]; then echo "Nessuna novità"; exit 0; fi
+            [ -f dati/scorse.json ] && git add dati/scorse.json
+            git add dati/stagione.js dati/giocatori.js
+            git commit -m "Dati ESPN al $(TZ=Europe/Rome date +%d/%m) [automatico]"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::pubblicazione non riuscita dopo 3 tentativi"; exit 1

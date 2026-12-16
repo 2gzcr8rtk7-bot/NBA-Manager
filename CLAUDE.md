@@ -1,0 +1,34 @@
+# Front Office – istruzioni per Claude
+
+- Rispondi sempre in italiano, in modo semplice, senza termini tecnici.
+- **Prima di pubblicare qualsiasi cosa** manda sempre un rendering (screenshot di come appare su iPhone) e aspetta che l'utente scriva **"pubblica"**.
+- **Mai dati inventati**: solo dati veri NBA da ESPN (scaricati da `tools/espn_dati.mjs`).
+- **Immagini e file grafici**: quando cambiano, cambia nome o versione (es. `icone/icon-192-v2.png`, `stile.css?v=2`) così il telefono non tiene quelli vecchi.
+- **Pubblicazione**: aumenta sempre `CACHE` in `sw.js` (e i `?v=` in `index.html` e nella lista `BASE` di `sw.js` per i file cambiati).
+- Il progetto **Dynasty-league** (2gzcr8rtk7-bot/Dynasty-league) **non va mai modificato**: si usa solo in lettura per copiare quello che serve.
+
+## Cos'è
+App di fantabasket separata da tutto il resto: solo il gioco tipo Bleepers, modalità **Copia NBA** (30 franchigie NBA vere, ognuna con i suoi giocatori; l'utente ne guida una, le altre 29 i GM bot). Pubblicata su GitHub Pages di questo progetto, installabile sulla schermata Home.
+
+## File
+- `index.html` – pagina dell'app (intestazione Front Office, carica dati, core e gioco).
+- `dati/stagione.js` (TV: calendario, risultati, tabellini con PDK), `dati/giocatori.js` (FA, NASCITA, NBA_ANNO, rose ESPN, INFORTUNI, REPORT_INFO), `dati/scorse.json` (medie 2025/26 e 2024/25): **generati**, non modificare a mano.
+- `core.js`, `gioco.js`, `stile.css`: **generati** da `tools/costruzione/build.mjs` (non modificare a mano: si cambiano i pezzi in `tools/costruzione/` e si rigenera).
+- `sw.js` (cache `front-office-vN`), `manifest.webmanifest`, `icone/` (logo provvisorio "FO": il logo vero è da fare), `loghi/nba/` (loghi delle 30 squadre), `font/` (Barlow, inclusi).
+
+## Dati ESPN (automatici, non usano Claude)
+`.github/workflows/dati-espn.yml` lancia ogni giorno `node tools/espn_dati.mjs` (dalle 07:30 alle 11:00 italiane ogni 15 minuti, poi ogni 2 ore fino a sera). Scrive i file solo se sono cambiati partite, rose o infortuni. Se ESPN non risponde o i controlli non tornano (partite non finite, somma punti ≠ punteggio, rose incomplete) non scrive niente e riprova dopo.
+Prova a mano: `node tools/espn_dati.mjs --prova`. Stagioni passate: `node tools/espn_scorse.mjs` (una volta sola).
+PDK = formula Dunkest (come l'app originale): punti + rimb. dif. + 1,25×rimb. off. + 1,5×(assist+recuperi+stoppate) − 1,5×perse − tiri sbagliati − liberi sbagliati + 1 se titolare; bonus triple 3-4 = +3/+4, 5+ = +5; doppia doppia +5, tripla +10, quadrupla +50; +5% se la squadra vince.
+
+## Come si rigenera il gioco
+1. Copia in sola lettura di Dynasty-league accanto a questa cartella.
+2. `npm i` poi `node tools/costruzione/build.mjs <cartella Dynasty-league>`.
+   - `stubs.js`: base che sostituisce le parti dell'app originale che qui non ci sono (Dreamers, Dynasty TV, valori Dreamers).
+   - `extracted.js`: pezzi presi dall'app originale (scelti da `closure.mjs`, con l'elenco delle esclusioni in `excl.txt`).
+   - `patches.mjs`: tutte le modifiche di Front Office al motore Bleepers (nomi, solo Copia NBA, memoria del telefono `fo_…` separata da Dynasty League, ecc.).
+   - `purged.css`: solo gli stili usati dalla Copia NBA (raccolti con `purge.py` girando le schermate dell'originale); `extra.css`: ritocchi di Front Office.
+3. Screenshot su iPhone, poi aspetta "pubblica".
+
+## Regole del gioco
+Si parte dalle regole di Bleepers (Copia NBA). Le regole diverse le scriverà l'utente.
