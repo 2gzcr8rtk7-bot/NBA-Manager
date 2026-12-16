@@ -13,9 +13,12 @@ App di fantabasket separata da tutto il resto: solo il gioco tipo Bleepers, moda
 
 ## File
 - `index.html` – pagina dell'app (intestazione Front Office, carica dati, core e gioco).
-- `dati/stagione.js` (TV: calendario, risultati, tabellini con PDK), `dati/giocatori.js` (FA, NASCITA, NBA_ANNO, rose ESPN, INFORTUNI, REPORT_INFO), `dati/scorse.json` (medie 2025/26 e 2024/25): **generati**, non modificare a mano.
+- `dati/valori.js` (valori Dreamers, vedi sotto), `dati/stagione.js` (TV: calendario, risultati, tabellini con PDK), `dati/giocatori.js` (FA, NASCITA, NBA_ANNO, rose ESPN, INFORTUNI, REPORT_INFO), `dati/scorse.json` (medie 2025/26 e 2024/25): **generati**, non modificare a mano.
 - `core.js`, `gioco.js`, `stile.css`: **generati** da `tools/costruzione/build.mjs` (non modificare a mano: si cambiano i pezzi in `tools/costruzione/` e si rigenera).
 - `sw.js` (cache `front-office-vN`), `manifest.webmanifest`, `icone/` (logo provvisorio "FO": il logo vero è da fare), `loghi/nba/` (loghi delle 30 squadre), `font/` (Barlow, inclusi).
+
+## Valori dei giocatori (come in Dreamers)
+`dati/valori.js` (VALORI_DR: valore Dreamers, ruolo G/A/C, valore di inizio stagione per la freccia ▲/▼, cambi dell'ultima domenica, pesi Cyber) lo scrive `tools/valori_dreamers.mjs`: apre in sola lettura una copia di Dynasty-league in un browser senza schermo, entra in Bleepers e legge i valori come li calcola l'app originale. Lo lancia GitHub due volte al giorno (`.github/workflows/valori-dreamers.yml`). Nel gioco: `foValDR`/`foRuoloDR`/`foBaseDR` in `stubs.js` e le modifiche «valori/ruoli come in Dreamers» in `patches.mjs`. Gli stipendi (salary cap) sono stati accantonati dall'utente.
 
 ## Dati ESPN (automatici, non usano Claude)
 `.github/workflows/dati-espn.yml` lancia ogni giorno `node tools/espn_dati.mjs` (dalle 07:30 alle 11:00 italiane ogni 15 minuti, poi ogni 2 ore fino a sera). Scrive i file solo se sono cambiati partite, rose o infortuni. Se ESPN non risponde o i controlli non tornano (partite non finite, somma punti ≠ punteggio, rose incomplete) non scrive niente e riprova dopo.

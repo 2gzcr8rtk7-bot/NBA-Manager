@@ -69,6 +69,8 @@ const bd = fs.readFileSync(bdPath, 'utf8');
 const bast = acorn.parse(bd, { ecmaVersion: 'latest', sourceType: 'script', ranges: true });
 const bsm = escope.analyze(bast, { ecmaVersion: 2022, sourceType: 'script' });
 const seeds = new Set(bsm.globalScope.through.map(r => r.identifier.name));
+// pezzi che il gioco chiama come window.X (non visibili come nomi liberi)
+for (const n of fs.readFileSync(new URL('./seeds_extra.txt', import.meta.url), 'utf8').split(/\s+/).filter(Boolean)) seeds.add(n);
 
 const need = new Set(), queue = [...seeds].filter(n => !excl.has(n));
 const missing = new Set();

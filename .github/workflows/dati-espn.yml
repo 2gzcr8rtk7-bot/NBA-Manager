@@ -16,7 +16,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: dati-espn
+  group: dati
   cancel-in-progress: false
 jobs:
   dati:

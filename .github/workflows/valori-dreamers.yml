@@ -1,0 +1,47 @@
+# FRONT OFFICE · VALORI DEI GIOCATORI COME IN DREAMERS (nessuno deve lanciare niente a mano, non usa Claude)
+# Scarica una copia del progetto Dynasty-league (SOLA LETTURA: non viene mai modificato), la apre in un browser senza schermo,
+# legge i valori Dreamers di tutti i giocatori (tools/valori_dreamers.mjs) e aggiorna dati/valori.js solo se sono cambiati.
+# In Dynasty League i valori si aggiornano da soli la domenica: qui si controlla due volte al giorno (orari UTC: 06:47 e 17:47,
+# cioè 07:47 e 18:47 italiane d'inverno). Lancio a mano: scheda Actions › valori-dreamers › Run workflow.
+name: valori-dreamers
+on:
+  schedule:
+    - cron: "47 6,17 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dati
+  cancel-in-progress: false
+jobs:
+  valori:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copia di Dynasty-league (sola lettura)
+        uses: actions/checkout@v4
+        with:
+          repository: 2gzcr8rtk7-bot/Dynasty-league
+          path: dynasty
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Browser senza schermo
+        run: npm i --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Valori Dreamers e pubblicazione
+        shell: bash
+        run: |
+          git config user.name "dati-bot"
+          git config user.email "dati-bot@users.noreply.github.com"
+          node tools/valori_dreamers.mjs dynasty || { echo "::warning::valori non letti: restano quelli di prima"; exit 0; }
+          if git diff --quiet -- dati/valori.js; then echo "Nessuna novità"; exit 0; fi
+          cp dati/valori.js /tmp/valori.js
+          for i in 1 2 3; do
+            git fetch origin main && git reset --hard origin/main && cp /tmp/valori.js dati/valori.js
+            git add dati/valori.js && git commit -m "Valori Dreamers al $(TZ=Europe/Rome date +%d/%m) [automatico]"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::pubblicazione non riuscita dopo 3 tentativi"; exit 1

@@ -11,6 +11,22 @@ const ESP={da:null,a:null,sz:"2026/27"};
 let esqRole="GFC",esqFOpen=false;
 const espPad=v=>String(v).padStart(2,"0");
 function espMonth(sz,m){const y0=+sz.slice(0,4),y=m>=8?y0:y0+1,last=new Date(Date.UTC(y,m,0)).getUTCDate(),mx=perOggi();let da=`${y}-${espPad(m)}-01`,a=`${y}-${espPad(m)}-${espPad(last)}`;if(m===+mx.slice(5,7)&&a>mx)a=mx;if(da<PER_MIN)da=PER_MIN;return{da,a}}
+function potRng(sd){let x=0;for(const c of String(sd))x=(x*31+c.charCodeAt(0))>>>0;x=x||1;return()=>{x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;return x/4294967296}}
+function potSim(o){const N=o.names.filter(n=>o.H[n]&&o.H[n].length),NS=o.NS||160,rnd=potRng(o.seed||"p");
+  const C={};N.forEach(n=>{const L=o.H[n],tw=L.reduce((a,x)=>a+x[1],0);let c=0;C[n]=L.map(x=>(c+=x[1]/tw,[x[0],c]))});
+  const pick=n=>{const r=rnd(),L=C[n];for(const x of L)if(r<=x[1])return x[0];return L[L.length-1][0]};
+  let s=0;for(let i=0;i<NS;i++){const A={},G=o.GD[Math.floor(rnd()*o.GD.length)]||1;N.forEach(n=>{const av=o.AV[n]??1;if(av<=0)return;let b=null;for(let j=0;j<G;j++){if(rnd()>av)continue;const v=pick(n);if(b==null||v>b)b=v}if(b!=null)A[n]={s:b,g:1,b}});s+=o.score(A)}
+  return s/NS}
+function potStoria(cur,ref){const wc=!ref.length?1:Math.min(.6,cur.length/10),L=[],c=cur.slice(-20),den=c.reduce((a,_,j)=>a+Math.pow(.93,j),0);
+  c.forEach((v,i)=>L.push([v,wc*Math.pow(.93,c.length-1-i)/den]));if(wc<1){const r=ref.slice(-40);r.forEach(v=>L.push([v,(1-wc)/r.length]))}return L}
+function potGD(turni,nbas){const GD=[];turni.forEach(([s,e])=>{const len=Math.round((Date.parse(e)-Date.parse(s))/864e5)+1;nbas.forEach(nba=>{let g=0;for(let i=0;i<len;i++){const d=new Date(Date.parse(s)+i*864e5).toISOString().slice(0,10);if(((typeof TV!=="undefined"&&TV.days[d])||[]).some(x=>x[0]===nba||x[1]===nba))g++}GD.push(g)})});const f=GD.filter(g=>g>0);return f.length?f:[2]}
+const POT_TD={};
+function potTeamDates(nba){const key=nba+"|"+((typeof TV!=="undefined"&&TV.upd)||"");if(POT_TD[key])return POT_TD[key];const L=[];Object.keys((typeof TV!=="undefined"&&TV.days)||{}).sort().forEach(d=>{if((TV.days[d]||[]).some(x=>(x[0]===nba||x[1]===nba)&&x[5]==="F"))L.push(d)});return POT_TD[key]=L}
+function potAv(nba,giocate){const td=potTeamDates(nba).slice(-15);if(td.length<4)return 1;const got=td.filter(d=>giocate.has(d)||giocate.has(new Date(Date.parse(d)-864e5).toISOString().slice(0,10))||giocate.has(new Date(Date.parse(d)+864e5).toISOString().slice(0,10))).length;return Math.max(.3,Math.min(1,got/td.length))}
+const POT_INJ={out:0,dubbio:.45,quest:.65,dtd:.8,prob:.92};
+function sqRiga(o){const f=v=>Math.round(v).toLocaleString("it-IT"),P=o.pot;
+  return`<div class="sqpk sqpk2" ${o.attr} role="button" tabindex="0"><span class="sqpkw" style="--tc:${o.bg}">${o.badge}</span><span class="sqpkn"><b>${o.nick}</b><small>${o.city}</small></span>
+   <span class="sqpkx"><span class="sqpkv${o.sort==="v"?" on":""}"><small>${o.rv}° · valore</small><b>${f(o.val)}</b></span><span class="sqpkv sqpkp${o.sort==="p"?" on":""}"><small>${o.rp}° · potenza</small><b>${P?f(P.oggi):"—"}</b><em>${P?`piena <span class="sqpi">${f(P.piena)}</span>`:""}</em></span></span><i>›</i></div>`}
 const __vnzC=new Map();
 const vnz=s=>{let v=__vnzC.get(s);if(v!==undefined)return v;v=s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/ş/g,"s").replace(/[.'’]/g,"").replace(/\s+(jr|sr|ii|iii|iv)$/,"").replace(/\s+/g," ").trim();if(__vnzC.size>30000)__vnzC.clear();__vnzC.set(s,v);return v};
 const VALMAP=(()=>{const m={};Object.entries(VALORI).forEach(([n,a])=>m[vnz(n)]=a);return m})();
@@ -67,7 +83,7 @@ const segD=ch=>`<svg class="sg" viewBox="0 0 12 20" aria-hidden="true">${Object.
 function shSend(cv,fn,txt,btn){cv.toBlob(bl=>{const file=new File([bl],fn,{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],text:txt}).catch(()=>{});
   else{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.appendChild(a);a.click();a.remove();if(btn)btn.classList.add("done")}},"image/png")}
-const DR_TH=["Galassia","App","Neon","Parquet","Carta","Tabellone","App colori","Tabellone colori"],DR_THS=[0,1,3,5,6,7],DR_BASE_TH=[0,1,2,3,4,5,1,5],drTfH=h=>{const n=parseInt(h.slice(1),16),l=(0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255;return l>.62?"#111":"#fff"},drTf=t=>drTfH(TEAMS[t].bg),/* G-Dreamers: stile predefinito = "App colori" (6) di giorno, Galassia verde (0) con la modalità notte; la scelta col tasto 🎨 vale per entrambe le sezioni */drThG=()=>typeof CNT!=="undefined"&&CNT?0:DR._th!=null?DR._th:6,drThemeNext=(g)=>{const c=g?drThG():DR.th;DR.th=DR_THS[(DR_THS.indexOf(c)+1)%DR_THS.length];try{localStorage.setItem("fo_drth",DR.th)}catch(e){}};
+const DR_TH=["Galassia","App","Neon","Parquet","Carta","Tabellone","App colori","Tabellone colori"],DR_THS=[0,1,3,5,6,7],DR_BASE_TH=[0,1,2,3,4,5,1,5],drTfH=h=>{const n=parseInt(h.slice(1),16),l=(0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255;return l>.62?"#111":"#fff"},drTf=t=>drTfH(TEAMS[t].bg),/* G-Dreamers: stile predefinito = "App colori" (6) di giorno, Galassia verde (0) con la modalità notte; la scelta col tasto 🎨 vale per entrambe le sezioni */drThG=()=>typeof CNT!=="undefined"&&CNT?0:DR._th!=null?DR._th:6,drThemeNext=(g)=>{const c=g?drThG():DR.th;DR.th=DR_THS[(DR_THS.indexOf(c)+1)%DR_THS.length];try{localStorage.setItem("dl_drth",DR.th)}catch(e){}};
 const DU_SOLO=/\s(Wembanyama|Antetokounmpo)$/i;
 function duNm(n){const m=DU_SOLO.exec(n);return m?m[1]:n.replace(/^(\S)\S*\s+(.+)$/,"$1.\u00a0$2")}
 const TVD=()=>typeof TV!=="undefined"?TV:{teams:{},rec:{},days:{},box:{}};

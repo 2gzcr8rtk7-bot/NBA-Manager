@@ -3,5 +3,10 @@
   "private": true,
   "type": "module",
   "description": "Front Office: fantabasket Copia NBA contro i GM bot, dati ESPN",
-  "devDependencies": { "terser": "^5.36.0" }
+  "devDependencies": {
+    "terser": "^5.36.0"
+  },
+  "dependencies": {
+    "playwright": "^1.63.0"
+  }
 }

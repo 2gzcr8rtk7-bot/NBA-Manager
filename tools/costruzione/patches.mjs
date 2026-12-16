@@ -54,6 +54,11 @@ export const PATCHES = [
   ['home: via la striscia sfide/infortunati', '<div class="hmqrow hsxf">${hSfide()}</div>', '${NBAM()?"":`<div class="hmqrow hsxf">${hSfide()}</div>`}'],
   ['home: bacheca sotto solo risultati della notte', 'const st=classifica(),pg=BDV.hpg||0,PGN=["Risultati","Turno","Classifica"]', 'const st=classifica(),pg=NBAM()?0:(BDV.hpg||0),PGN=NBAM()?["Risultati della notte"]:["Risultati","Turno","Classifica"]'],
 
+  // VALORI: quelli di Dreamers (dati/valori.js); per chi non c'è resta la stima dell'app
+  ['ruoli come in Dreamers', 'function addP(n,r,nba,nm,q){', 'function addP(n,r,nba,nm,q){r=foRuoloDR(n)||r;'],
+  ['freccia del valore rispetto a inizio stagione', 'const vDelta0=n=>{try{const a=VAL_MAN[n],', 'const vDelta0=n=>{try{const a=foBaseDR(n),'],
+  ['valori come in Dreamers', 'function dVal(n){if(LB_MAN[n]!=null)return LB_MAN[n];', 'function dVal(n){{const z=foValDR(n);if(z!=null)return z}if(LB_MAN[n]!=null)return LB_MAN[n];'],
+
   // parole rimaste sullo schermo
   ['valore Dreamers', /valore Dreamers/g, 'valore base'],
   ['valori Dreamers', /([Vv])alori Dreamers/g, '$1alori base'],

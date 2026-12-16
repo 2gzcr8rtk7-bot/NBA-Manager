@@ -1,0 +1,6 @@
+sqRiga
+potSim
+potGD
+potStoria
+potAv
+POT_INJ
