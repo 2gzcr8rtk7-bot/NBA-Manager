@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+const OTV = fs.readFileSync(new URL('./officetv.js', import.meta.url), 'utf8');
 // Modifiche di Front Office al motore Bleepers: [descrizione, testo originale (stringa o RegExp), testo nuovo]
 // Le stringhe si sostituiscono dappertutto; se una non si trova la costruzione lo segnala.
 export const PATCHES = [
@@ -20,11 +22,13 @@ export const PATCHES = [
     'Ogni salvataggio è una dinastia a sé, salvata su questo telefono: scegli la tua franchigia NBA, le altre 29 le guidano i GM bot, e la lega va avanti da sola con le partite NBA vere, anno dopo anno.'],
 
   // menu: niente Dynasty TV (per ora), «Dreamers» diventa «Lega»
-  ['menu senza Dynasty TV', '["dr","Dreamers"],["tv","Dynasty TV"],', '["dr","Lega"],'],
+  ['menu: Lega e Office TV', '["dr","Dreamers"],["tv","Dynasty TV"],', '["dr","Lega"],["tv","Office TV"],'],
+  // Office TV leggera al posto di Dynasty TV (vedi officetv.js)
+  ['Office TV', 'function vTVb(){', OTV + '\nfunction vTVb(){return vOTV();'],
   ['intestazione della lega', '<span class="drlogo">BLEEPERS</span><small>Dreamers contro i GM bot', '<span class="drlogo">FRONT OFFICE</span><small>Copia NBA contro i GM bot'],
   ['nota in fondo', 'Partite e PDK veri della NBA (Dynasty TV, ${H(TV.upd||"")}). Turni, punteggi, mercato, aste e trade speciali come nel Dreamers originale; gli altri GM sono bot.',
     'Partite, tabellini e PDK veri della NBA da ESPN (aggiornati il ${H(TV.upd||"")}). Le altre 29 franchigie sono guidate dai GM bot.'],
-  ['aiuto chat: sezioni', 'In alto hai le sezioni: Dreamers (turno, calendario, classifica, playoff), Dynasty TV, Statistiche', 'In alto hai le sezioni: Lega (turno, calendario, classifica, playoff), Statistiche'],
+  ['aiuto chat: sezioni', 'In alto hai le sezioni: Dreamers (turno, calendario, classifica, playoff), Dynasty TV, Statistiche', 'In alto hai le sezioni: Lega (turno, calendario, classifica, playoff), Office TV, Statistiche'],
   ['aiuto chat: percorsi', /in Dreamers › /g, 'in Lega › '],
 
   // logo in alto: quello di Front Office
@@ -56,7 +60,7 @@ export const PATCHES = [
   ['calcolatore Dreamers', /calcolatore Dreamers/g, 'calcolatore dei valori'],
   ['Regolamento Dreamers', /Regolamento Dreamers: /g, 'Regolamento: '],
   ['Dreamers originale', /del Dreamers originale/g, 'del gioco'],
-  ['Dynasty TV', /Dynasty TV/g, 'Partite NBA'],
+  ['Dynasty TV', /Dynasty TV/g, 'Office TV'],
   ['Dynasty · Bleepers', 'Dynasty · Bleepers', 'Front Office'],
   ['nome del gioco', /Bleepers/g, 'Front Office'],
   ['nome del gioco maiuscolo', /BLEEPERS/g, 'FRONT OFFICE'],
