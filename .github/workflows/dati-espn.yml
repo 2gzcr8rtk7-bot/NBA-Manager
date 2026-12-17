@@ -28,7 +28,9 @@ jobs:
         with:
           node-version: 20
       - name: Stagioni passate (solo se mancano)
-        run: '[ -f dati/scorse.json ] || node tools/espn_scorse.mjs'
+        run: |
+          [ -f dati/scorse.json ] || node tools/espn_scorse.mjs
+          [ -f dati/archivio-2526.json ] && [ -f dati/archivio-2425.json ] || node tools/espn_archivio.mjs
       - name: Dati ESPN e pubblicazione
         shell: bash
         run: |
@@ -41,6 +43,7 @@ jobs:
             # lo script riscrive i file solo se sono cambiati partite, rose o infortuni (l'ora da sola non conta)
             if git diff --quiet -- dati && [ -z "$(git ls-files --others -- dati)" ]; then echo "Nessuna novità"; exit 0; fi
             [ -f dati/scorse.json ] && git add dati/scorse.json
+            git add dati/archivio-*.json 2>/dev/null || true
             git add dati/stagione.js dati/giocatori.js
             git commit -m "Dati ESPN al $(TZ=Europe/Rome date +%d/%m) [automatico]"
             if git push origin HEAD:main; then exit 0; fi

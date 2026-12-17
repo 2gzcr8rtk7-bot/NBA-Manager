@@ -85,4 +85,5 @@ export const PATCHES = [
   ['campetto: giocatori in campo più grandi (1)', 'jwC=118,wP=215,TUCK=18', 'jwC=150,wP=252,TUCK=22'],
   ['campetto: giocatori in campo più grandi (2)', 'uniNameFs(courtNames,wP,28),PFS=35', 'uniNameFs(courtNames,wP,34),PFS=44'],
   ['primo avvio: benvenuto invece della lista vuota dei salvataggi', 'function vSalvi(){', 'function vSalvi(){if(!SV().list.length)return foBenvenuto();'],
+  ['scheda giocatore come in Dreamers', "vDelta(n)}</span></div>`;\n  return`<button class=\"gback\" data-cd=\"plx\">\u2039 Indietro</button>", "vDelta(n)}</span></div>`;\n  if(!OP)return foScheda(n,t,az+(BDV.fa&&BDV.fa.n===n?vChiama(n):\"\")+(BDV.spn===n?vSpBox(n):\"\")+vRientro(n),nx);\n  return`<button class=\"gback\" data-cd=\"plx\">\u2039 Indietro</button>"],
 ];

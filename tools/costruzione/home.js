@@ -123,3 +123,81 @@ window.foLegaPronta=()=>{try{return!!(G&&G.cfg&&G.cfg.io&&(G.cfg.teams||[]).leng
 function foBenvenuto(){return`<div class="fobv"><img src="icone/icon-192-v1.png" alt=""><h1>Front Office</h1><p>Diventa il general manager di una franchigia NBA. Le altre 29 le guidano i GM bot, e i punti arrivano dalle partite NBA vere, notte dopo notte.</p>
   <div class="fobvl"><div><i>🏀</i><span><b>Scegli la tua franchigia</b><small>una delle 30 squadre NBA, con i suoi giocatori veri</small></span></div><div><i>⚙️</i><span><b>Imposta la lega</b><small>per esempio quanto spesso i GM bot fanno scambi</small></span></div><div><i>📈</i><span><b>Gioca la stagione</b><small>turni, classifica, mercato, playoff e Lottery</small></span></div></div>
   <button type="button" class="fobgo" data-cd="svnew">Inizia una nuova lega ›</button><p class="fobn">La lega resta salvata solo su questo telefono.</p></div>`}
+
+/* ===================== SCHEDA GIOCATORE come in Dreamers =====================
+   Testata con maglia e franchigia · PDK medi con posizione in lega · efficienza e ogni 36' · medie stagione (anche sulle ultime N) ·
+   grafico · partita per partita divisa per stagioni e mesi · pagella (valore, prezzo e stelle lette da Dreamers) · prossime partite.
+   Stagione in corso dai tabellini ESPN (TV.box); 2025/26 e 2024/25 dall'archivio ESPN partita per partita (dati/archivio-*.json). */
+const FO_SZ=[["2627","2026/27","Stagione 3"],["2526","2025/26","Stagione 2"],["2425","2024/25","Stagione 1"]],FO_ARC={},FO_SEA={};
+const FO_MESI=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
+function foArc(lab){if(FO_ARC[lab])return FO_ARC[lab];if(!FO_ARC["_"+lab]){FO_ARC["_"+lab]=1;fetch(`dati/archivio-${lab}.json`).then(r=>r.ok?r.json():null).then(j=>{if(j){FO_ARC[lab]=j;FO_SEA[lab]=null;try{if(cur==="bdream"&&BDV.pl)render()}catch(e){}}else FO_ARC["_"+lab]=0}).catch(()=>{FO_ARC["_"+lab]=0})}return null}
+/* tutte le partite di una stagione, per giocatore: {d,opp,casa,tit,win,min,pt,rb,as,st,bl,pp,fgm,fga,tpm,tpa,ftm,fta,pdk} */
+function foStagione(lab){const key=lab==="2627"?"2627|"+(TV.upd||""):lab;if(FO_SEA[lab]&&FO_SEA[lab].key===key)return FO_SEA[lab];const P={};
+  if(lab==="2627"){for(const d of Object.keys(TV.days).sort())for(const g of TV.days[d]||[]){const B=g[7]&&TV.box[g[7]];if(!B||g[5]!=="F")continue;
+      for(const sd of["a","h"]){const casa=sd==="h",opp=casa?g[0]:g[1],win=casa?g[3]>g[2]:g[2]>g[3];for(const r of B[sd]||[]){const[mm,ss]=String(r[2]).split(":"),min=(parseInt(mm)||0)+(parseInt(ss)||0)/60;if(min<=0)continue;
+        (P[r[0]]=P[r[0]]||[]).push({d,opp,casa,tit:!!r[1],win,min,pt:r[3],rb:r[6],as:r[7],st:r[8],bl:r[9],pp:r[10],fgm:r[12],fga:r[13],tpm:r[14],tpa:r[15],ftm:r[16],fta:r[17],pdk:r[19]||0})}}}}
+  else{const A=foArc(lab);if(!A)return null;const d0=A.d0,dd=k=>{const x=new Date(d0+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+k);return x.toISOString().slice(0,10)};
+    for(const[n,L]of Object.entries(A.p))P[n]=L.map(x=>({d:dd(x[0]),opp:x[1],casa:!!(x[2]&1),tit:!!(x[2]&2),win:!!(x[2]&4),min:x[3],pt:x[4],rb:x[5],as:x[6],st:x[7],bl:x[8],pp:x[9],fgm:x[10],fga:x[11],tpm:x[12],tpa:x[13],ftm:x[14],fta:x[15],pdk:x[16]}))}
+  const R=Object.entries(P).map(([n,L])=>{const mn=L.reduce((a,x)=>a+x.min,0),pk=L.reduce((a,x)=>a+x.pdk,0);return{n,g:L.length,avg:pk/L.length,eff:mn?pk/mn:null,min:mn/L.length}});
+  const o={key,P,R,rkA:R.slice().sort((a,b)=>b.avg-a.avg).map(x=>x.n),rkE:R.filter(x=>x.eff!=null).sort((a,b)=>b.eff-a.eff).map(x=>x.n),rkM:R.slice().sort((a,b)=>b.min-a.min).map(x=>x.n)};FO_SEA[lab]=o;return o}
+function foEta(n){try{const d=NASCITA[n];if(!d)return"";const b=new Date(d+"T00:00:00Z"),t=new Date();let m=(t.getUTCFullYear()-b.getUTCFullYear())*12+t.getUTCMonth()-b.getUTCMonth();if(t.getUTCDate()<b.getUTCDate())m--;if(m<0)return"";const a=Math.floor(m/12),mm=m%12;return`${a} anni${mm?` ${mm} ${mm===1?"mese":"mesi"}`:""}`}catch(e){return""}}
+function foStelle(v,col,rk){if(v==null)return`<span class="pgnd">n.d.</span>`;const SP="M6 .6l1.6 3.4 3.7.5-2.7 2.6.7 3.7L6 9 2.7 10.8l.7-3.7L.7 4.5l3.7-.5z",w=rk?79:64,id="fos"+Math.random().toString(36).slice(2,8),row=[0,1,2,3,4].map(k=>`<path d="${SP}" transform="translate(${k*13} 0)"/>`).join("");
+  return`<span class="pgsw"><svg viewBox="0 0 ${w} 12" width="${Math.round(w*1.2)}" height="14" aria-label="${String(Math.round(v*10)/10).replace(".",",")} stelle"><defs><clipPath id="${id}"><rect width="${v*13}" height="12"/></clipPath></defs><g fill="rgba(255,255,255,.14)">${row}</g><g fill="${col}" clip-path="url(#${id})">${row}</g>${rk?`<path d="${SP}" transform="translate(67 0)" fill="#38bdf8"/>`:""}</svg><b>${(Math.round(v*10)/10).toFixed(1).replace(".",",")}</b></span>`}
+function foScheda(n,t,az,nx){const o=PL[n]||{},f1=v=>v==null||isNaN(v)?"—":(Math.round(v*10)/10).toFixed(1).replace(".",","),f2=v=>v==null||isNaN(v)?"—":(Math.round(v*100)/100).toFixed(2).replace(".",",");
+  const nz=typeof foNz==="function"?foNz(n):n,ru=(typeof foRuoloDR==="function"&&foRuoloDR(n))||o.r||"",RN={G:"Guardia",A:"Ala",F:"Ala",C:"Centro"}[ru]||"",nba=o.nba||"";
+  let num="";try{const x=(typeof FA!=="undefined"?FA:[]).find(y=>y[0]===n);if(x&&x[3]!=null&&x[3]!=="")num=x[3]}catch(e){}
+  let inj=null;try{inj=((typeof INFORTUNI!=="undefined"&&INFORTUNI.lista)||[]).find(x=>x.p===n)}catch(e){}
+  const tc=t&&TM[t]?TM[t]:{bg:"#334155",name:"Free agent",nick:"Free agent"};
+  const szSel=["2627","2526","2425"].includes(BDV.psz)?BDV.psz:"2627",SZ=FO_SZ.find(x=>x[0]===szSel);
+  const S=foStagione(szSel),attesa=!S;const ALL=S?(S.P[n]||[]):[],GT=ALL.length,NN=BDV.pln&&BDV.pln<GT&&BDV.plnn===n?BDV.pln:0,GL=NN?ALL.slice(-NN):ALL;
+  /* numeri principali */
+  let top="";
+  if(attesa)top=`<div class="fosk"><p class="note">Carico l'archivio ESPN della stagione ${SZ[1]}…</p></div>`;
+  else if(!GL.length)top=`<p class="note">${szSel==="2627"?"Nessuna partita giocata finora: i dati compariranno dopo la prima gara.":"Nessuna partita NBA in questa stagione: non era in NBA o non ha giocato."}</p>`;
+  else{const mn=GL.reduce((a,x)=>a+x.min,0),pk=GL.reduce((a,x)=>a+x.pdk,0),avg=pk/GL.length,eff=mn?pk/mn:null,mmed=mn/GL.length,s=k=>GL.reduce((a,x)=>a+(+x[k]||0),0),N=GL.length;
+    const tier=(r,T)=>!r?"":r/T<=.25?"g":r/T<=.6?"y":"r",COL={g:"#22c55e",y:"#facc15",r:"#ef4444"},pc=(r,T)=>Math.round((1-(r-1)/T)*100);
+    const rk=(r,T)=>r?`<span class="grk ${tier(r,T)}">${r}° su ${T}</span>`:"",bar=(r,T,c)=>r?`<i class="gpb"><b style="width:${pc(r,T)}%;background:${c||COL[tier(r,T)]}"></b></i>`:"<span></span>";
+    const T=S.rkA.length,rA=NN?0:S.rkA.indexOf(n)+1,TE=S.rkE.length,rE=NN?0:S.rkE.indexOf(n)+1,TM_=S.rkM.length,rM=NN?0:S.rkM.indexOf(n)+1;
+    const cell=(l,v)=>`<div><b>${v}</b><small>${l}</small></div>`,pcf=(a,b)=>b?Math.round(a/b*100)+"%":"—";
+    top=`<div class="gnb q${typeof lvl==="function"?lvl(avg):""}"><div class="gnbt"><div class="gnbn">${f2(avg)}</div><div class="gnbx"><small>PDK medi a partita</small>${rk(rA,T)}${rA?`<span class="gnbs">meglio del ${pc(rA,T)}% della lega</span>`:""}</div></div>
+      <div class="gnbr"><small>Efficienza</small><b>${f2(eff)}</b>${bar(rE,TE)}${rk(rE,TE)}</div>
+      <div class="gnbr"><small>Ogni 36'</small><b>${f1(eff!=null?eff*36:null)}</b>${bar(rE,TE)}${rk(rE,TE)}</div></div>
+      <div class="gms"><div class="gmsh"><span>Medie stagione</span><em>${NN?`ultime ${NN} di ${GT} partite`:`${GT} ${GT===1?"partita":"partite"}`}</em></div>
+      <div class="gnbr gmsr gmin"><small>Minuti medi</small><b>${f1(mmed)}</b>${bar(rM,TM_,"#facc15")}${rM?`<span class="grk gmy">${rM}° su ${TM_}</span>`:""}</div>
+      <div class="gnbr gmsr"><small>Partite</small><b class="glnb"><button type="button" class="glarr" data-fosc="-1" aria-label="Una partita in meno">‹</button><span class="glnum">${N}</span><button type="button" class="glarr" data-fosc="1" aria-label="Una partita in più">›</button></b><em class="glastl">${NN?`Ultime ${NN}`:"Tutte"}</em><span></span></div>
+      <div class="gmsg">${cell("Punti",f1(s("pt")/N))}${cell("Rimbalzi",f1(s("rb")/N))}${cell("Assist",f1(s("as")/N))}${cell("Rubate",f1(s("st")/N))}${cell("Stoppate",f1(s("bl")/N))}${cell("Palle perse",f1(s("pp")/N))}${cell("Tiro dal campo",pcf(s("fgm"),s("fga")))}${cell("Tiro da 3",pcf(s("tpm"),s("tpa")))}</div></div>`}
+  /* grafico PDK partita per partita */
+  let gr="";if(BDV.pgr===n&&GL.length){const L=GL.slice(-40),mx=Math.max(10,...L.map(x=>x.pdk)),w=Math.max(6,Math.floor(330/L.length)),C={v:"#8b5cf6",g:"#22c55e",y:"#facc15",r:"#ef4444",na:"#555"};
+    gr=`<div class="fogr"><svg viewBox="0 0 ${L.length*w} 120" preserveAspectRatio="none" aria-label="Grafico PDK">${L.map((x,i)=>{const h=Math.max(2,Math.max(0,x.pdk)/mx*110);return`<rect x="${i*w+1}" y="${118-h}" width="${w-2}" height="${h}" rx="1.5" fill="${C[lvl(x.pdk)]||"#888"}"/>`}).join("")}</svg><small>PDK delle ultime ${L.length} partite (${SZ[1]})</small></div>`}
+  /* partita per partita: una tendina per stagione, dentro i mesi */
+  const eDot=v=>v==null?"":`<span class="foev ${v>1.1?"g":v>=.8?"y":"r"}"><i></i>${f2(v)}</span>`;
+  const blocco=x=>{const[lab,sz,nm]=x,SS=lab===szSel?S:foStagione(lab),L=SS?(SS.P[n]||[]):null;if(L&&!L.length)return"";
+    const mn=L?L.reduce((a,y)=>a+y.min,0):0,av=L&&mn?L.reduce((a,y)=>a+y.pdk,0)/mn:null;
+    let body="";if(!L)body=`<p class="note" style="padding:10px">Carico l'archivio…</p>`;else{const by={};L.slice().reverse().forEach(g=>{const m=g.d.slice(0,7);(by[m]=by[m]||[]).push(g)});
+      body=`<div class="tbl-wrap"><table class="gtab fogt"><thead><tr><th>Data</th><th>Min</th><th>PDK</th><th>Eff.</th><th>PT</th><th>RB</th><th>AS</th><th>ST</th><th>BL</th><th>PP</th><th>TIRI</th><th>3P</th></tr></thead><tbody>${Object.keys(by).sort().reverse().map(m=>{const G2=by[m],m2=G2.reduce((a,y)=>a+y.min,0),e2=m2?G2.reduce((a,y)=>a+y.pdk,0)/m2:null;
+        return`<tr class="fomh"><td colspan="12"><b>${FO_MESI[+m.slice(5)-1]}</b><small>${G2.length} ${G2.length===1?"gara":"gare"} · media ${eDot(e2)}</small></td></tr>`+G2.map(g=>`<tr><td class="fogd"><span>${g.d.slice(8)}/${g.d.slice(5,7)}</span><em class="${g.win?"w":"l"}">${g.casa?"vs":"@"} ${H(g.opp)}</em>${g.tit?"<i>titolare</i>":""}</td><td>${f1(g.min)}</td><td><span class="pdkx ${lvl(g.pdk)}"><b>${f1(g.pdk)}</b></span></td><td>${eDot(g.min?g.pdk/g.min:null)}</td><td>${g.pt}</td><td>${g.rb}</td><td>${g.as}</td><td>${g.st}</td><td>${g.bl}</td><td>${g.pp}</td><td>${g.fgm}/${g.fga}</td><td>${g.tpm}/${g.tpa}</td></tr>`).join("")}).join("")}</tbody></table></div>`}
+    return`<details class="gmese gszw"${(BDV.pzo&&BDV.pzo.n===n&&lab in BDV.pzo)?(BDV.pzo[lab]?" open":""):(lab===szSel?" open":"")} data-fosz="${lab}"><summary><span class="gmn">${nm} · ${sz}</span><span class="gmesi">${L?`${L.length} ${L.length===1?"gara":"gare"} · media`:"archivio"}</span>${L?eDot(av):""}</summary>${body}</details>`};
+  const archivio=FO_SZ.map(blocco).join("");
+  /* pagella come in Dreamers */
+  let pag="";try{const V=VALORI_DR||{},v=(V.v||{})[nz],b0=(V.b0||{})[nz],P=(V.pg||{})[nz];const dl=v!=null&&b0?Math.round((v-b0)/b0*100):null;
+    const c=(lab,sub,val,col,rk)=>`<div class="pgc"><small>${lab}${sub?` <em>${sub}</em>`:""}</small>${foStelle(val,col,rk)}</div>`,PC={pdk:"#facc15",gio:"#22c55e",inj:"#ef4444",min:"#f97316",effg:"#a855f7",effe:"#818cf8",spa:"#ec4899"};
+    const eta=(()=>{try{const d=NASCITA[n];return d?Math.floor((Date.now()-new Date(d+"T00:00:00Z"))/(365.25*864e5)):null}catch(e){return null}})();
+    pag=`<h2 class="fosh"><span class="t"><span>Pagella</span></span></h2><div class="pgbox"><div class="pgvp"><div><small>Valore</small><b>${v??"n.d."}</b>${b0&&b0!==v?`<em class="vfrom">partenza ${b0} ${dl!=null?`<span class="${dl>=0?"su":"giu"}">${dl>=0?"▲ +":"▼ "}${dl}%</span>`:""}</em>`:""}</div><div><small>Prezzo</small><b class="pr">${P&&P[10]!=null?P[10]:"—"}<i> cr</i></b></div><div class="pgag"><small>Agg.</small><span>${H(V.agg||"")}</span></div></div>
+    ${P?`<div class="pgg">${c("PDK",P[14]!=null?f1(P[14]):"",P[0],PC.pdk,P[7])}${c("Giovinezza",eta?eta+" anni":"",P[1],PC.gio)}${c("Infortuni",P[13]?"neutro":"",P[2],PC.inj)}${c("Minutaggio",P[9]!=null?f1(P[9])+"'":"",P[3],PC.min)}${c(P[6]?"Efficienza giovani":"Efficienza esperti",P[8]!=null?f2(P[8]):"",P[4],P[6]?PC.effg:PC.effe)}${c("Spazio in squadra","",P[5],PC.spa)}</div>
+    <p class="pgnote">${P[11]?`<b class="pgdr">Draft ${P[11]} · scelta n. ${P[12]}</b> `:""}Più stelle = meglio (Infortuni: più stelle = più sano).${P[7]?" Stella azzurra = rookie.":""}</p>`:`<p class="pgnote">Pagella non disponibile in Dreamers per questo giocatore.</p>`}</div>`}catch(e){}
+  return`<button class="gback" data-cd="plx">‹ Indietro</button>
+  <div class="ghead foghead" style="--tc:${tc.bg}"><div class="gjer">${(()=>{try{return maglia(t||ME,n,"C")}catch(e){return""}})()}</div><div class="gtit"><small>${H(tc.name)}</small><h3>${H(n)}</h3><p>${RN?RN+" · ":""}${H(nba)}${num!==""?" · #"+H(num):""}${foEta(n)?`<span style="display:block">${foEta(n)}</span>`:""}</p>${inj?`<div class="injtag ${inj.stato==="out"?"out":"dtd"}">${inj.stato==="out"?"Fuori":"In dubbio"} · ${H(inj.tipo||"")}</div>`:""}</div></div>
+  <div class="fobtn2"><button type="button" class="advbtn ggrbtn ggy" data-fopgr="1">📈 ${BDV.pgr===n?"Nascondi grafico":"Grafico"}</button></div>${gr}
+  ${az||""}
+  <div class="fosel"><label>Stagione</label><div class="hseg fosz">${FO_SZ.map(([k,s,l])=>`<button type="button" class="${k===szSel?"on":""}" data-fopsz="${k}">${s}</button>`).join("")}</div></div>
+  ${top}
+  <h2 class="fosh"><span class="t"><span>Partita per partita</span></span><em>${GT} ${GT===1?"gara":"gare"}</em></h2>${archivio}
+  ${pag}
+  <h2 class="fosh"><span class="t"><span>Prossime partite</span></span></h2>${(nx||[]).join("")||`<div class="cempty">Nessuna partita nelle prossime 3 settimane.</div>`}
+  <p class="note">PDK e efficienza: posizione tra tutti i giocatori NBA con almeno una partita nella stagione scelta, per <b>PDK</b> (punti Dunkest medi a partita) e per <b>efficienza</b> (PDK per minuto). Tabellini ufficiali ESPN; stagioni passate: solo regular season. Pallino: verde sopra 1,10 · giallo 0,80–1,10 · rosso sotto 0,80. Valore, prezzo e stelle della pagella come in Dreamers.</p>`}
+document.addEventListener("click",e=>{if(typeof cur==="undefined"||cur!=="bdream"||!BDV.pl)return;const b=e.target.closest&&e.target.closest("[data-fopsz],[data-fosc],[data-fopgr]");if(!b)return;
+  if(b.dataset.fopsz){BDV.psz=b.dataset.fopsz;BDV.pln=0;BDV.pzo=null}
+  else if(b.dataset.fopgr){BDV.pgr=BDV.pgr===BDV.pl?null:BDV.pl}
+  else if(b.dataset.fosc){const S=foStagione(["2627","2526","2425"].includes(BDV.psz)?BDV.psz:"2627"),GT=S?(S.P[BDV.pl]||[]).length:0;let N=BDV.plnn===BDV.pl&&BDV.pln?BDV.pln:GT;N=Math.max(1,Math.min(GT,N+(+b.dataset.fosc)));BDV.pln=N>=GT?0:N;BDV.plnn=BDV.pl}
+  const y=scrollY;render();scrollTo(0,y)});
+document.addEventListener("toggle",e=>{const d=e.target;if(!d||!d.dataset||!d.dataset.fosz)return;try{if(!BDV.pzo||BDV.pzo.n!==BDV.pl)BDV.pzo={n:BDV.pl};BDV.pzo[d.dataset.fosz]=d.open}catch(x){}if(d.open&&!foStagione(d.dataset.fosz))foArc(d.dataset.fosz)},true);
