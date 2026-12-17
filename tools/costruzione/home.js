@@ -16,11 +16,26 @@ function hNotteC(){const D=notti();if(!D.length)return`<p class="hmvu">Nessuna p
   return`${nav}${filt}<div class="hnl">${L.length?L.map(row).join(""):`<p class="hmvu">Nessun giocatore delle rose in campo questa notte.</p>`}</div>`}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-fohso]");if(!b||cur!=="bdream")return;BDV.hso=ME;const y=scrollY;render();scrollTo(0,y)});
 
-/* CLASSIFICA della Home in stile tabella (come l'app NBA): V, P, %, distacco, serie; linea tratteggiata dopo l'8ª (playoff) */
-function hStand(st){const C=G.cfg.conf||{};
-  const pc=x=>{const n=x.w+x.l;if(!n)return".000";const v=x.w/n;return v>=1?"1.000":"."+String(Math.round(v*1000)).padStart(3,"0")};
+/* CLASSIFICA della Home in stile tabella (come l'app NBA): V, P, %, distacco, serie.
+   Un tasto cambia tra Est, Ovest e Generale (tutte e 30). Linea tratteggiata dopo l'8ª di ogni conference (playoff). */
+function hStand(st){const C=G.cfg.conf||{},v=["E","W","T"].includes(BDV.hcf)?BDV.hcf:(C[ME]==="W"?"W":"E");
+  const pc=x=>{const n=x.w+x.l;if(!n)return".000";const q=x.w/n;return q>=1?"1.000":"."+String(Math.round(q*1000)).padStart(3,"0")};
   const sr=f=>{if(!f||!f.length)return["–",""];const u=f[f.length-1];let n=0;for(let i=f.length-1;i>=0&&f[i]===u;i--)n++;return[u+n,u==="V"?"v":"p"]};
-  const tab=(c,tit)=>{const L=st.filter(x=>(C[x.t]==="E")===(c==="E")),T=L[0]||{w:0,l:0};
-    return`<div class="hst"><div class="hstr hd"><span class="hstt">${tit}</span><span>V</span><span>P</span><span>%</span><span>DIST</span><span>SERIE</span></div>${L.map((x,i)=>{const gb=((T.w-x.w)+(x.l-T.l))/2,[s,sc]=sr(x.f);
-      return`<button type="button" class="hstr${x.t===ME?" me":""}${i===7?" cut":""}" data-cd="team" data-t="${x.t}" aria-label="${i+1}. ${H(TM[x.t].name)}, ${x.w} vinte ${x.l} perse"><span class="hstt"><i>${i+1}</i>${badgeT(x.t)}<b>${H(x.t)}</b></span><span>${x.w}</span><span>${x.l}</span><span>${pc(x)}</span><span>${i===0||gb===0?"--":String(gb).replace(/^0\./,".")}</span><span class="${sc}">${s}</span></button>`}).join("")}</div>`};
-  return`<div class="hsts">${tab("E","EST")}${tab("W","OVEST")}<p class="hstn">Le prime 8 di ogni conference vanno ai playoff (sopra la linea tratteggiata). DIST = partite di distacco dalla prima, SERIE = vittorie (V) o sconfitte (P) di fila.</p></div>`}
+  const L=v==="T"?st:st.filter(x=>(C[x.t]==="E")===(v==="E")),T=L[0]||{w:0,l:0};
+  const tit=v==="T"?"LEGA":v==="E"?"EST":"OVEST";
+  const seg=`<div class="hseg" role="tablist" aria-label="Quale classifica">${[["E","Est"],["W","Ovest"],["T","Generale"]].map(([k,n])=>`<button type="button" class="${k===v?"on":""}" data-cd="hcf" data-k="${k}" role="tab" aria-selected="${k===v}">${n}</button>`).join("")}</div>`;
+  return`${seg}<div class="hst"><div class="hstr hd"><span class="hstt">${tit}</span><span>V</span><span>P</span><span>%</span><span>DIST</span><span>SERIE</span></div>${L.map((x,i)=>{const gb=((T.w-x.w)+(x.l-T.l))/2,[s,sc]=sr(x.f);
+      return`<button type="button" class="hstr${x.t===ME?" me":""}${v!=="T"&&i===7?" cut":""}" data-cd="team" data-t="${x.t}" aria-label="${i+1}. ${H(TM[x.t].name)}, ${x.w} vinte ${x.l} perse"><span class="hstt"><i>${i+1}</i>${badgeT(x.t)}<b>${H(x.t)}</b>${v==="T"?`<em class="hstc">${C[x.t]==="E"?"Est":"Ovest"}</em>`:""}</span><span>${x.w}</span><span>${x.l}</span><span>${pc(x)}</span><span>${i===0||gb===0?"--":String(gb).replace(/^0\./,".")}</span><span class="${sc}">${s}</span></button>`}).join("")}</div>
+    <p class="hstn">${v==="T"?"Tutte le 30 squadre insieme. I playoff si decidono per conference: le prime 8 dell'Est e le prime 8 dell'Ovest.":"Le prime 8 vanno ai playoff (sopra la linea tratteggiata)."} DIST = partite di distacco dalla prima, SERIE = vittorie (V) o sconfitte (P) di fila. Scorri di lato per cambiare scheda.</p>`}
+
+/* All'apertura: sempre la Home dell'ultimo salvataggio usato (i Salvataggi solo dal menu Altro) */
+function foAvvio(){try{const x=SV();if(!SAVE||!G){const id=x.cur&&x.list.some(y=>y.id===x.cur)?x.cur:(x.list[x.list.length-1]||{}).id;if(id)usaSalvo(id)}
+  return G&&G.cfg&&(G.cfg.teams||[]).length&&G.cfg.io?"home":"salvi"}catch(e){return"salvi"}}
+
+/* Home più interattiva: scorri a destra/sinistra sulla bacheca per passare tra Classifica, Turno e Stat. notte */
+(()=>{let x0=null,y0=0;document.addEventListener("touchstart",e=>{const b=e.target.closest&&e.target.closest(".hbs");if(!b||cur!=="bdream"){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  document.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;
+    const K=["c","t","r"],i=Math.max(0,K.indexOf(["t","c","r"].includes(BDV.hbt)?BDV.hbt:"c")),j=i+(dx<0?1:-1);if(j<0||j>2)return;BDV.hbt=K[j];BDV.hdir=dx<0?1:-1;render()},{passive:true})})();
+
+/* velocità: i calcoli pesanti del Mercato si fanno in anticipo quando il telefono è libero (e restano salvati fino al turno dopo) */
+setTimeout(()=>{const f=()=>{try{if(cur==="bdream"&&G&&G.base)quoteT()}catch(e){}setTimeout(()=>{try{if(cur==="bdream"&&G&&G.base)sqPotenza()}catch(e){}},400)};(window.requestIdleCallback||(c=>setTimeout(c,0)))(f,{timeout:8000})},3500);

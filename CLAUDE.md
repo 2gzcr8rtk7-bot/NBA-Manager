@@ -5,7 +5,10 @@
 - **Mai dati inventati**: solo dati veri NBA da ESPN (scaricati da `tools/espn_dati.mjs`).
 - **Immagini e file grafici**: quando cambiano, cambia nome o versione (es. `icone/icon-192-v2.png`, `stile.css?v=2`) così il telefono non tiene quelli vecchi.
 - **Pubblicazione**: aumenta sempre `CACHE` in `sw.js` (e i `?v=` in `index.html` e nella lista `BASE` di `sw.js` per i file cambiati).
-- Menu: barra in basso (`tools/costruzione/barra.js`) con Home, Lega, TV (Office TV, `officetv.js`), Statistiche, Gestione (Centro gestione: Roster, Centro medico, Regolamento) e Altro (pannello con Mercato, Chat, Sala trofei, Lottery, Salvataggi). Il vecchio menu in alto è nascosto.
+- Menu: barra in basso (`tools/costruzione/barra.js`) a pillola con 5 tasti: Lega (ventaglio: Turni, Calendario, Classifica, Playoff) · Office TV (`officetv.js`) · **Home al centro, più grande** · Gestione (ventaglio: Mercato, Centro Dati = Statistiche, Centro medico, Roster, Lottery) · Altro (ventaglio: Chat, Sala trofei, Salvataggi). Il vecchio menu in alto è nascosto.
+- All'apertura l'app va sempre alla Home dell'ultimo salvataggio (`foAvvio` in `home.js`); i Salvataggi solo dal menu Altro.
+- Stile unico (`nero.css`): sfondo nero, schede #16181d, un solo font (Barlow) dritto, azzurro #5aa9f8 per il tasto scelto, riga gialla sotto le schede attive.
+- Velocità: i calcoli pesanti (Mercato `quoteT`, forza squadre `sqPotenza`) si salvano nel telefono (`fo_ttc`, `fo_bpot`) e si preparano in anticipo quando il telefono è libero.
 - Il progetto **Dynasty-league** (2gzcr8rtk7-bot/Dynasty-league) **non va mai modificato**: si usa solo in lettura per copiare quello che serve.
 
 ## Cos'è

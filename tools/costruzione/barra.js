@@ -1,5 +1,5 @@
 /* ============ BARRA IN BASSO (Front Office) ============
-   6 tasti con simbolo: Home · Lega · TV · Statistiche · Gestione (Centro gestione: Roster, Centro medico, Regolamento) · Altro. «Altro» apre un pannello dal basso con tutte le altre voci.
+   5 tasti: Lega (ventaglio: Turni, Calendario, Classifica, Playoff) · Office TV · HOME (al centro, più grande) · Gestione (ventaglio: Mercato, Centro Dati, Centro medico, Roster, Lottery) · Altro (ventaglio: Chat, Sala trofei, Salvataggi).
    I tasti usano gli stessi comandi del gioco (data-cd="tab"/"gmgo"): li gestisce il motore Bleepers. */
 const FO_IC={
  home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h5v-5.5h3v5.5h5V10"/>',
@@ -18,20 +18,35 @@ const FO_IC={
  salvi:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>'
 };
 const foSvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${FO_IC[k]}</svg>`;
-const FO_LEGA=["turno","cal","cla","po","dr"];
-function foSel(){const V=window.BDV||{};if(V.open)return"lega";if(V.pl||V.sq)return"";const t=V.tab||"home";return t==="home"?"home":FO_LEGA.includes(t)?"lega":t==="tv"?"tv":t==="stat"?"stat":t==="gest"?"gest":"altro"}
+const FO_LEGA=["turno","cal","cla","po","dr"],FO_GEST=["fa","merc","calc","stat","gest","lot"];
+FO_IC.cal='<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>';
+FO_IC.cla='<path d="M5 6h14M5 12h14M5 18h14"/><circle cx="2.5" cy="6" r=".6"/><circle cx="2.5" cy="12" r=".6"/><circle cx="2.5" cy="18" r=".6"/>';
+FO_IC.po='<path d="M3 5h5v5H3zM3 14h5v5H3zM8 7.5h3v9H8M11 12h4M15 9.5h6v5h-6z"/>';
+FO_IC.turno='<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/>';
+/* che tasto della barra è acceso */
+function foSel(){const V=window.BDV||{};if(V.open)return"lega";if(V.pl||V.sq)return"";const t=V.tab||"home";return t==="home"?"home":FO_LEGA.includes(t)?"lega":t==="tv"?"tv":FO_GEST.includes(t)?"gest":"altro"}
+/* le voci dei menu a ventaglio: [icona, nome, comando, valore, acceso?] */
+function foVoci(m){const V=window.BDV||{},t=V.tab,gs=V.gs||"roster";
+  if(m==="lega")return[["turno","Turni","tab","turno",t==="turno"||!!V.open],["cal","Calendario","tab","cal",t==="cal"],["cla","Classifica","tab","cla",t==="cla"],["po","Playoff","tab","po",t==="po"]];
+  if(m==="gest")return[["merc","Mercato","tab","fa",t==="fa"||t==="merc"||t==="calc"],["stat","Centro Dati","tab","stat",t==="stat"],["med","Centro medico","gmgo","med",t==="gest"&&gs==="med"],["rosa","Roster","gmgo","roster",t==="gest"&&gs!=="med"],["lot","Lottery","tab","lot",t==="lot"]];
+  return[["chat","Chat","tab","chat",t==="chat"],["trofei","Sala trofei","tab","trofei",t==="trofei"],["salvi","Salvataggi","tab","salvi",t==="salvi"]]}
 function foBar(){let b=document.getElementById("fobar");if(!b){b=document.createElement("div");b.id="fobar";b.setAttribute("role","navigation");b.setAttribute("aria-label","Menu principale");document.body.appendChild(b)}
-  const s=foSel(),it=[["home","Home","tab","home"],["lega","Lega","tab","turno"],["tv","Office TV","tab","tv"],["stat","Statistiche","tab","stat"],["gest","Gestione","gmgo","roster"]];
-  b.innerHTML=it.map(([k,l,cd,v])=>`<button type="button" class="fob${s===k?" on":""}" data-cd="${cd}" data-k="${v}" aria-label="${l}"${s===k?' aria-current="page"':""}>${foSvg(k)}<small>${l==="Office TV"?"TV":l==="Statistiche"?"Stat":l}</small></button>`).join("")+
-   `<button type="button" class="fob${s==="altro"?" on":""}" data-fo="altro" aria-label="Altre sezioni" aria-haspopup="true">${foSvg("altro")}<small>Altro</small></button>`;
+  const s=foSel(),k=(id,l,att,ic)=>`<button type="button" class="fob${id==="home"?" fohome":""}${s===id?" on":""}" ${att} aria-label="${l}"${s===id?' aria-current="page"':""}>${foSvg(ic||id)}<small>${l}</small></button>`;
+  const h=k("lega","Lega",'data-fo="lega" aria-haspopup="true"')+k("tv","Office TV",'data-cd="tab" data-k="tv"',"tv")+k("home","Home",'data-cd="tab" data-k="home"')+k("gest","Gestione",'data-fo="gest" aria-haspopup="true"')+k("altro","Altro",'data-fo="altro" aria-haspopup="true"');
+  if(b.__h!==h){b.innerHTML=h;b.__h=h}
   document.body.classList.add("fo-bar");requestAnimationFrame(()=>{try{foFitBach()}catch(e){}})}
-function foAltro(){let p=document.getElementById("fosheet");if(p){p.remove();return}const V=window.BDV||{},t=V.tab,gs=V.gs||"roster";
-  const it=[["merc","Mercato","tab","fa",t==="fa"||t==="merc"],["chat","Chat","tab","chat",t==="chat"],["trofei","Sala trofei","tab","trofei",t==="trofei"],["lot","Lottery","tab","lot",t==="lot"],["salvi","Salvataggi","tab","salvi",t==="salvi"]];
-  p=document.createElement("div");p.id="fosheet";p.innerHTML=`<div class="fosb" data-fo="chiudi"></div><div class="fosp" role="menu" aria-label="Altre sezioni"><i class="fosg" aria-hidden="true"></i><div class="fosgr">${it.map(([k,l,cd,v,on])=>`<button type="button" role="menuitem" class="fosi${on?" on":""}" data-cd="${cd}" data-k="${v}">${foSvg(k)}<span>${l}</span></button>`).join("")}</div></div>`;
-  document.body.appendChild(p);requestAnimationFrame(()=>p.classList.add("su"))}
-document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-fo]");if(a){if(a.dataset.fo==="altro")foAltro();else{const p=document.getElementById("fosheet");if(p)p.remove()}return}
-  if(e.target.closest&&e.target.closest("#fosheet [data-cd]")){setTimeout(()=>{const p=document.getElementById("fosheet");if(p)p.remove();scrollTo(0,0)},0)}
-  else if(e.target.closest&&e.target.closest("#fobar [data-cd]"))setTimeout(()=>scrollTo(0,0),0)});
+/* menu a ventaglio: le voci escono ad arco sopra il tasto premuto */
+function foChiudi(subito){const p=document.getElementById("fosheet");if(!p)return;if(subito){p.remove();return}p.classList.remove("su");setTimeout(()=>p.remove(),180);document.querySelectorAll("#fobar .fob.ap").forEach(x=>x.classList.remove("ap"))}
+function foVentaglio(m,btn){const old=document.getElementById("fosheet");if(old){const was=old.dataset.m;foChiudi(true);document.querySelectorAll("#fobar .fob.ap").forEach(x=>x.classList.remove("ap"));if(was===m)return}
+  const it=foVoci(m),r=btn.getBoundingClientRect(),bar=document.getElementById("fobar").getBoundingClientRect(),W=innerWidth,n=it.length,R=Math.min(W/2-50,n>4?150:n>3?140:120),cx=W/2,cy=bar.top-4;
+  const a0=n>4?168:n>3?158:145,a1=180-a0;
+  const p=document.createElement("div");p.id="fosheet";p.dataset.m=m;
+  p.innerHTML=`<div class="fosb" data-fo="chiudi"></div><div class="fofan" role="menu" aria-label="${m==="lega"?"Lega":m==="gest"?"Gestione":"Altro"}">${it.map(([ic,l,cd,v,on],i)=>{const ang=(a0-(a0-a1)*(n>1?i/(n-1):.5))*Math.PI/180,x=cx+Math.cos(ang)*R,y=cy-Math.sin(ang)*R*.95-46;
+    return`<button type="button" role="menuitem" class="fofi${on?" on":""}" data-cd="${cd}" data-k="${v}" style="left:${Math.round(x)}px;top:${Math.round(y)}px;--dx:${Math.round(r.left+r.width/2-x)}px;--dy:${Math.round(cy-y)}px;transition-delay:${i*22}ms"><i>${foSvg(ic)}</i><span>${l}</span></button>`}).join("")}</div>`;
+  document.body.appendChild(p);btn.classList.add("ap");requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add("su")))}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-fo]");if(a){const m=a.dataset.fo;if(m==="chiudi")foChiudi();else foVentaglio(m,a);return}
+  if(e.target.closest&&e.target.closest("#fosheet [data-cd]")){setTimeout(()=>{foChiudi(true);scrollTo(0,0)},0)}
+  else if(e.target.closest&&e.target.closest("#fobar [data-cd]"))setTimeout(()=>{foChiudi(true);scrollTo(0,0)},0)});
 /* bacheca della Home: alta quanto lo schermo libero (finisce appena sopra la barra in basso, su qualsiasi iPhone) */
 function foFitBach(){const h=document.querySelector(".hbs"),bar=document.getElementById("fobar");if(!h)return;const top=h.getBoundingClientRect().top+scrollY,bh=bar?Math.max(0,innerHeight-bar.getBoundingClientRect().top):0;h.style.setProperty("height",Math.max(360,Math.round(innerHeight-top-bh-22))+"px","important")}
 addEventListener("resize",()=>{try{foFitBach()}catch(e){}});

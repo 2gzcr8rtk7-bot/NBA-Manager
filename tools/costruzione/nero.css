@@ -66,14 +66,119 @@ html body .hbs .htr,html body .hbs .hnr{background:#16181d!important;border-colo
 .otvhead{margin-bottom:10px}
 .otvbk{color:#5aa9f8!important}
 .otvbr.hd{border-bottom-color:var(--gold)!important}
-/* barra in basso a pillola */
-#fobar{left:12px!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important;padding:5px!important;border-radius:999px!important;background:rgba(32,34,40,.88)!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 10px 30px rgba(0,0,0,.6)!important}
-.fob{border-radius:999px!important;padding:7px 0 6px!important;color:#e9eaee!important;font:600 11px/1 var(--body)!important}
-.fob.on{background:#0c0d10!important;color:#fff!important}
-.fob.on svg{stroke:#fff!important}.fob.on[data-fo="altro"] svg circle{fill:#fff!important}
-.fob svg{width:24px!important;height:24px!important}
-.fosp{background:#16181d!important}
-#fobar{background:rgba(28,30,36,.97)!important}
+
 html body .hbach{margin-top:-6px!important}
 .otvside button{border-radius:999px!important}
 .fostand{margin:0 -4px}
+
+/* ===== v5: UN SOLO FONT IN TUTTA L'APP (Barlow), dritto ===== */
+html:root{--display:"Barlow",-apple-system,system-ui,sans-serif;--body:"Barlow",-apple-system,system-ui,sans-serif}
+html body,html body *{font-family:"Barlow",-apple-system,system-ui,sans-serif!important;font-style:normal!important}
+html body .drroom :is(h1,h2,h3,h4){letter-spacing:.01em!important}
+/* ===== BARRA IN BASSO: 5 tasti, Home al centro più grande ===== */
+#fobar{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important;z-index:60!important;display:grid!important;grid-template-columns:1fr 1fr 1.15fr 1fr 1fr!important;align-items:center!important;gap:2px!important;height:auto!important;padding:5px!important;border-radius:999px!important;background:rgba(28,30,36,.97)!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 10px 30px rgba(0,0,0,.6)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.fob{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;height:52px!important;border:0!important;border-radius:999px!important;padding:0!important;background:transparent!important;color:#e9eaee!important;font:600 11px/1 "Barlow",sans-serif!important;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.fob small{font:600 11px/1 "Barlow",sans-serif!important;white-space:nowrap}
+.fob svg{width:24px!important;height:24px!important;fill:none;stroke:currentColor!important;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fob[data-fo="altro"] svg circle{fill:currentColor;stroke:none}
+.fob.on,.fob.ap{background:#0c0d10!important;color:#fff!important}
+.fob.fohome{position:relative;height:64px!important;margin:-18px 4px 0!important;background:#5aa9f8!important;color:#04101f!important;box-shadow:0 6px 18px rgba(90,169,248,.35),0 0 0 5px #000!important}
+.fob.fohome svg{width:28px!important;height:28px!important;stroke-width:2}
+.fob.fohome small{font-weight:700!important}
+.fob.fohome.on{background:#5aa9f8!important;color:#04101f!important}
+.fob.fohome:not(.on){background:#2a2e37!important;color:#fff!important;box-shadow:0 0 0 5px #000!important}
+/* ===== MENU A VENTAGLIO ===== */
+#fosheet{position:fixed;inset:0;z-index:59}
+#fosheet .fosb{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .16s}
+#fosheet.su .fosb{opacity:1}
+.fofan{position:absolute;inset:0;pointer-events:none}
+.fofi{position:absolute;pointer-events:auto;width:84px;margin-left:-42px;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;color:#fff;padding:0;cursor:pointer;transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0;transition:transform .2s cubic-bezier(.2,.9,.3,1.25),opacity .14s;-webkit-tap-highlight-color:transparent}
+#fosheet.su .fofi{transform:none;opacity:1}
+.fofi i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#1f232b;border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.fofi.on i{background:#5aa9f8;border-color:#5aa9f8}
+.fofi.on i svg{stroke:#04101f}
+.fofi svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fofi span{font:700 12.5px/1.1 "Barlow",sans-serif;text-align:center;text-shadow:0 1px 4px #000}
+.fofi:active i{transform:scale(.92)}
+/* ===== HOME: selettore Est / Ovest / Generale ===== */
+.hseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 6px 10px;padding:4px;border-radius:999px;background:#1c1f26}
+.hseg button{height:34px;border:0;border-radius:999px;background:transparent;color:#a3a6ad;font:700 15px/1 "Barlow",sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.hseg button.on{background:#fff;color:#000}
+.hstc{margin-left:auto;padding:3px 7px;border-radius:999px;background:#262a33;color:#a3a6ad;font:600 11px/1 "Barlow",sans-serif;font-style:normal}
+.hbs{animation:foIn .18s ease}
+@keyframes foIn{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* ===== v5: STESSO STILE OVUNQUE ===== */
+/* titoli di sezione: testo bianco semplice, niente fasce oblique colorate */
+html body .drroom h2{display:flex!important;align-items:baseline!important;gap:10px!important;margin:18px 2px 10px!important;padding:0!important;background:none!important;border:0!important}
+html body .drroom h2::before,html body .drroom h2::after{display:none!important}
+html body .drroom h2 .t,html body .drroom h2 .t>span{background:none!important;clip-path:none!important;transform:none!important;padding:0!important;margin:0!important;box-shadow:none!important;border:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:800 21px/1.1 "Barlow",sans-serif!important;letter-spacing:.01em!important;text-transform:uppercase!important}
+html body .drroom h2 em{color:#8b8f98!important;-webkit-text-fill-color:#8b8f98!important;font:600 14px/1 "Barlow",sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+html body .drroom h3,html body .drroom h4{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
+/* intestazione della Lega: titolo bianco e schede sottolineate (come la Home) */
+html body .drhd{margin:4px 0 6px!important;padding:0!important;background:none!important;text-align:left!important}
+html body .drhd .drlogo{display:block!important;background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;font:800 26px/1 "Barlow",sans-serif!important;letter-spacing:.01em!important;text-shadow:none!important;filter:none!important}
+html body .drhd small{display:block!important;margin-top:4px!important;color:#8b8f98!important;font:500 13px/1.2 "Barlow",sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+html body .drtabs{display:flex!important;gap:24px!important;padding:0 2px!important;margin:6px 0 4px!important;background:transparent!important;border:0!important;border-bottom:1px solid #1f2229!important;border-radius:0!important;overflow-x:auto!important}
+html body .drtabs button{flex:0 0 auto!important;height:40px!important;min-width:0!important;padding:0 2px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#8b8f98!important;font:700 17px/1 "Barlow",sans-serif!important;text-transform:none!important;letter-spacing:0!important;border-bottom:3px solid transparent!important}
+html body .drtabs button[aria-selected="true"],html body .drtabs button.on{color:#fff!important;border-bottom-color:var(--gold)!important;background:transparent!important}
+html body .drtabs button span{font:inherit!important;color:inherit!important;background:none!important}
+/* Centro Dati: schede scure al posto delle fasce colorate */
+html body .effbig{background:#1a1d23!important;border:1px solid #2a2e37!important;box-shadow:none!important;color:#fff!important;border-radius:16px!important;min-height:64px!important}
+html body .effbig::before,html body .effbig::after{display:none!important}
+html body .effbig i{background:#262a33!important;color:#5aa9f8!important}
+html body .effbig *{text-shadow:none!important}
+/* notti e frecce: stesse forme ovunque */
+html body .sndate{background:transparent!important;border:0!important}
+html body .sndate>button,html body .sndate>div>button,html body .hmar,html body .otvwk{width:40px!important;height:40px!important;border-radius:50%!important;border:0!important;background:#1c1f26!important;color:#fff!important;box-shadow:none!important}
+html body .sndate b,html body .htnv b{color:#fff!important;-webkit-text-fill-color:#fff!important;font:800 19px/1 "Barlow",sans-serif!important;letter-spacing:.01em!important}
+html body .sndate small,html body .htnv span{color:#8b8f98!important}
+html body .htnv{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:10px 6px!important;background:transparent!important}
+/* tutti i selettori (Tutte/I miei, PDK/EFF/BOX, Spurs/Cavaliers…): pillola bianca = scelto */
+html body :is(.snsw,.hnf,.otvside,.cdsw,.stsw,.hmh){gap:6px!important}
+html body :is(.snsw,.hnf,.otvside,.cdsw,.stsw) button{height:34px!important;padding:0 14px!important;border-radius:999px!important;border:0!important;background:#1c1f26!important;color:#c9cbd1!important;box-shadow:none!important;font:700 14px/1 "Barlow",sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+html body :is(.snsw,.hnf,.otvside,.cdsw,.stsw) button:is(.on,[aria-pressed="true"],[aria-selected="true"]){background:#fff!important;color:#000!important}
+html body .hso{border-radius:999px!important}
+/* schede delle liste: stesso grigio scuro, angoli tondi */
+html body :is(.snrow,.hmcard,.cdnw,.hnl,.htl){background-color:#16181d!important;border-color:#2a2e37!important}
+html body .snrow{border-radius:14px!important}
+html body .snrow .wedge{background:transparent!important}
+/* barra di ricerca */
+html body .hsrch{background:#16181d!important;border:1px solid #2a2e37!important;border-radius:999px!important}
+/* Classifica Generale: conference più discreta */
+.hstc{padding:2px 6px;font-size:10.5px}
+html body .drhd .drlogo{display:none!important}
+html body .drtabs button[aria-pressed="true"]{color:#fff!important;border-bottom-color:var(--gold)!important}
+/* righe con il colore della squadra (Turno, Calendario…): fondo scuro uguale ovunque, colore solo come filo a sinistra */
+html body .drroom :is(.drr.tint,.drcal .tint,.drms .drm,.drcal){background:#16181d!important;background-image:none!important;border-color:#2a2e37!important;box-shadow:none!important}
+html body .drroom .drr.tint{box-shadow:inset 3px 0 0 var(--tc,#2a2e37)!important;border-radius:12px!important}
+html body .drroom .drcal .tint{box-shadow:inset 3px 0 0 var(--tc,#2a2e37)!important}
+html body .drroom .drms{gap:8px!important}
+html body .drroom .drms .drm{border-radius:14px!important;border:1px solid #2a2e37!important;overflow:hidden}
+html body .drroom .drms .drm::before,html body .drroom .drms .drm::after{display:none!important}
+html body .drroom .drn,html body .drroom .drr b{color:#fff!important;text-shadow:none!important}
+/* riquadri evidenziati (Centro medico, avvisi): scuri come il resto */
+html body .drroom .cdcta{background:#16181d!important;background-image:none!important;border:1px solid #2a2e37!important;box-shadow:none!important;border-radius:16px!important}
+html body .drroom h4.drplh{background:none!important;border:0!important;color:#fff!important;padding-left:0!important}
+html body .drroom h4.drplh::before{display:none!important}
+/* Sala trofei: niente oro/viola, stesse schede */
+html body .sala-oro,html body .bdsala{background:transparent!important;background-image:none!important}
+html body .s3go{background:#16181d!important;background-image:none!important;border:1px solid #2a2e37!important;box-shadow:none!important;border-radius:16px!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .s3go *{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important}
+html body .tbl-wrap,html body table.gmh{background:#16181d!important;border-color:#2a2e37!important;box-shadow:none!important}
+html body table.gmh th{background:#000!important;color:#fff!important}
+html body table.gmh td{border-color:#2a2e37!important}
+html body table.gmh .bdstw{background:transparent!important;box-shadow:none!important}
+/* Mercato: niente viola */
+html body .bdslot,html body .bdslm,html body .bdslots,html body .bdtrm{background:#16181d!important;background-image:none!important;border-color:#2a2e37!important;box-shadow:none!important}
+html body .bdslot.me{box-shadow:inset 0 0 0 1.5px #5aa9f8!important}
+html body .cdbtn,html body .drroom .cdbtn{background:#5aa9f8!important;color:#04101f!important;border:0!important;border-radius:999px!important;box-shadow:none!important}
+html body .drroom .drlg{background:transparent!important;background-image:none!important;box-shadow:none!important}
+html body .drroom .drm .drst{width:4px!important;min-width:4px!important;border-radius:4px!important;opacity:.9}
+html body .drroom .drr{background:#16181d!important;background-image:none!important}
+html body .drroom .drr.tint{box-shadow:inset 3px 0 0 var(--tc,#2a2e37)!important}
+html body .drroom .drn b{font:700 15px/1.1 "Barlow",sans-serif!important;text-transform:none!important}
+/* Salvataggi: via la cartella delle leghe con persone vere e «Aggiorna con un prompt» */
+html body .cdsvf[data-f="u"],html body .cdsvu{display:none!important}
+html body .cdsvf,html body .cdsvc{background:#16181d!important;border-color:#2a2e37!important;box-shadow:none!important}
+html body .cdsvb button:not(.alt){background:#5aa9f8!important;background-image:none!important;color:#04101f!important;border:0!important;box-shadow:none!important}
+html body .cdsvb button{border-radius:999px!important}
