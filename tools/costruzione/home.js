@@ -32,10 +32,7 @@ function hStand(st){const C=G.cfg.conf||{},v=["E","W","T"].includes(BDV.hcf)?BDV
 function foAvvio(){try{const x=SV();if(!SAVE||!G){const id=x.cur&&x.list.some(y=>y.id===x.cur)?x.cur:(x.list[x.list.length-1]||{}).id;if(id)usaSalvo(id)}
   return G&&G.cfg&&(G.cfg.teams||[]).length&&G.cfg.io?"home":"salvi"}catch(e){return"salvi"}}
 
-/* Home più interattiva: scorri a destra/sinistra sulla bacheca per passare tra Classifica, Turno e Stat. notte */
-(()=>{let x0=null,y0=0;document.addEventListener("touchstart",e=>{const b=e.target.closest&&e.target.closest(".hbs");if(!b||cur!=="bdream"){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-  document.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;
-    const K=["n","c","t","r"],i=Math.max(0,K.indexOf(["n","t","c","r"].includes(BDV.hbt)?BDV.hbt:"n")),j=i+(dx<0?1:-1);if(j<0||j>3)return;BDV.hbt=K[j];BDV.hdir=dx<0?1:-1;render()},{passive:true})})();
+/* (tolto: lo scorrimento di lato per cambiare scheda si sovrapponeva ad altre funzioni) */
 
 /* velocità: i calcoli pesanti del Mercato si fanno in anticipo quando il telefono è libero (e restano salvati fino al turno dopo) */
 setTimeout(()=>{const f=()=>{try{if(cur==="bdream"&&G&&G.base)quoteT()}catch(e){}setTimeout(()=>{try{if(cur==="bdream"&&G&&G.base)sqPotenza()}catch(e){}},400)};(window.requestIdleCallback||(c=>setTimeout(c,0)))(f,{timeout:8000})},3500);
@@ -45,7 +42,7 @@ setTimeout(()=>{const f=()=>{try{if(cur==="bdream"&&G&&G.base)quoteT()}catch(e){
    annunci di vendita e scambi ufficiali tra franchigie (notizie della lega). */
 function hNotteDati(){const D=Object.keys(TV.days).sort().filter(d=>(TV.days[d]||[]).some(g=>g[7]&&TV.box[g[7]]));const d=D[D.length-1];if(!d)return null;
   const R=[];(TV.days[d]||[]).forEach(g=>{const b=g[7]&&TV.box[g[7]];if(!b)return;[["a",g[0],g[1]],["h",g[1],g[0]]].forEach(([s,tm,vs])=>(b[s]||[]).forEach(r=>{const m=+(String(r[2]).split(":")[0])||0;if(m<=0)return;R.push({n:r[0],tm,vs,casa:s==="h",tit:!!r[1],min:m,pt:r[3],rb:r[6],as:r[7],st:r[8],bl:r[9],to:r[10],pdk:r[19]||0})}))});return{d,R}}
-function hNews(st){const OW=otvOwn(),N0=hNotteDati(),f=["tutte","top","flop","rumors","scambi"].includes(BDV.hnf)?BDV.hnf:"tutte";
+function hNews(st,mini){const OW=otvOwn(),N0=hNotteDati(),f=mini?"tutte":["tutte","top","flop","rumors","scambi","inf"].includes(BDV.hnf)?BDV.hnf:"tutte";
   const f1=v=>(Math.round(v*10)/10).toFixed(1).replace(".",","),dd=d=>{const x=new Date(d+"T12:00:00Z");return x.getUTCDate()+" "+["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"][x.getUTCMonth()]};
   const own=n=>OW[n]?`<span class="nwown">${badgeT(OW[n])}<i>${OW[n]===ME?"tuo":H(TM[OW[n]].nick)}</i></span>`:`<span class="nwown fa"><i>free agent</i></span>`;
   const riga=p=>`${p.pt} PT · ${p.rb} RB · ${p.as} AS${p.st+p.bl>=3?` · ${p.st} ST · ${p.bl} BL`:""}`;
@@ -68,22 +65,55 @@ function hNews(st){const OW=otvOwn(),N0=hNotteDati(),f=["tutte","top","flop","ru
   try{const oggi=oggiUS(),sd=[...oggi].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7),B=BOT.slice().sort((a,b)=>((sd^a.charCodeAt(0)*977^b.length)%7)-((sd^b.charCodeAt(0)*977^a.length)%7)||a.localeCompare(b));let n=0;
     for(const b of B){if(n>=3)break;const s=statoB(b);if(!s||!s.p)continue;const conf=(G.cfg.conf||{})[b]==="W"?"Ovest":"Est";
       ev.push({k:"rumors",ts:7e15-n,t:b,tit:"Radar mercato",txt:s.f==="compra"?`I <b>${H(TM[b].nick)}</b> (${s.p}° a ${conf}) cercano rinforzi: il GM ${s.zona?"vuole blindare i playoff":"punta a rientrare in corsa"}.`:`I <b>${H(TM[b].nick)}</b> (${s.p}° a ${conf}) potrebbero vendere: il GM ${s.mom==="inizio"?"valuta un progetto lungo":"pensa già alla prossima stagione"}.`,d:oggi});n++}}catch(e){}
-  const TAG={top:["TOP","g"],flop:["FLOP","r"],rumors:["RUMORS","y"],scambi:["SCAMBIO","b"]};
+  /* infortuni veri (ESPN) dei giocatori delle franchigie */
+  try{const IL=(typeof INFORTUNI!=="undefined"&&INFORTUNI.lista)||[],vv=n=>{try{return typeof foValDR==="function"?foValDR(n)||0:0}catch(e){return 0}};
+    IL.filter(x=>OW[x.p]&&(x.stato==="out"||x.stato==="dtd"||x.stato==="day-to-day"||x.stato)).sort((a,b)=>(OW[b.p]===ME)-(OW[a.p]===ME)||vv(b.p)-vv(a.p)).slice(0,25).forEach((x,i)=>ev.push({k:"inf",ts:6e15-i,t:OW[x.p],pl:x.p,tit:OW[x.p]===ME?"Infortunio · tuo giocatore":"Infortunio",txt:`<b>${H(x.p)}</b> (${H(TM[OW[x.p]].nick)}): ${x.stato==="out"?"fuori":"in dubbio"} · ${H(x.tipo||"")}${x.rientro?` · ${H(x.rientro)}`:""}.`,d:null}))}catch(e){}
+  const TAG={top:["TOP","g"],flop:["FLOP","r"],rumors:["MERCATO","y"],scambi:["SCAMBIO","b"],inf:["INFORTUNIO","p"]};
   const L=ev.filter(e=>f==="tutte"||e.k===f).sort((a,b)=>b.ts-a.ts).slice(0,40);
   const conta=k=>ev.filter(e=>k==="tutte"||e.k===k).length;
-  const chips=`<div class="nwch" role="tablist">${[["tutte","Tutte"],["top","Top"],["flop","Flop"],["rumors","Rumors"],["scambi","Scambi"]].map(([k,l])=>`<button type="button" class="${k===f?"on":""}" data-cd="hnf" data-k="${k}" role="tab" aria-selected="${k===f}">${l}<i>${conta(k)}</i></button>`).join("")}</div>`;
+  const chips=`<div class="nwch" role="tablist">${[["tutte","Tutte"],["top","Top"],["flop","Flop"],["rumors","Mercato"],["scambi","Scambi"],["inf","Infortuni"]].map(([k,l])=>`<button type="button" class="${k===f?"on":""}" data-cd="hnf" data-k="${k}" role="tab" aria-selected="${k===f}">${l}<i>${conta(k)}</i></button>`).join("")}</div>`;
   const item=e=>`<button type="button" class="nwi nw-${e.k}" ${e.pl?`data-cd="pl" data-n="${H(e.pl)}"`:e.t?`data-cd="team" data-t="${e.t}"`:""}><span class="nwil">${e.t?badgeT(e.t):""}${e.t2?`<span class="nwil2">${badgeT(e.t2)}</span>`:""}</span><span class="nwib"><span class="nwih"><em class="nwtag ${TAG[e.k][1]}">${TAG[e.k][0]}</em><b>${e.tit}</b><small>${e.d?dd(e.d):""}</small></span><span class="nwit">${e.txt}</span></span></button>`;
-  const vuoto={top:"Nessuna partita finita ancora.",flop:"Nessuna partita finita ancora.",rumors:"Nessuna voce di mercato per ora.",scambi:"Nessuno scambio ufficiale tra franchigie per ora: appena i GM chiudono un affare compare qui.",tutte:"Ancora nessuna notizia."};
+  const vuoto={inf:"Nessun infortunio tra i giocatori delle franchigie.",top:"Nessuna partita finita ancora.",flop:"Nessuna partita finita ancora.",rumors:"Nessuna voce di mercato per ora.",scambi:"Nessuno scambio ufficiale tra franchigie per ora: appena i GM chiudono un affare compare qui.",tutte:"Ancora nessuna notizia."};
   /* scorciatoie: classifica, turno, migliore della notte */
   let sc="";try{const C=G.cfg.conf||{},cf=C[ME]==="W"?"W":"E",Lc=st.filter(x=>(C[x.t]==="E")===(cf==="E")),pos=Lc.findIndex(x=>x.t===ME)+1,me=st.find(x=>x.t===ME)||{w:0,l:0};
     const k=Math.max(k0(),Math.min(NT,kNow())),W=week(k),P=pairs(k),pr=P.find(p=>p.includes(ME)),vs=pr?pr.find(x=>x!==ME):null,A=vs?squadra(k,ME,W):null,B=vs?squadra(k,vs,W):null,sco=W.started&&A&&A.score!=null&&B&&B.score!=null;
-    sc=`<div class="nwsc"><button type="button" data-cd="hbt" data-k="c"><small>Classifica</small><b>${pos}° ${cf==="E"?"Est":"Ovest"}</b><i>${me.w}-${me.l}</i></button><button type="button" data-cd="hbt" data-k="t"><small>Turno ${k}${W.started&&!W.closed?` <em class="nwlive">LIVE</em>`:""}</small><b>${vs?`vs ${H(TM[vs].nick)}`:"riposo"}</b><i>${sco?`${f1(A.score)}–${f1(B.score)}`:W.closed?"finale":"da giocare"}</i></button><button type="button" data-cd="hbt" data-k="r"><small>Stat. notte</small><b>${top[0]?H(top[0].n.split(" ").slice(-1)[0]):"–"}</b><i>${top[0]?f1(top[0].pdk)+" PDK":"nessuna partita"}</i></button></div>`}catch(e){console.error(e)}
+    const tm=TM[ME]||{};sc=`<button type="button" class="nwme" data-cd="hbt" data-k="t" aria-label="La tua squadra: ${pos}° ${cf==="E"?"Est":"Ovest"}, turno ${k}"><span class="nwmel">${badgeT(ME)}</span><span class="nwmec"><b>${H(tm.nick||ME)}</b><small>${pos}° ${cf==="E"?"Est":"Ovest"} · ${me.w}-${me.l}</small></span><span class="nwmer"><small>Turno ${k}${W.started&&!W.closed?` <em class="nwlive">LIVE</em>`:W.closed?" · finale":""}</small>${vs?`<b>${sco?`${f1(A.score)} <i>–</i> ${f1(B.score)}`:"vs"}</b><small>${sco?"":""}${badgeT(vs)} ${H(TM[vs].nick)}</small>`:`<b>riposo</b>`}</span></button>`}catch(e){console.error(e)}
   const cardF=(p,i)=>`<button type="button" class="nwtop flop" data-cd="pl" data-n="${H(p.n)}" aria-label="Flop: ${H(p.n)}, ${f1(p.pdk)} PDK"><span class="nwtr">FLOP</span><span class="nwtl">${badgeT(p.tm)}</span><b>${H(p.n)}</b><small>${p.min}' · ${riga(p)}</small><span class="nwtp">${f1(p.pdk)}<i>PDK</i></span>${own(p.n)}</button>`;
   const strip=top.map(card).join("")+flop.map(cardF).join("");
-  return`${sc}${top.length?`<div class="nwsec"><b>Top e flop della notte</b><small>${dd(N0.d)} · tocca per fermare</small></div><div class="nwcar" data-auto="1"><div class="nwtrk">${strip}<span class="nwsep" aria-hidden="true"></span>${strip.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ')}</div></div>`:""}
-  <div class="nwsec"><b>Notizie</b><small>tocca per aprire</small></div>${chips}<div class="nwl">${L.length?L.map(item).join(""):`<p class="nwvu">${vuoto[f]}</p>`}</div>`}
+  if(mini){const M=ev.filter(e=>e.k!=="top"&&e.k!=="flop"&&(e.t===ME||e.t2===ME)).sort((a,b)=>b.ts-a.ts);const Z=(M.length?M:ev.filter(e=>e.k==="scambi"||e.k==="rumors").sort((a,b)=>b.ts-a.ts)).slice(0,mini);return Z.length?Z.map(item).join(""):`<p class="nwvu">Nessuna notizia sui ${H(TM[ME].nick)} per ora.</p>`}
+  return`<div class="nwsec"><b>News della lega</b><small>${N0?"notte del "+dd(N0.d):""}</small></div>${chips}<div class="nwl">${L.length?L.map(item).join(""):`<p class="nwvu">${vuoto[f]}</p>`}</div>`}
 
-/* striscia Top e flop che scorre da sola (la lista è ripetuta due volte, così riparte senza scatti); si ferma 5 secondi dopo che la tocchi */
-(()=>{let ferma=0,ult=0,acc=0;const passo=t=>{const c=document.querySelector('.nwcar[data-auto]');if(c&&!document.hidden&&t>ferma){const dt=ult?Math.min(64,t-ult):16;acc+=dt*0.028;const n=Math.floor(acc);if(n>=1){acc-=n;const tr=c.firstElementChild,met=tr?tr.scrollWidth/2:0;let x=c.scrollLeft+n;if(met&&x>=met)x-=met;c.scrollLeft=x}}ult=t;requestAnimationFrame(passo)};requestAnimationFrame(passo);
-  const stop=e=>{if(e.target.closest&&e.target.closest('.nwcar'))ferma=performance.now()+5000};
-  document.addEventListener("touchstart",stop,{passive:true});document.addEventListener("pointerdown",stop,{passive:true});document.addEventListener("wheel",stop,{passive:true})})();
+
+
+/* ===================== HOME DELLA FRANCHIGIA =====================
+   La partita del turno in corso (come nella sfida), posizione, prossimo turno, prossima partita NBA,
+   probabilità playoff, infortunati, migliore del turno, chi gioca stanotte, ultime notizie. Tutto dal gioco e da ESPN. */
+function hFranchigia(st){const f1=v=>v==null?"—":(Math.round(v*10)/10).toFixed(1).replace(".",","),C=G.cfg.conf||{},cf=C[ME]==="W"?"W":"E",cfN=cf==="E"?"Est":"Ovest";
+  const k=Math.max(k0(),Math.min(NT,kNow())),W=week(k),pr=pairs(k).find(p=>p.includes(ME)),vs=pr?pr.find(x=>x!==ME):null;
+  const GIT=["dom","lun","mar","mer","gio","ven","sab"],MS=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"],dIt2=d=>{const x=new Date(d+"T12:00:00Z");return GIT[x.getUTCDay()]+" "+x.getUTCDate()+" "+MS[x.getUTCMonth()]};
+  let live="";
+  if(vs){const A=squadra(k,ME,W),B=squadra(k,vs,W),pa=W.closed?null:proiez(k,ME,W),pb=W.closed?null:proiez(k,vs,W);let pw=50;if(W.closed)pw=A.score>B.score?100:A.score<B.score?0:50;else if(pa!=null&&pb!=null){const left=Math.max(.15,1-W.nights/W.len);pw=Math.round(100/(1+Math.exp(-(pa-pb)/(40*left+8))))}
+    const lead=A.score!=null&&B.score!=null&&A.score!==B.score?(A.score>B.score?ME:vs):null;
+    const lato=(t,T,p,r)=>`<div class="fhs${r?" r":""}${lead===t?" lead":""}"><span class="fhl">${badgeT(t)}</span><span class="fhn"><b>${f1(T.score)}</b><small>${p!=null?`proiez. ${f1(p)}`:`${T.played}/10 titolari`}</small></span></div>`;
+    const stato=W.closed?"Finale":W.started?`<em class="nwlive">LIVE</em>`:"Da giocare";
+    live=`<button type="button" class="fhlive" data-cd="open" data-k="${k}" data-a="${pr[0]}" data-b="${pr[1]}" aria-label="Turno ${k}: ${H(TM[ME].nick)} contro ${H(TM[vs].nick)}"><span class="fhtop"><small>Turno ${k}</small>${stato}<small>${W.closed?"":`notte ${Math.min(W.len,W.nights||0)}/${W.len}`}</small></span>
+      <span class="fhrow">${lato(ME,A,pa,0)}<span class="fhvs">VS</span>${lato(vs,B,pb,1)}</span>
+      <span class="fhnm"><b>${H(TM[ME].nick)}</b><b>${H(TM[vs].nick)}</b></span>
+      <span class="fhbar"><i style="width:${pw}%"></i></span><span class="fhpct"><small>${pw}% ${W.closed?"":"vittoria"}</small><small>${100-pw}%</small></span></button>`}
+  else live=`<div class="fhlive fhrip"><b>Turno ${k}: riposo</b><small>Questo turno i ${H(TM[ME].nick)} non giocano.</small></div>`;
+  /* caselle */
+  const box=[];
+  try{const L=st.filter(x=>(C[x.t]==="E")===(cf==="E")),i=L.findIndex(x=>x.t===ME),me=L[i]||{w:0,l:0,f:[]},F=me.f||[],u=F[F.length-1];let n=0;for(let j=F.length-1;j>=0&&F[j]===u;j--)n++;
+    box.push(`<button type="button" class="fhb" data-cd="hbt" data-k="c"><small>Classifica</small><b>${i+1}° ${cfN}</b><i>${me.w}-${me.l}${u?` · serie <span class="${u==="V"?"v":"p"}">${u}${n}</span>`:""}${i>=0?(i<8?" · zona playoff":" · fuori playoff"):""}</i></button>`)}catch(e){}
+  try{const k2=k+1<=NT?k+1:null,p2=k2?pairs(k2).find(p=>p.includes(ME)):null,v2=p2?p2.find(x=>x!==ME):null;
+    box.push(`<button type="button" class="fhb" data-cd="tab" data-k="cal"><small>Prossimo turno</small><b>${k2?(v2?`vs ${H(TM[v2].nick)}`:"riposo"):"stagione finita"}</b><i>${k2?`turno ${k2}${TURNI[k2-1]?` · dal ${dIt2(TURNI[k2-1][0])}`:""}`:""}</i></button>`)}catch(e){}
+  try{const og=oggiUS(),D=Object.keys(TV.days).sort().filter(d=>d>=og);let G0=null,d0=null;for(const d of D){const g=(TV.days[d]||[]).find(g=>(g[0]===ME||g[1]===ME)&&g[5]!=="F");if(g){G0=g;d0=d;break}}
+    if(G0){const casa=G0[1]===ME,opp=casa?G0[0]:G0[1],ora=String(G0[6]||""),dd=/\+1/.test(ora)?(()=>{const x=new Date(d0+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+1);return x.toISOString().slice(0,10)})():d0;
+      box.push(`<button type="button" class="fhb" data-cd="tab" data-k="tv"><small>Prossima partita NBA</small><b>${casa?"vs":"@"} ${H(TM[opp]?TM[opp].nick:opp)}</b><i>${dIt2(dd)}${ora?` · ${H(ora.replace("+1",""))}`:""}</i></button>`)}}catch(e){}
+  try{const Q=quoteT();if(Q&&Q.po&&Q.po[ME]!=null)box.push(`<button type="button" class="fhb" data-cd="tab" data-k="cla"><small>Probabilità</small><b>Playoff ${Math.round(Q.po[ME]*100)}%</b><i>titolo ${Q.tit[ME]<.01&&Q.tit[ME]>0?"<1":Math.round((Q.tit[ME]||0)*100)}% · stima del gioco</i></button>`)}catch(e){}
+  try{const R=(roseNow()[ME]||[]),IL=(typeof INFORTUNI!=="undefined"&&INFORTUNI.lista)||[],I=IL.filter(x=>R.includes(x.p));
+    box.push(`<button type="button" class="fhb${I.length?" warn":""}" data-cd="gmgo" data-k="med"><small>Infermeria</small><b>${I.length?`${I.length} ${I.length===1?"infortunato":"infortunati"}`:"tutti disponibili"}</b><i>${I.length?H(I.slice(0,2).map(x=>x.p.split(" ").slice(-1)[0]+(x.stato==="out"?" (out)":" (dubbio)")).join(", "))+(I.length>2?"…":""):"nessuno in infermeria"}</i></button>`)}catch(e){}
+  try{if(vs){const A=squadra(k,ME,W),T=(A.top||[]).filter(x=>x&&x.e!=null).sort((a,b)=>b.e-a.e)[0];if(T)box.push(`<button type="button" class="fhb" data-cd="pl" data-n="${H(T.n)}"><small>Migliore del turno</small><b>${H(T.n.split(" ").slice(-1)[0])}</b><i>${f1(T.e)} PDK</i></button>`)}}catch(e){}
+  try{const og=oggiUS(),Gs=(TV.days[og]||[]).filter(g=>g[5]!=="F"),sq=new Set(Gs.flatMap(g=>[g[0],g[1]])),R=(roseNow()[ME]||[]).filter(n=>PL[n]&&sq.has(PL[n].nba));
+    box.push(`<button type="button" class="fhb" data-cd="tab" data-k="tv"><small>Stanotte</small><b>${R.length?`${R.length} ${R.length===1?"giocatore":"giocatori"} in campo`:"nessuno in campo"}</b><i>${Gs.length} partite NBA</i></button>`)}catch(e){}
+  return`${live}<div class="fhg">${box.join("")}</div><div class="nwsec"><b>Ultime sui ${H(TM[ME].nick)}</b><button type="button" class="fhall" data-cd="hbt" data-k="w">Tutte le news ›</button></div><div class="nwl">${hNews(st,3)}</div>`}

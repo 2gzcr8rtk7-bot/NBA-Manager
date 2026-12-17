@@ -6,7 +6,7 @@
 <title>Front Office</title>
 <meta name="description" content="Front Office: guida una franchigia NBA contro 29 GM bot, con le partite NBA vere">
 <meta name="theme-color" content="#000000">
-<script>try{var t=localStorage.getItem("fo_tema");if(t&&t!=="nero")document.documentElement.dataset.tema=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem("fo_tema");if(t&&t!=="nero")document.documentElement.dataset.tema=t;var f=localStorage.getItem("fo_font");if(f&&f!=="barlow")document.documentElement.dataset.font=f}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,7 +15,7 @@
 <link rel="icon" href="icone/icon-192-v1.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="font/barlow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stile.css?v=6">
+<link rel="stylesheet" href="stile.css?v=7">
 <style>html::after{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--topc,var(--hd1,#0f1b44));z-index:898;pointer-events:none}html:not(#z){background-color:var(--topc,var(--hd1,#0f1b44))!important}body{min-height:100vh;min-height:100dvh}</style>
 </head>
 <body>
@@ -28,8 +28,8 @@
 <script src="dati/stagione.js?v=1"></script>
 <script src="dati/giocatori.js?v=1"></script>
 <script src="dati/valori.js?v=1"></script>
-<script src="core.js?v=6"></script>
-<script src="gioco.js?v=6"></script>
+<script src="core.js?v=7"></script>
+<script src="gioco.js?v=7"></script>
 <script>
 document.getElementById("lgreload").onclick=()=>location.reload();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});

@@ -2392,6 +2392,25 @@ html body .hbs .hts{font:800 17px/1 var(--display)!important;font-style:normal!i
 .hns .dd{color:#4ade80}.hns .neg{color:#f87171}
 .hnr.nb{padding:7px 6px}
 
+@font-face{font-family:"Oswald";font-style:normal;font-weight:400;font-display:swap;src:url(font/oswald-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Oswald";font-style:normal;font-weight:500;font-display:swap;src:url(font/oswald-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Oswald";font-style:normal;font-weight:600;font-display:swap;src:url(font/oswald-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Oswald";font-style:normal;font-weight:700;font-display:swap;src:url(font/oswald-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Roboto Condensed";font-style:normal;font-weight:400;font-display:swap;src:url(font/roboto-condensed-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Roboto Condensed";font-style:normal;font-weight:500;font-display:swap;src:url(font/roboto-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Roboto Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(font/roboto-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Roboto Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(font/roboto-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Roboto Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(font/roboto-condensed-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:400;font-display:swap;src:url(font/saira-condensed-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:500;font-display:swap;src:url(font/saira-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(font/saira-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(font/saira-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(font/saira-condensed-latin-800-normal.woff2) format("woff2")}
+html{--fo-font:"Barlow",-apple-system,system-ui,sans-serif}
+html[data-font="oswald"]{--fo-font:"Oswald","Barlow",sans-serif}
+html[data-font="roboto"]{--fo-font:"Roboto Condensed","Barlow",sans-serif}
+html[data-font="saira"]{--fo-font:"Saira Condensed","Barlow",sans-serif}
+html[data-font="oswald"] body{letter-spacing:.01em}
 /* ===== TEMI (Impostazioni → Stile app). Ogni tema cambia solo questi colori ===== */
 html{--fo-bg:#000;--fo-bg2:#0c0d10;--fo-card:#16181d;--fo-card2:#1c1f26;--fo-card3:#262a33;--fo-line:#2a2e37;--fo-acc:#5aa9f8;--fo-acc2:#2f80ed;--fo-ink:#04101f;--fo-tab:#f5b400;--fo-me:#1d2a3f;--fo-hero:#243552;--fo-hero2:#35507a;--fo-bar:rgba(28,30,36,.97);--fo-glow:rgba(90,169,248,.35);--fo-soft:rgba(90,169,248,.18)}
 html[data-tema="dreamers"]{--fo-bg:#0c0618;--fo-bg2:#07030f;--fo-card:#1a1030;--fo-card2:#221640;--fo-card3:#2c1d50;--fo-line:#36265e;--fo-acc:#a78bfa;--fo-acc2:#7c3aed;--fo-ink:#14062e;--fo-tab:#c084fc;--fo-me:#3b2378;--fo-hero:#4c2a8f;--fo-hero2:#6d43c4;--fo-bar:rgba(30,18,56,.97);--fo-glow:rgba(167,139,250,.4);--fo-soft:rgba(167,139,250,.2)}
@@ -2474,13 +2493,13 @@ html body .hbach{margin-top:-6px!important}
 .fostand{margin:0 -4px}
 
 /* ===== v5: UN SOLO FONT IN TUTTA L'APP (Barlow), dritto ===== */
-html:root{--display:"Barlow",-apple-system,system-ui,sans-serif;--body:"Barlow",-apple-system,system-ui,sans-serif}
-html body,html body *{font-family:"Barlow",-apple-system,system-ui,sans-serif!important;font-style:normal!important}
+html:root{--display:var(--fo-font);--body:var(--fo-font)}
+html body,html body *{font-family:var(--fo-font)!important;font-style:normal!important}
 html body .drroom :is(h1,h2,h3,h4){letter-spacing:.01em!important}
 /* ===== BARRA IN BASSO: 5 tasti, Home al centro più grande ===== */
 #fobar{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important;z-index:60!important;display:grid!important;grid-template-columns:1fr 1fr 1.15fr 1fr 1fr!important;align-items:center!important;gap:2px!important;height:auto!important;padding:5px!important;border-radius:999px!important;background:var(--fo-bar)!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 10px 30px rgba(0,0,0,.6)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.fob{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;height:52px!important;border:0!important;border-radius:999px!important;padding:0!important;background:transparent!important;color:#e9eaee!important;font:600 11px/1 "Barlow",sans-serif!important;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s}
-.fob small{font:600 11px/1 "Barlow",sans-serif!important;white-space:nowrap}
+.fob{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;height:52px!important;border:0!important;border-radius:999px!important;padding:0!important;background:transparent!important;color:#e9eaee!important;font:600 11px/1 var(--fo-font)!important;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.fob small{font:600 11px/1 var(--fo-font)!important;white-space:nowrap}
 .fob svg{width:24px!important;height:24px!important;fill:none;stroke:currentColor!important;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .fob[data-fo="altro"] svg circle{fill:currentColor;stroke:none}
 .fob.on,.fob.ap{background:var(--fo-bg2)!important;color:#fff!important}
@@ -2500,28 +2519,28 @@ html body .drroom :is(h1,h2,h3,h4){letter-spacing:.01em!important}
 .fofi.on i{background:var(--fo-acc);border-color:var(--fo-acc)}
 .fofi.on i svg{stroke:var(--fo-ink)}
 .fofi svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.fofi span{font:700 12.5px/1.1 "Barlow",sans-serif;text-align:center;text-shadow:0 1px 4px #000}
+.fofi span{font:700 12.5px/1.1 var(--fo-font);text-align:center;text-shadow:0 1px 4px #000}
 .fofi:active i{transform:scale(.92)}
 /* ===== HOME: selettore Est / Ovest / Generale ===== */
 .hseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 6px 10px;padding:4px;border-radius:999px;background:var(--fo-card2)}
-.hseg button{height:34px;border:0;border-radius:999px;background:transparent;color:#a3a6ad;font:700 15px/1 "Barlow",sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.hseg button{height:34px;border:0;border-radius:999px;background:transparent;color:#a3a6ad;font:700 15px/1 var(--fo-font);cursor:pointer;transition:background .15s,color .15s}
 .hseg button.on{background:#fff;color:#000}
-.hstc{margin-left:auto;padding:3px 7px;border-radius:999px;background:var(--fo-card3);color:#a3a6ad;font:600 11px/1 "Barlow",sans-serif;font-style:normal}
+.hstc{margin-left:auto;padding:3px 7px;border-radius:999px;background:var(--fo-card3);color:#a3a6ad;font:600 11px/1 var(--fo-font);font-style:normal}
 .hbs{animation:foIn .18s ease}
 @keyframes foIn{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* ===== v5: STESSO STILE OVUNQUE ===== */
 /* titoli di sezione: testo bianco semplice, niente fasce oblique colorate */
 html body .drroom h2{display:flex!important;align-items:baseline!important;gap:10px!important;margin:18px 2px 10px!important;padding:0!important;background:none!important;border:0!important}
 html body .drroom h2::before,html body .drroom h2::after{display:none!important}
-html body .drroom h2 .t,html body .drroom h2 .t>span{background:none!important;clip-path:none!important;transform:none!important;padding:0!important;margin:0!important;box-shadow:none!important;border:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:800 21px/1.1 "Barlow",sans-serif!important;letter-spacing:.01em!important;text-transform:uppercase!important}
-html body .drroom h2 em{color:#8b8f98!important;-webkit-text-fill-color:#8b8f98!important;font:600 14px/1 "Barlow",sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+html body .drroom h2 .t,html body .drroom h2 .t>span{background:none!important;clip-path:none!important;transform:none!important;padding:0!important;margin:0!important;box-shadow:none!important;border:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:800 21px/1.1 var(--fo-font)!important;letter-spacing:.01em!important;text-transform:uppercase!important}
+html body .drroom h2 em{color:#8b8f98!important;-webkit-text-fill-color:#8b8f98!important;font:600 14px/1 var(--fo-font)!important;letter-spacing:0!important;text-transform:none!important}
 html body .drroom h3,html body .drroom h4{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
 /* intestazione della Lega: titolo bianco e schede sottolineate (come la Home) */
 html body .drhd{margin:4px 0 6px!important;padding:0!important;background:none!important;text-align:left!important}
-html body .drhd .drlogo{display:block!important;background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;font:800 26px/1 "Barlow",sans-serif!important;letter-spacing:.01em!important;text-shadow:none!important;filter:none!important}
-html body .drhd small{display:block!important;margin-top:4px!important;color:#8b8f98!important;font:500 13px/1.2 "Barlow",sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+html body .drhd .drlogo{display:block!important;background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;font:800 26px/1 var(--fo-font)!important;letter-spacing:.01em!important;text-shadow:none!important;filter:none!important}
+html body .drhd small{display:block!important;margin-top:4px!important;color:#8b8f98!important;font:500 13px/1.2 var(--fo-font)!important;letter-spacing:0!important;text-transform:none!important}
 html body .drtabs{display:flex!important;gap:24px!important;padding:0 2px!important;margin:6px 0 4px!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--fo-line)!important;border-radius:0!important;overflow-x:auto!important}
-html body .drtabs button{flex:0 0 auto!important;height:40px!important;min-width:0!important;padding:0 2px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#8b8f98!important;font:700 17px/1 "Barlow",sans-serif!important;text-transform:none!important;letter-spacing:0!important;border-bottom:3px solid transparent!important}
+html body .drtabs button{flex:0 0 auto!important;height:40px!important;min-width:0!important;padding:0 2px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#8b8f98!important;font:700 17px/1 var(--fo-font)!important;text-transform:none!important;letter-spacing:0!important;border-bottom:3px solid transparent!important}
 html body .drtabs button[aria-selected="true"],html body .drtabs button.on{color:#fff!important;border-bottom-color:var(--fo-tab)!important;background:transparent!important}
 html body .drtabs button span{font:inherit!important;color:inherit!important;background:none!important}
 /* Centro Dati: schede scure al posto delle fasce colorate */
@@ -2532,12 +2551,12 @@ html body .effbig *{text-shadow:none!important}
 /* notti e frecce: stesse forme ovunque */
 html body .sndate{background:transparent!important;border:0!important}
 html body .sndate>button,html body .sndate>div>button,html body .hmar,html body .otvwk{width:40px!important;height:40px!important;border-radius:50%!important;border:0!important;background:var(--fo-card2)!important;color:#fff!important;box-shadow:none!important}
-html body .sndate b,html body .htnv b{color:#fff!important;-webkit-text-fill-color:#fff!important;font:800 19px/1 "Barlow",sans-serif!important;letter-spacing:.01em!important}
+html body .sndate b,html body .htnv b{color:#fff!important;-webkit-text-fill-color:#fff!important;font:800 19px/1 var(--fo-font)!important;letter-spacing:.01em!important}
 html body .sndate small,html body .htnv span{color:#8b8f98!important}
 html body .htnv{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:10px 6px!important;background:transparent!important}
 /* tutti i selettori (Tutte/I miei, PDK/EFF/BOX, Spurs/Cavaliers…): pillola bianca = scelto */
 html body :is(.snsw,.hnf,.otvside,.cdsw,.stsw,.hmh){gap:6px!important}
-html body :is(.snsw,.hnf,.otvside,.cdsw,.stsw) button{height:34px!important;padding:0 14px!important;border-radius:999px!important;border:0!important;background:var(--fo-card2)!important;color:#c9cbd1!important;box-shadow:none!important;font:700 14px/1 "Barlow",sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+html body :is(.snsw,.hnf,.otvside,.cdsw,.stsw) button{height:34px!important;padding:0 14px!important;border-radius:999px!important;border:0!important;background:var(--fo-card2)!important;color:#c9cbd1!important;box-shadow:none!important;font:700 14px/1 var(--fo-font)!important;letter-spacing:0!important;text-transform:none!important}
 html body :is(.snsw,.hnf,.otvside,.cdsw,.stsw) button:is(.on,[aria-pressed="true"],[aria-selected="true"]){background:#fff!important;color:#000!important}
 html body .hso{border-radius:999px!important}
 /* schede delle liste: stesso grigio scuro, angoli tondi */
@@ -2578,7 +2597,7 @@ html body .drroom .drlg{background:transparent!important;background-image:none!i
 html body .drroom .drm .drst{width:4px!important;min-width:4px!important;border-radius:4px!important;opacity:.9}
 html body .drroom .drr{background:var(--fo-card)!important;background-image:none!important}
 html body .drroom .drr.tint{box-shadow:inset 3px 0 0 var(--tc,var(--fo-line))!important}
-html body .drroom .drn b{font:700 15px/1.1 "Barlow",sans-serif!important;text-transform:none!important}
+html body .drroom .drn b{font:700 15px/1.1 var(--fo-font)!important;text-transform:none!important}
 /* Salvataggi: via la cartella delle leghe con persone vere e «Aggiorna con un prompt» */
 html body .cdsvf[data-f="u"],html body .cdsvu{display:none!important}
 html body .cdsvf,html body .cdsvc{background:var(--fo-card)!important;border-color:var(--fo-line)!important;box-shadow:none!important}
@@ -2594,50 +2613,50 @@ html body .drroom .drcal .a.tint{box-shadow:inset -3px 0 0 var(--tc,var(--fo-lin
 .otvmain{padding:8px 10px;gap:4px}
 .otvsq{gap:2px}
 .otvlg .badge{width:30px!important;height:30px!important;min-width:30px!important}
-.otvsq b{font:600 13.5px/1.15 "Barlow",sans-serif!important}
-.otvsq small{font:500 12px/1 "Barlow",sans-serif!important}
+.otvsq b{font:600 13.5px/1.15 var(--fo-font)!important}
+.otvsq small{font:500 12px/1 var(--fo-font)!important}
 .otvmid{min-width:96px;gap:2px}
-.otvmid small{font:500 11.5px/1 "Barlow",sans-serif!important}
-.otvora{font:700 25px/1 "Barlow",sans-serif!important}
-.otvsco{gap:10px;font:700 25px/1 "Barlow",sans-serif!important}
-.otvft{padding:6px 10px;font:600 12px/1 "Barlow",sans-serif!important;gap:6px}
+.otvmid small{font:500 11.5px/1 var(--fo-font)!important}
+.otvora{font:700 25px/1 var(--fo-font)!important}
+.otvsco{gap:10px;font:700 25px/1 var(--fo-font)!important}
+.otvft{padding:6px 10px;font:600 12px/1 var(--fo-font)!important;gap:6px}
 .otvtb i{width:16px;height:16px;font-size:7px}
-.otvmon{margin:0 0 2px}.otvmon span{font:600 17px/1 "Barlow",sans-serif!important}
+.otvmon{margin:0 0 2px}.otvmon span{font:600 17px/1 var(--fo-font)!important}
 .otvmon svg{width:18px;height:18px}
 .otvwk{width:32px;height:32px;font-size:18px}
 .otvweek{margin-bottom:8px;padding-bottom:6px}
 .otvday{gap:6px;padding:2px 0}
 .otvday i{font-size:13px}
-.otvday b{width:34px;height:34px;font:600 16px/1 "Barlow",sans-serif!important}
+.otvday b{width:34px;height:34px;font:600 16px/1 var(--fo-font)!important}
 /* ===== BACHECA NOTIZIE ===== */
 html body .hbach .hmtabs{gap:18px!important}
 html body .hbach .hmtab{font-size:16px!important}
 .nwsc{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 2px 4px}
 .nwsc button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:9px 10px;border:1px solid var(--fo-line);border-radius:14px;background:var(--fo-card);color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nwsc button:active{background:var(--fo-card3)}
-.nwsc small{display:flex;align-items:center;gap:4px;font:600 11px/1 "Barlow",sans-serif;color:#8b8f98;text-transform:uppercase;letter-spacing:.03em}
-.nwsc b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 15px/1.1 "Barlow",sans-serif}
-.nwsc i{font:500 12px/1 "Barlow",sans-serif;font-style:normal;color:#a3a6ad}
-.nwlive{padding:1px 5px;border-radius:4px;background:#ff3b30;color:#fff;font:700 9px/1.2 "Barlow",sans-serif;font-style:normal;letter-spacing:.04em}
+.nwsc small{display:flex;align-items:center;gap:4px;font:600 11px/1 var(--fo-font);color:#8b8f98;text-transform:uppercase;letter-spacing:.03em}
+.nwsc b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 15px/1.1 var(--fo-font)}
+.nwsc i{font:500 12px/1 var(--fo-font);font-style:normal;color:#a3a6ad}
+.nwlive{padding:1px 5px;border-radius:4px;background:#ff3b30;color:#fff;font:700 9px/1.2 var(--fo-font);font-style:normal;letter-spacing:.04em}
 .nwsec{display:flex;align-items:baseline;justify-content:space-between;margin:14px 4px 8px}
-.nwsec b{font:800 17px/1 "Barlow",sans-serif;color:#fff;text-transform:uppercase;letter-spacing:.02em}
-.nwsec small{font:500 12px/1 "Barlow",sans-serif;color:#8b8f98}
+.nwsec b{font:800 17px/1 var(--fo-font);color:#fff;text-transform:uppercase;letter-spacing:.02em}
+.nwsec small{font:500 12px/1 var(--fo-font);color:#8b8f98}
 .nwcar{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 2px 4px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .nwcar::-webkit-scrollbar{display:none}
 .nwtop{position:relative;flex:0 0 152px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:12px;border:1px solid var(--fo-line);border-radius:16px;background:linear-gradient(160deg,var(--fo-card3),var(--fo-card) 60%);color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nwtop:first-child{background:linear-gradient(160deg,var(--fo-hero),var(--fo-card) 65%);border-color:var(--fo-hero2)}
-.nwtr{position:absolute;top:10px;right:12px;font:800 22px/1 "Barlow",sans-serif;color:rgba(255,255,255,.18)}
+.nwtr{position:absolute;top:10px;right:12px;font:800 22px/1 var(--fo-font);color:rgba(255,255,255,.18)}
 .nwtl .badge{width:38px!important;height:38px!important;min-width:38px!important;font-size:0!important;border:0!important;box-shadow:none!important;background-color:transparent!important}
-.nwtop>b{font:700 15px/1.15 "Barlow",sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nwtop>small{font:500 11.5px/1.2 "Barlow",sans-serif;color:#a3a6ad;min-height:28px}
-.nwtp{display:flex;align-items:baseline;gap:4px;font:800 24px/1 "Barlow",sans-serif;color:var(--fo-acc)}
-.nwtp i{font:700 11px/1 "Barlow",sans-serif;font-style:normal;color:#8b8f98}
-.nwown{display:flex;align-items:center;gap:5px;margin-top:2px;padding:3px 8px 3px 4px;border-radius:999px;background:var(--fo-card3);font:600 11px/1 "Barlow",sans-serif;color:#d6d8dc}
+.nwtop>b{font:700 15px/1.15 var(--fo-font);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nwtop>small{font:500 11.5px/1.2 var(--fo-font);color:#a3a6ad;min-height:28px}
+.nwtp{display:flex;align-items:baseline;gap:4px;font:800 24px/1 var(--fo-font);color:var(--fo-acc)}
+.nwtp i{font:700 11px/1 var(--fo-font);font-style:normal;color:#8b8f98}
+.nwown{display:flex;align-items:center;gap:5px;margin-top:2px;padding:3px 8px 3px 4px;border-radius:999px;background:var(--fo-card3);font:600 11px/1 var(--fo-font);color:#d6d8dc}
 .nwown i{font-style:normal}.nwown.fa{padding-left:8px;color:#8b8f98}
 .nwown .badge,.nwil .badge{width:16px!important;height:16px!important;min-width:16px!important;font-size:0!important;border:0!important;box-shadow:none!important;background-color:transparent!important}
 .nwch{display:flex;gap:6px;overflow-x:auto;padding:0 2px 8px;scrollbar-width:none}
 .nwch::-webkit-scrollbar{display:none}
-.nwch button{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:0;border-radius:999px;background:var(--fo-card2);color:#c9cbd1;font:700 13.5px/1 "Barlow",sans-serif;cursor:pointer}
+.nwch button{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:0;border-radius:999px;background:var(--fo-card2);color:#c9cbd1;font:700 13.5px/1 var(--fo-font);cursor:pointer}
 .nwch button i{font-style:normal;font-weight:600;font-size:11px;color:#8b8f98}
 .nwch button.on{background:#fff;color:#000}.nwch button.on i{color:#555}
 .nwl{display:flex;flex-direction:column;gap:6px}
@@ -2649,14 +2668,14 @@ html body .hbach .hmtab{font-size:16px!important}
 .nwil2 .badge{width:14px!important;height:14px!important;min-width:14px!important}
 .nwib{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
 .nwih{display:flex;align-items:center;gap:6px}
-.nwih b{font:700 13px/1 "Barlow",sans-serif;color:#fff;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nwih small{font:500 11px/1 "Barlow",sans-serif;color:#8b8f98}
-.nwtag{padding:2px 6px;border-radius:5px;font:800 10px/1.2 "Barlow",sans-serif;font-style:normal;letter-spacing:.05em}
+.nwih b{font:700 13px/1 var(--fo-font);color:#fff;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nwih small{font:500 11px/1 var(--fo-font);color:#8b8f98}
+.nwtag{padding:2px 6px;border-radius:5px;font:800 10px/1.2 var(--fo-font);font-style:normal;letter-spacing:.05em}
 .nwtag.g{background:rgba(76,217,100,.16);color:#4cd964}.nwtag.r{background:rgba(255,90,79,.16);color:#ff6b61}
 .nwtag.y{background:rgba(245,180,0,.16);color:#f5b400}.nwtag.b{background:var(--fo-soft);color:var(--fo-acc)}
-.nwit{font:500 13.5px/1.35 "Barlow",sans-serif;color:#d6d8dc}
+.nwit{font:500 13.5px/1.35 var(--fo-font);color:#d6d8dc}
 .nwit b{color:#fff;font-weight:700}
-.nwvu{margin:6px 4px;padding:16px;border:1px dashed var(--fo-line);border-radius:14px;color:#8b8f98;font:500 13px/1.4 "Barlow",sans-serif;text-align:center}
+.nwvu{margin:6px 4px;padding:16px;border:1px dashed var(--fo-line);border-radius:14px;color:#8b8f98;font:500 13px/1.4 var(--fo-font);text-align:center}
 /* la vecchia scheda «Notizie della lega» sotto la bacheca non serve più */
 html body .hmcard.s:has(.cdnews),html body .hmcard.s:has(.hmvu){display:none!important}
 /* striscia Top e flop che scorre */
@@ -2674,13 +2693,13 @@ html body .drroom .drm .drr em,html body .drroom .drr em,html body .drroom em,ht
 #foimp .fip{position:relative;max-height:88vh;overflow:auto;padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 16px);border-radius:22px 22px 0 0;background:var(--fo-bg2);border-top:1px solid var(--fo-line);color:#fff;transform:translateY(100%);transition:transform .22s cubic-bezier(.2,.9,.3,1)}
 #foimp.su .fip{transform:none}
 .fih{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 12px}
-.fih b{font:800 22px/1 "Barlow",sans-serif;text-transform:uppercase}
-.fih button{height:34px;padding:0 16px;border:0;border-radius:999px;background:var(--fo-acc);color:var(--fo-ink);font:700 14px/1 "Barlow",sans-serif;cursor:pointer}
-.fis{margin:4px 2px 10px;color:#8b8f98;font:600 12px/1 "Barlow",sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.fih b{font:800 22px/1 var(--fo-font);text-transform:uppercase}
+.fih button{height:34px;padding:0 16px;border:0;border-radius:999px;background:var(--fo-acc);color:var(--fo-ink);font:700 14px/1 var(--fo-font);cursor:pointer}
+.fis{margin:4px 2px 10px;color:#8b8f98;font:600 12px/1 var(--fo-font);text-transform:uppercase;letter-spacing:.05em}
 .fig{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .fit{position:relative;display:flex;flex-direction:column;gap:8px;padding:8px;border:2px solid transparent;border-radius:18px;background:#15161a;color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fit.on{border-color:var(--t-acc)}
-.fit.on::after{content:"✓";position:absolute;top:12px;right:12px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--t-acc);color:var(--t-ink);font:800 13px/1 "Barlow",sans-serif}
+.fit.on::after{content:"✓";position:absolute;top:12px;right:12px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--t-acc);color:var(--t-ink);font:800 13px/1 var(--fo-font)}
 .fiv{display:flex;flex-direction:column;gap:5px;height:118px;padding:9px;border-radius:12px;background:var(--t-bg);overflow:hidden}
 .fiv i{display:block;height:8px;border-radius:4px;background:var(--t-card2);font-style:normal}
 .fiv .tb{display:flex;gap:8px;align-items:flex-end}.fiv .tb i{width:26px;height:5px;background:#666}.fiv .tb i:first-child{background:#fff;box-shadow:0 4px 0 -1px var(--t-tab)}
@@ -2688,6 +2707,98 @@ html body .drroom .drm .drr em,html body .drroom .drr em,html body .drroom em,ht
 .fiv .cd i{background:var(--t-card2)}.fiv .cd i:nth-child(2){width:70%}.fiv .cd i:nth-child(3){width:40%;background:var(--t-acc)}
 .fiv .br{display:flex;justify-content:space-around;align-items:center;height:20px;border-radius:999px;background:var(--t-card2)}
 .fiv .br i{width:6px;height:6px;border-radius:50%;background:#777}.fiv .br i:nth-child(3){width:14px;height:14px;background:var(--t-acc)}
-.fit b{font:700 15px/1 "Barlow",sans-serif;padding:0 2px}
-.fit small{font:500 12px/1.2 "Barlow",sans-serif;color:#8b8f98;padding:0 2px 2px}
-.fin{margin:14px 2px 0;color:#8b8f98;font:500 12.5px/1.4 "Barlow",sans-serif}
+.fit b{font:700 15px/1 var(--fo-font);padding:0 2px}
+.fit small{font:500 12px/1.2 var(--fo-font);color:#8b8f98;padding:0 2px 2px}
+.fin{margin:14px 2px 0;color:#8b8f98;font:500 12.5px/1.4 var(--fo-font)}
+/* ===== v7 ===== */
+/* tutto schermo: bordi laterali minimi */
+html body main.wrap,html body .view{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;max-width:none!important}
+html body .drroom,html body .cdroom,html body .bdroom{padding-left:8px!important;padding-right:8px!important;max-width:none!important;margin:0!important}
+/* Home: la tua squadra in una riga sola */
+html body .hsrch,html body .hbar.cdhbar{display:none!important}
+.nwme{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;margin:10px 0 2px;padding:10px 12px;border:1px solid var(--fo-line);border-radius:16px;background:linear-gradient(120deg,var(--fo-hero),var(--fo-card) 70%);color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nwmel .badge{width:44px!important;height:44px!important;min-width:44px!important;font-size:0!important;border:0!important;box-shadow:none!important;background-color:transparent!important}
+.nwmec{display:flex;flex-direction:column;gap:4px;min-width:0}
+.nwmec b{font:800 19px/1 var(--fo-font);text-transform:uppercase;letter-spacing:.01em}
+.nwmec small,.nwmer small{display:flex;align-items:center;gap:5px;font:600 12.5px/1 var(--fo-font);color:#b9bcc4}
+.nwmer{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.nwmer b{font:800 20px/1 var(--fo-font);font-variant-numeric:tabular-nums}.nwmer b i{color:#8b8f98;font-style:normal}
+.nwmer .badge{width:16px!important;height:16px!important;min-width:16px!important;font-size:0!important;border:0!important;box-shadow:none!important;background-color:transparent!important}
+.nwsec{margin:16px 2px 8px}
+/* tabellino: tasti delle due squadre agli estremi e leggibili */
+html body .otvside{display:flex!important;justify-content:space-between!important;width:100%}
+html body .otvside button{min-width:44%!important;justify-content:center}
+html body .otvside button:is(.on,[aria-pressed="true"],[aria-selected="true"]),html body .otvside button:is(.on,[aria-pressed="true"],[aria-selected="true"]) *{background-color:#fff!important;color:#000!important;-webkit-text-fill-color:#000!important}
+html body .otvside button:not(.on):not([aria-pressed="true"]) *{color:#c9cbd1!important;-webkit-text-fill-color:#c9cbd1!important}
+/* SFIDA (lista): giocatore in una riga sottile, campo / panchina / tribuna restano */
+html body .duz{padding:8px 6px!important;margin:10px 0!important;border-radius:16px!important}
+html body .duzt{margin:0 0 6px!important}
+html body .dusec{margin:6px 2px 4px!important;font:700 11px/1 var(--fo-font)!important;letter-spacing:.06em!important}
+html body .durow{display:grid!important;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr)!important;gap:4px!important;align-items:stretch!important;margin:0 0 4px!important}
+html body .duslot{width:18px!important;height:18px!important;min-width:0!important;align-self:center!important;font:800 10px/18px var(--fo-font)!important;padding:0!important}
+html body .du{display:grid!important;grid-template-columns:28px minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;column-gap:6px!important;row-gap:3px!important;align-items:center!important;min-height:0!important;padding:6px 7px 6px 9px!important;border-radius:10px!important;background:var(--fo-card)!important;border:1px solid var(--fo-line)!important;position:relative!important;overflow:hidden!important}
+html body .du::before{content:""!important;position:absolute!important;left:0!important;top:0!important;bottom:0!important;width:3px!important;height:auto!important;padding:0!important;font-size:0!important;border-radius:0!important}
+html body .du.ru-G::before{background:#e5534b!important}html body .du.ru-F::before{background:#6ea8fe!important}html body .du.ru-C::before{background:#f5b400!important}
+html body .du .duh,html body .du .dur{display:contents!important}
+html body .du .dul{grid-column:1!important;grid-row:1 / span 2!important;width:28px!important;height:34px!important;display:flex!important;align-items:center!important}
+html body .du .duj{display:block!important;width:28px!important;height:34px!important}
+html body .du .duj svg{width:28px!important;height:34px!important}
+html body .du .dufl{display:none!important}
+html body .du .dun{grid-column:2!important;grid-row:1!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:1px!important}
+html body .du .dun b{font:700 13px/1.1 var(--fo-font)!important;text-transform:none!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;letter-spacing:0!important}
+html body .du .dun small{font:500 10.5px/1 var(--fo-font)!important;color:#8b8f98!important}
+html body .du .dus{grid-column:3!important;grid-row:1!important;margin:0!important}
+html body .du .dubig{min-width:44px!important;height:24px!important;padding:0 7px!important;border-radius:7px!important;box-shadow:none!important;font-size:14px!important}
+html body .du .dubig b{font:800 14px/24px var(--fo-font)!important}
+html body .du .dubig i{display:none!important}
+html body .du .duwk{grid-column:2 / span 2!important;grid-row:2!important;display:flex!important;gap:3px!important;flex-wrap:nowrap!important;overflow:hidden!important;margin:0!important;padding:0!important}
+html body .du .duw{display:inline-flex!important;align-items:center!important;gap:3px!important;height:16px!important;min-width:0!important;padding:0 5px!important;border-radius:5px!important;font:600 10px/1 var(--fo-font)!important;border-width:1px!important}
+html body .du .duw i,html body .du .duw b{font:inherit!important;font-size:10px!important}
+html body .du .duw i{color:#8b8f98!important}
+html body .du .duf{display:none!important}
+html body .du-vuoto{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:44px!important}
+/* ===== HOME DELLA FRANCHIGIA ===== */
+html body .hbach .hmtabs{gap:14px!important;align-items:flex-end!important}
+html body .hbach .hmtab{font-size:14.5px!important;height:40px!important}
+
+.fhlive{display:flex;flex-direction:column;gap:8px;width:100%;margin:10px 0 8px;padding:12px 14px 12px;border:1px solid var(--fo-line);border-radius:18px;background:linear-gradient(115deg,var(--fo-hero),var(--fo-card) 45%,var(--fo-card) 55%,var(--fo-hero));color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fhtop{display:flex;align-items:center;justify-content:space-between;font:700 12px/1 var(--fo-font);color:#d6d8dc;text-transform:uppercase;letter-spacing:.04em}
+.fhtop small{font:600 11.5px/1 var(--fo-font);color:#8b8f98;text-transform:none;letter-spacing:0}
+.fhrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.fhs{display:flex;align-items:center;gap:10px;min-width:0}
+.fhs.r{flex-direction:row-reverse;text-align:right}
+.fhl .badge{width:46px!important;height:46px!important;min-width:46px!important;font-size:0!important;border:0!important;box-shadow:none!important;background-color:transparent!important}
+.fhn{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fhs.r .fhn{align-items:flex-end}
+.fhn b{font:800 30px/1 var(--fo-font);font-variant-numeric:tabular-nums;color:#c9cbd1}
+.fhs.lead .fhn b{color:#fff}
+.fhn small{font:500 12px/1 var(--fo-font);color:#8b8f98;white-space:nowrap}
+.fhvs{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--fo-acc);color:var(--fo-ink);font:800 14px/1 var(--fo-font)}
+.fhnm{display:flex;justify-content:space-between;font:800 15px/1 var(--fo-font);text-transform:uppercase;letter-spacing:.02em}
+.fhbar{display:block;height:7px;border-radius:999px;background:#ff5a4f;overflow:hidden}
+.fhbar i{display:block;height:100%;background:#4cd964;border-radius:999px 0 0 999px}
+.fhpct{display:flex;justify-content:space-between}
+.fhpct small{font:700 12.5px/1 var(--fo-font);color:#a3a6ad}
+.fhrip{cursor:default}.fhrip b{font:800 18px/1 var(--fo-font)}.fhrip small{color:#8b8f98;font:500 13px/1.3 var(--fo-font)}
+.fhg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fhb{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:10px 11px;border:1px solid var(--fo-line);border-radius:14px;background:var(--fo-card);color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fhb:active{background:var(--fo-card3)}
+.fhb small{font:700 10.5px/1 var(--fo-font);color:#8b8f98;text-transform:uppercase;letter-spacing:.05em}
+.fhb b{max-width:100%;font:800 16px/1.1 var(--fo-font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fhb i{max-width:100%;font:500 12px/1.25 var(--fo-font);font-style:normal;color:#a3a6ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fhb i .v{color:#4cd964;font-weight:700}.fhb i .p{color:#ff5a4f;font-weight:700}
+.fhb.warn{border-color:rgba(255,90,79,.45)}.fhb.warn b{color:#ff8a82}
+.fhall{border:0;background:transparent;color:var(--fo-acc);font:700 13px/1 var(--fo-font);cursor:pointer;padding:0}
+.nwtag.p{background:rgba(192,132,252,.18);color:#d8b4fe}
+
+/* schede della Home: tutte uguali, si illumina solo quella aperta */
+html body .hbach .hmtabs{justify-content:space-between!important;gap:10px!important;overflow-x:auto!important;scrollbar-width:none}
+html body .hbach .hmtab,html body .hbach .hmtab.hteam{font:700 16px/1 var(--fo-font)!important;color:#8b8f98!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap!important}
+html body .hbach .hmtab.on{color:#fff!important}
+/* Impostazioni: scelta del carattere */
+.fif{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fic{display:flex;flex-direction:column;gap:6px;padding:12px;border:2px solid transparent;border-radius:16px;background:#15161a;color:#fff;text-align:left;cursor:pointer}
+.fic.on{border-color:var(--fo-acc)}
+.fic b{font-size:22px;line-height:1;font-weight:700}
+.fic small{font:500 12px/1.2 var(--fo-font);color:#8b8f98}
+.fic span{font-size:13px;color:#c9cbd1;line-height:1.2}
