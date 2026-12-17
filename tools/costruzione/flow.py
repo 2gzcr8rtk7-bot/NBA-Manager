@@ -10,7 +10,7 @@ async def main():
         await pg.add_init_script('(()=>{const ce=console.error;console.error=(...a)=>ce(...a.map(x=>x&&x.stack?x.stack:x))})()')
         pg.on('pageerror',lambda e: errs.append('PAGEERR '+str(e)))
         pg.on('console',lambda m: errs.append('CONSOLE '+m.text[:400]) if m.type=='error' else None)
-        await pg.goto(url,wait_until='load',timeout=90000); await pg.wait_for_timeout(2500)
+        await pg.goto(url,wait_until="commit",timeout=90000); await pg.wait_for_timeout(int(__import__("os").environ.get("W0","2500")))
         n=0
         for s in steps:
             k=s[0]; a=s[1] if len(s)>1 else None

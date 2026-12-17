@@ -35,7 +35,7 @@ function foBar(){let b=document.getElementById("fobar");if(!b){b=document.create
   const s=foSel(),k=(id,l,att,ic)=>`<button type="button" class="fob${id==="home"?" fohome":""}${s===id?" on":""}" ${att} aria-label="${l}"${s===id?' aria-current="page"':""}>${foSvg(ic||id)}<small>${l}</small></button>`;
   const h=k("lega","Lega",'data-fo="lega" aria-haspopup="true"')+k("tv","Office TV",'data-cd="tab" data-k="tv"',"tv")+k("home","Home",'data-cd="tab" data-k="home"')+k("gest","Gestione",'data-fo="gest" aria-haspopup="true"')+k("altro","Altro",'data-fo="altro" aria-haspopup="true"');
   if(b.__h!==h){b.innerHTML=h;b.__h=h}
-  document.body.classList.add("fo-bar");requestAnimationFrame(()=>{try{foFitBach()}catch(e){}})}
+  document.body.classList.add("fo-bar");try{document.body.classList.toggle("fo-nobar",!(window.foLegaPronta&&window.foLegaPronta()))}catch(e){}requestAnimationFrame(()=>{try{foFitBach()}catch(e){}})}
 /* menu a ventaglio: le voci escono ad arco sopra il tasto premuto */
 function foChiudi(subito){const p=document.getElementById("fosheet");if(!p)return;if(subito){p.remove();return}p.classList.remove("su");setTimeout(()=>p.remove(),180);document.querySelectorAll("#fobar .fob.ap").forEach(x=>x.classList.remove("ap"))}
 function foVentaglio(m,btn){const old=document.getElementById("fosheet");if(old){const was=old.dataset.m;foChiudi(true);document.querySelectorAll("#fobar .fob.ap").forEach(x=>x.classList.remove("ap"));if(was===m)return}

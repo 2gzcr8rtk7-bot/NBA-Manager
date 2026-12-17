@@ -6,7 +6,7 @@ const VIEWS={};
 /* render fluido: invece di rifare tutta la pagina (loghi che spariscono e riappaiono) aggiorna solo quello che è cambiato */
 function foMorph(a,b){if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);return}
   if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
-  const keepSt=a.classList&&a.classList.contains("hbs");
+  const keepSt=!!(a.classList&&a.classList.contains("hbs")&&b.classList&&b.classList.contains("hbs"));
   for(const x of [...a.attributes])if(!b.hasAttribute(x.name)&&!(keepSt&&x.name==="style"))a.removeAttribute(x.name);
   for(const x of b.attributes)if(a.getAttribute(x.name)!==x.value&&!(keepSt&&x.name==="style")){a.setAttribute(x.name,x.value);if(keepSt&&x.name==="class")a.scrollTop=0}
   if(a.nodeName==="INPUT"||a.nodeName==="TEXTAREA"){if(document.activeElement!==a&&a.value!==(b.getAttribute("value")||b.value||""))a.value=b.getAttribute("value")||b.value||"";return}

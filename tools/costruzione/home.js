@@ -117,3 +117,9 @@ function hFranchigia(st){const f1=v=>v==null?"—":(Math.round(v*10)/10).toFixed
   try{const og=oggiUS(),Gs=(TV.days[og]||[]).filter(g=>g[5]!=="F"),sq=new Set(Gs.flatMap(g=>[g[0],g[1]])),R=(roseNow()[ME]||[]).filter(n=>PL[n]&&sq.has(PL[n].nba));
     box.push(`<button type="button" class="fhb" data-cd="tab" data-k="tv"><small>Stanotte</small><b>${R.length?`${R.length} ${R.length===1?"giocatore":"giocatori"} in campo`:"nessuno in campo"}</b><i>${Gs.length} partite NBA</i></button>`)}catch(e){}
   return`${live}<div class="fhg">${box.join("")}</div><div class="nwsec"><b>Ultime sui ${H(TM[ME].nick)}</b><button type="button" class="fhall" data-cd="hbt" data-k="w">Tutte le news ›</button></div><div class="nwl">${hNews(st,3)}</div>`}
+
+/* PRIMO AVVIO su un telefono nuovo: niente lega già pronta, si parte creando la propria (scelta franchigia e impostazioni) */
+window.foLegaPronta=()=>{try{return!!(G&&G.cfg&&G.cfg.io&&(G.cfg.teams||[]).length)}catch(e){return false}};
+function foBenvenuto(){return`<div class="fobv"><img src="icone/icon-192-v1.png" alt=""><h1>Front Office</h1><p>Diventa il general manager di una franchigia NBA. Le altre 29 le guidano i GM bot, e i punti arrivano dalle partite NBA vere, notte dopo notte.</p>
+  <div class="fobvl"><div><i>🏀</i><span><b>Scegli la tua franchigia</b><small>una delle 30 squadre NBA, con i suoi giocatori veri</small></span></div><div><i>⚙️</i><span><b>Imposta la lega</b><small>per esempio quanto spesso i GM bot fanno scambi</small></span></div><div><i>📈</i><span><b>Gioca la stagione</b><small>turni, classifica, mercato, playoff e Lottery</small></span></div></div>
+  <button type="button" class="fobgo" data-cd="svnew">Inizia una nuova lega ›</button><p class="fobn">La lega resta salvata solo su questo telefono.</p></div>`}
