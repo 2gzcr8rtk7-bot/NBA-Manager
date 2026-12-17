@@ -8,6 +8,9 @@
 - Menu: barra in basso (`tools/costruzione/barra.js`) a pillola con 5 tasti: Lega (ventaglio: Turni, Calendario, Classifica, Playoff) · Office TV (`officetv.js`) · **Home al centro, più grande** · Gestione (ventaglio: Mercato, Centro Dati = Statistiche, Centro medico, Roster, Lottery) · Altro (ventaglio: Chat, Sala trofei, Salvataggi). Il vecchio menu in alto è nascosto.
 - All'apertura l'app va sempre alla Home dell'ultimo salvataggio (`foAvvio` in `home.js`); i Salvataggi solo dal menu Altro.
 - Stile unico (`nero.css`): sfondo nero, schede #16181d, un solo font (Barlow) dritto, azzurro #5aa9f8 per il tasto scelto, riga gialla sotto le schede attive.
+- Home = **Bacheca** (`hNews` in `home.js`): scorciatoie Classifica/Turno/Stat. notte, carosello «Migliori della notte» (tabellini ESPN), notizie filtrabili Top/Flop/Rumors/Scambi (Rumors = annunci e piani dei GM bot calcolati dal gioco; Scambi = scambi ufficiali tra franchigie). Le schede Classifica, Turno, Stat. notte restano accanto a Bacheca.
+- Temi di colore: Altro → **Impostazioni** (`foImp` in `barra.js`): Nero NBA, Viola Dreamers, Arancione Dunkest, Parquet, Smeraldo, Rosso arena. I colori sono variabili `--fo-…` in cima a `nero.css` (`html[data-tema=…]`); la scelta resta nel telefono (`fo_tema`) e si applica subito in `index.html`.
+- Pagina fluida: `render()` in `stubs.js` aggiorna solo le parti cambiate (`foMorph`), così i loghi non lampeggiano.
 - Velocità: i calcoli pesanti (Mercato `quoteT`, forza squadre `sqPotenza`) si salvano nel telefono (`fo_ttc`, `fo_bpot`) e si preparano in anticipo quando il telefono è libero.
 - Il progetto **Dynasty-league** (2gzcr8rtk7-bot/Dynasty-league) **non va mai modificato**: si usa solo in lettura per copiare quello che serve.
 

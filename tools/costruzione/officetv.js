@@ -27,7 +27,7 @@ function vOTV(){const D=otvNotti();if(!D.length)return`<div class="cempty">Nessu
     const top=fin?`Finale${ot?" · suppl.":""}`:stt==="R"?"Rinviata":otvIt(/\+1/.test(ora||"")?otvAdd(d,1):d);
     const mid=fin?`<span class="otvsco"><b class="${wa?"w":"l"}">${sa}</b><b class="${wh?"w":"l"}">${sh}</b></span>`:stt==="R"?`<span class="otvora r">–</span>`:`<span class="otvora">${H(String(ora||"").replace("+1",""))}</span>`;
     const sq=(t,r)=>`<span class="otvsq"><span class="otvlg">${badgeT(t)}</span><b>${H(TM[t]?TM[t].nick:t)}</b><small>${TV.rec&&TV.rec[t]?TV.rec[t].join("-"):""}</small></span>`;
-    const foot=[box?`<span class="otvtb"><i>▶</i>Tabellino</span>`:"",mio,!box&&!mio&&!fin&&stt!=="R"?`<span>ora italiana</span>`:""].filter(Boolean);
+    const foot=[box?`<span class="otvtb"><i>▶</i>Tabellino</span>`:"",mio].filter(Boolean);
     return`<button type="button" class="otvc${box?"":" nb"}${mio?" mine":""}" ${box?`data-otv="g" data-k="${key}"`:""} aria-label="${H(TV.teams[A]?TV.teams[A][0]:A)} contro ${H(TV.teams[Hh]?TV.teams[Hh][0]:Hh)}"><span class="otvmain">${sq(A)}<span class="otvmid"><small>${top}</small>${mid}</span>${sq(Hh)}</span>${foot.length?`<span class="otvft">${foot.join('<i class="otvdot">•</i>')}</span>`:""}</button>`};
   return`<div class="otv">${strip}<div class="otvl">${L.map(card).join("")}</div><p class="note">Risultati e tabellini ufficiali ESPN (aggiornati il ${H(TV.upd||"")}). Orari in ora italiana; le date in alto sono quelle USA, come nell'app NBA.</p></div>`}
 function otvBox(d,G,OW){const[A,Hh,sa,sh,ot]=G,B=TV.box[G[7]],s=BDV.ots==="h"?"h":"a",t=s==="a"?A:Hh,R=(B[s]||[]).slice();

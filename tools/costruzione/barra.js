@@ -15,7 +15,8 @@ const FO_IC={
  trofei:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
  lot:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c3 2.5 3 14.5 0 17M3.5 12h17M6 6.3c3.5 2 8.5 2 12 0M6 17.7c3.5-2 8.5-2 12 0"/>',
  gest:'<rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3.5 12.5h17M10.5 12.5v1.5h3v-1.5"/>',
- salvi:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>'
+ salvi:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
+ imp:'<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>'
 };
 const foSvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${FO_IC[k]}</svg>`;
 const FO_LEGA=["turno","cal","cla","po","dr"],FO_GEST=["fa","merc","calc","stat","gest","lot"];
@@ -29,7 +30,7 @@ function foSel(){const V=window.BDV||{};if(V.open)return"lega";if(V.pl||V.sq)ret
 function foVoci(m){const V=window.BDV||{},t=V.tab,gs=V.gs||"roster";
   if(m==="lega")return[["turno","Turni","tab","turno",t==="turno"||!!V.open],["cal","Calendario","tab","cal",t==="cal"],["cla","Classifica","tab","cla",t==="cla"],["po","Playoff","tab","po",t==="po"]];
   if(m==="gest")return[["merc","Mercato","tab","fa",t==="fa"||t==="merc"||t==="calc"],["stat","Centro Dati","tab","stat",t==="stat"],["med","Centro medico","gmgo","med",t==="gest"&&gs==="med"],["rosa","Roster","gmgo","roster",t==="gest"&&gs!=="med"],["lot","Lottery","tab","lot",t==="lot"]];
-  return[["chat","Chat","tab","chat",t==="chat"],["trofei","Sala trofei","tab","trofei",t==="trofei"],["salvi","Salvataggi","tab","salvi",t==="salvi"]]}
+  return[["chat","Chat","tab","chat",t==="chat"],["trofei","Sala trofei","tab","trofei",t==="trofei"],["salvi","Salvataggi","tab","salvi",t==="salvi"],["imp","Impostazioni","fo","imp",false]]}
 function foBar(){let b=document.getElementById("fobar");if(!b){b=document.createElement("div");b.id="fobar";b.setAttribute("role","navigation");b.setAttribute("aria-label","Menu principale");document.body.appendChild(b)}
   const s=foSel(),k=(id,l,att,ic)=>`<button type="button" class="fob${id==="home"?" fohome":""}${s===id?" on":""}" ${att} aria-label="${l}"${s===id?' aria-current="page"':""}>${foSvg(ic||id)}<small>${l}</small></button>`;
   const h=k("lega","Lega",'data-fo="lega" aria-haspopup="true"')+k("tv","Office TV",'data-cd="tab" data-k="tv"',"tv")+k("home","Home",'data-cd="tab" data-k="home"')+k("gest","Gestione",'data-fo="gest" aria-haspopup="true"')+k("altro","Altro",'data-fo="altro" aria-haspopup="true"');
@@ -42,11 +43,28 @@ function foVentaglio(m,btn){const old=document.getElementById("fosheet");if(old)
   const a0=n>4?168:n>3?158:145,a1=180-a0;
   const p=document.createElement("div");p.id="fosheet";p.dataset.m=m;
   p.innerHTML=`<div class="fosb" data-fo="chiudi"></div><div class="fofan" role="menu" aria-label="${m==="lega"?"Lega":m==="gest"?"Gestione":"Altro"}">${it.map(([ic,l,cd,v,on],i)=>{const ang=(a0-(a0-a1)*(n>1?i/(n-1):.5))*Math.PI/180,x=cx+Math.cos(ang)*R,y=cy-Math.sin(ang)*R*.95-46;
-    return`<button type="button" role="menuitem" class="fofi${on?" on":""}" data-cd="${cd}" data-k="${v}" style="left:${Math.round(x)}px;top:${Math.round(y)}px;--dx:${Math.round(r.left+r.width/2-x)}px;--dy:${Math.round(cy-y)}px;transition-delay:${i*22}ms"><i>${foSvg(ic)}</i><span>${l}</span></button>`}).join("")}</div>`;
+    return`<button type="button" role="menuitem" class="fofi${on?" on":""}" ${cd==="fo"?`data-fo="${v}"`:`data-cd="${cd}" data-k="${v}"`} style="left:${Math.round(x)}px;top:${Math.round(y)}px;--dx:${Math.round(r.left+r.width/2-x)}px;--dy:${Math.round(cy-y)}px;transition-delay:${i*22}ms"><i>${foSvg(ic)}</i><span>${l}</span></button>`}).join("")}</div>`;
   document.body.appendChild(p);btn.classList.add("ap");requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add("su")))}
-document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-fo]");if(a){const m=a.dataset.fo;if(m==="chiudi")foChiudi();else foVentaglio(m,a);return}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-fo]");if(a){const m=a.dataset.fo;if(m==="chiudi")foChiudi();else if(m==="imp"){foChiudi(true);foImp()}else if(m==="tema"){foTema(a.dataset.k)}else if(m==="impx"){foImpChiudi()}else foVentaglio(m,a);return}
   if(e.target.closest&&e.target.closest("#fosheet [data-cd]")){setTimeout(()=>{foChiudi(true);scrollTo(0,0)},0)}
   else if(e.target.closest&&e.target.closest("#fobar [data-cd]"))setTimeout(()=>{foChiudi(true);scrollTo(0,0)},0)});
 /* bacheca della Home: alta quanto lo schermo libero (finisce appena sopra la barra in basso, su qualsiasi iPhone) */
 function foFitBach(){const h=document.querySelector(".hbs"),bar=document.getElementById("fobar");if(!h)return;const top=h.getBoundingClientRect().top+scrollY,bh=bar?Math.max(0,innerHeight-bar.getBoundingClientRect().top):0;h.style.setProperty("height",Math.max(360,Math.round(innerHeight-top-bh-22))+"px","important")}
 addEventListener("resize",()=>{try{foFitBach()}catch(e){}});
+
+/* ============ IMPOSTAZIONI: stile dell'app (temi di colore) ============ */
+const FO_TEMI=[["nero","Nero NBA","nero e azzurro, come l'app NBA",{bg:"#000",card:"#16181d",card2:"#1c1f26",line:"#2a2e37",acc:"#5aa9f8",ink:"#04101f",tab:"#f5b400"}],
+ ["dreamers","Viola Dreamers","il viola di Dreamers",{bg:"#0c0618",card:"#1a1030",card2:"#221640",line:"#36265e",acc:"#a78bfa",ink:"#14062e",tab:"#c084fc"}],
+ ["dunkest","Arancione Dunkest","blu notte e arancione",{bg:"#0a0f1c",card:"#141b2d",card2:"#1a2338",line:"#28334d",acc:"#ff6a13",ink:"#1f0b00",tab:"#ff6a13"}],
+ ["parquet","Parquet","legno e ambra, caldo",{bg:"#120d08",card:"#1f1710",card2:"#271d14",line:"#3d2e20",acc:"#e8a44a",ink:"#1e1206",tab:"#e8a44a"}],
+ ["smeraldo","Smeraldo","verde scuro e menta",{bg:"#03100b",card:"#0d1f17",card2:"#12281e",line:"#1f3d2e",acc:"#34d399",ink:"#03140c",tab:"#34d399"}],
+ ["rosso","Rosso arena","rosso acceso e oro",{bg:"#0f0405",card:"#1e0c0f",card2:"#271014",line:"#3f1d23",acc:"#f43f5e",ink:"#ffffff",tab:"#fbbf24"}]];
+function foTemaOra(){try{return localStorage.getItem("fo_tema")||"nero"}catch(e){return"nero"}}
+function foTemaApplica(k){const T=FO_TEMI.find(x=>x[0]===k)||FO_TEMI[0];if(T[0]==="nero")delete document.documentElement.dataset.tema;else document.documentElement.dataset.tema=T[0];
+  try{let m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m)}m.content=T[3].bg}catch(e){}}
+function foTema(k){try{localStorage.setItem("fo_tema",k)}catch(e){}foTemaApplica(k);foImp(true)}
+function foImpChiudi(){const p=document.getElementById("foimp");if(!p)return;p.classList.remove("su");setTimeout(()=>p.remove(),200)}
+function foImp(rifai){let p=document.getElementById("foimp");const cur=foTemaOra();
+  const h=`<div class="fib" data-fo="impx"></div><div class="fip" role="dialog" aria-label="Impostazioni"><div class="fih"><b>Impostazioni</b><button type="button" data-fo="impx">Fatto</button></div><div class="fis">Stile dell'app</div><div class="fig">${FO_TEMI.map(([k,n,d,c])=>`<button type="button" class="fit${k===cur?" on":""}" data-fo="tema" data-k="${k}" aria-pressed="${k===cur}" style="--t-bg:${c.bg};--t-card:${c.card};--t-card2:${c.card2};--t-line:${c.line};--t-acc:${c.acc};--t-ink:${c.ink};--t-tab:${c.tab}"><span class="fiv"><span class="tb"><i></i><i></i><i></i></span><span class="cd"><i></i><i></i><i></i></span><span class="br"><i></i><i></i><i></i><i></i><i></i></span></span><b>${n}</b><small>${d}</small></button>`).join("")}</div><p class="fin">Il colore cambia subito e resta salvato su questo telefono.</p></div>`;
+  if(p&&rifai){p.innerHTML=h;p.classList.add("su");return}if(p)p.remove();p=document.createElement("div");p.id="foimp";p.innerHTML=h;document.body.appendChild(p);requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add("su")))}
+foTemaApplica(foTemaOra());

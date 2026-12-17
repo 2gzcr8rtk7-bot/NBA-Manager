@@ -3,7 +3,21 @@
    Le parti dell'app originale che Front Office non ha (Dreamers, Dynasty TV, valori Dreamers) sono vuote. */
 let cur="bdream",curTeam=null,curPlayer=null;
 const VIEWS={};
-function render(){const m=document.getElementById("main");if(!m)return;const f=VIEWS[cur]||VIEWS.bdream;m.innerHTML=`<div class="view">${f?f():""}</div>`;try{foBar()}catch(e){}}
+/* render fluido: invece di rifare tutta la pagina (loghi che spariscono e riappaiono) aggiorna solo quello che è cambiato */
+function foMorph(a,b){if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);return}
+  if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
+  const keepSt=a.classList&&a.classList.contains("hbs");
+  for(const x of [...a.attributes])if(!b.hasAttribute(x.name)&&!(keepSt&&x.name==="style"))a.removeAttribute(x.name);
+  for(const x of b.attributes)if(a.getAttribute(x.name)!==x.value&&!(keepSt&&x.name==="style")){a.setAttribute(x.name,x.value);if(keepSt&&x.name==="class")a.scrollTop=0}
+  if(a.nodeName==="INPUT"||a.nodeName==="TEXTAREA"){if(document.activeElement!==a&&a.value!==(b.getAttribute("value")||b.value||""))a.value=b.getAttribute("value")||b.value||"";return}
+  if(a.nodeName==="SELECT"){a.innerHTML=b.innerHTML;a.value=b.value;return}
+  const ac=a.childNodes,bc=[...b.childNodes];let i=0;
+  for(;i<bc.length;i++){const x=ac[i],y=bc[i];if(!x)a.appendChild(y);else foMorph(x,y)}
+  while(a.childNodes.length>bc.length)a.removeChild(a.lastChild)}
+function render(){const m=document.getElementById("main");if(!m)return;const f=VIEWS[cur]||VIEWS.bdream;const h=`<div class="view">${f?f():""}</div>`;
+  if(m.__fo===h){try{foBar()}catch(e){}return}
+  if(!m.firstElementChild||!m.__fo)m.innerHTML=h;else{const t=document.createElement("div");t.innerHTML=h;try{foMorph(m.firstElementChild,t.firstElementChild)}catch(e){m.innerHTML=h}}
+  m.__fo=h;try{foBar()}catch(e){}}
 /* niente lega Dynasty / Dreamers */
 const ROSTER={},TEAMS={},VALORI={},VALORI_AGG=(typeof VALORI_DR!=="undefined"&&VALORI_DR.agg)||(typeof TV!=="undefined"&&TV.upd||"").slice(0,10),VAL_MAN={},VAL_CR={},TRADES=[],CREDITI={},DEBITI=[],SPECIALI=[],GM_DICH={},GM_OBJ={},GM_GUSTI={},INF_STELLE={},COLDRAFT=null;
 const CY_PESI=(typeof VALORI_DR!=="undefined"&&VALORI_DR.cy)?{k:VALORI_DR.cy}:null;
