@@ -1,18 +1,1 @@
-{
-  "name": "Front Office",
-  "short_name": "Front Office",
-  "description": "Guida una franchigia NBA contro 29 GM bot, con le partite NBA vere",
-  "id": "./",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0a1330",
-  "theme_color": "#0a1330",
-  "lang": "it",
-  "icons": [
-    { "src": "icone/icon-192-v1.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icone/icon-512-v1.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icone/icon-512-maskable-v1.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ]
-}
+{"name":"Paddock","short_name":"Paddock","description":"Il campionato F1 dei due fratelli","lang":"it","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#0f0f15","theme_color":"#0f0f15","icons":[{"src":"icone/paddock-192-v1.png","sizes":"192x192","type":"image/png"},{"src":"icone/paddock-512-v1.png","sizes":"512x512","type":"image/png"},{"src":"icone/paddock-512-v1.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

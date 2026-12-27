@@ -1,5 +1,4 @@
-# Front Office
-
-Fantabasket NBA: guida una franchigia NBA vera contro 29 GM bot, con partite, tabellini e infortuni veri da ESPN (aggiornati da soli ogni notte).
-
-Apri l'app dal telefono e aggiungila alla schermata Home (Safari › Condividi › Aggiungi alla schermata Home).
+# Paddock
+Il campionato F1 (videogioco F1 25) dei due fratelli: classifiche, sfida, statistiche, news. I risultati si leggono dalle foto direttamente sul telefono.
+Online: https://2gzcr8rtk7-bot.github.io/NBA-Manager/
+La vecchia app di basket Front Office è nel ramo `archivio-nba`.

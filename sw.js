@@ -1,26 +1,8 @@
-/* FRONT OFFICE · service worker (app installabile e utilizzabile anche senza rete).
-   CACHE: a ogni pubblicazione aumenta il numero, così i telefoni prendono i file nuovi.
-   - Dati NBA (dati/*.js): prima la rete (si aggiornano ogni notte), se non c'è rete la copia salvata.
-   - Tutto il resto: la copia salvata, aggiornata in sottofondo. */
-const CACHE = "front-office-v9";
-const BASE = ["./", "index.html", "stile.css?v=9", "core.js?v=9", "gioco.js?v=9", "dati/stagione.js?v=1", "dati/giocatori.js?v=1", "dati/valori.js?v=2",
-  "manifest.webmanifest", "icone/icon-180-v1.png", "icone/icon-192-v1.png", "icone/icon-512-v1.png",
-  "font/barlow-latin-400-normal.woff2", "font/barlow-latin-600-normal.woff2", "font/barlow-latin-700-normal.woff2",
-  "font/barlow-latin-800-normal.woff2"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k.startsWith("front-office-")).map(k => caches.delete(k)))).then(() => self.clients.claim()));
-});
-self.addEventListener("fetch", e => {
-  const r = e.request; if (r.method !== "GET") return;
-  const u = new URL(r.url); if (u.origin !== location.origin) return;
-  if (/\/dati\/[^/]+\.js$/.test(u.pathname) || r.mode === "navigate") {
-    e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(x => x.put(r, c)); } return res; })
-      .catch(() => caches.match(r, { ignoreSearch: r.mode === "navigate" }).then(x => x || caches.match("index.html"))));
-    return;
-  }
-  e.respondWith(caches.match(r).then(hit => {
-    const net = fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(x => x.put(r, c)); } return res; }).catch(() => hit);
-    return hit || net;
-  }));
-});
+/* PADDOCK · funziona anche senza rete. A ogni pubblicazione aumentare CACHE e i ?v= dei file cambiati. */
+const CACHE="paddock-v10",LETT="paddock-lettura-1";
+const BASE=["./","index.html","stile.css?v=10","dati.js?v=10","leggi.js?v=10","app.js?v=10","news.js?v=10","manifest.webmanifest","icone/paddock-180-v1.png","icone/paddock-192-v1.png","font/titillium-web-latin-400-normal.woff2","font/titillium-web-latin-600-normal.woff2","font/titillium-web-latin-700-normal.woff2","font/titillium-web-latin-900-normal.woff2"];
+self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x!==LETT&&/^(front-office-|paddock-)/.test(x)).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);if(u.origin!==location.origin)return;
+  if(r.mode==="navigate"){e.respondWith(fetch(r).then(x=>{if(x.ok){const c=x.clone();caches.open(CACHE).then(k=>k.put("index.html",c))}return x}).catch(()=>caches.open(CACHE).then(c=>c.match("index.html"))));return}
+  const dove=u.pathname.includes("/lettura/")?LETT:CACHE;e.respondWith(caches.open(dove).then(c=>c.match(r).then(h=>h||fetch(r).then(x=>{if(x.ok)c.put(r,x.clone());return x}))))});
