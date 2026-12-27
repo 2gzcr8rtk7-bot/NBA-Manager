@@ -500,3 +500,32 @@ html body .drroom h2.fosh{margin:18px 2px 10px!important}
 .pgsw{display:flex;align-items:center;gap:6px}.pgsw b{font:700 13px/1 var(--fo-font);color:#d6d8dc}.pgnd{color:#8b8f98;font-size:12px}
 .pgnote{margin:12px 0 0;font:500 12px/1.4 var(--fo-font);color:#8b8f98}.pgdr{display:block;margin-bottom:4px;color:#facc15}
 html body .gmese>summary::after{content:"▾"!important;transform:none!important}html body .gmese:not([open])>summary::after{content:"▸"!important}
+/* ===== COMPARATORE ===== */
+.foctit{margin:6px 2px 12px}.foctit small{display:block;font:700 11px/1.2 var(--fo-font);letter-spacing:.06em;text-transform:uppercase;color:#8b8f98}.foctit h3{margin:4px 0 0;font:800 30px/1 var(--fo-font);text-transform:uppercase;color:#fff}
+.focard{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:10px 12px;border:1.5px solid var(--cc);border-radius:16px;background:var(--fo-card)}
+.focard.vuoto{border-style:dashed;background:color-mix(in srgb,var(--cc) 10%,var(--fo-card))}
+.focdot{flex:0 0 9px;height:9px;border-radius:50%;background:var(--cc)}
+.focard .badge{width:30px!important;height:30px!important;min-width:30px!important;font-size:0!important;border:0!important;box-shadow:none!important;background-color:transparent!important}
+.focard>span{flex:1;min-width:0}.focard b{display:block;font:700 15px/1.15 var(--fo-font);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.focard small{font:500 12px/1.2 var(--fo-font);color:#8b8f98}
+.focard button{width:32px;height:32px;border:0;border-radius:50%;background:var(--fo-card3);color:#fff;font:700 15px/1 var(--fo-font);cursor:pointer}
+.focq{width:100%;height:44px;margin:0 0 8px;padding:0 14px;border:1px solid var(--fo-line);border-radius:12px;background:var(--fo-card);color:#fff;font:500 16px/1 var(--fo-font);box-sizing:border-box}
+.focl{display:flex;flex-direction:column;gap:6px}
+.focc{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:1px solid var(--fo-line);border-radius:12px;background:var(--fo-card);color:#fff;text-align:left;cursor:pointer}
+.focc .badge{width:30px!important;height:30px!important;min-width:30px!important;font-size:0!important;border:0!important;box-shadow:none!important;background-color:transparent!important}
+.focc b{display:block;font:700 15px/1.15 var(--fo-font)}.focc small{font:500 12px/1.2 var(--fo-font);color:#8b8f98}
+.focfa{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--fo-card3);font:700 10px/1 var(--fo-font);color:#a3a6ad}
+.focsec{margin:10px 0 0}.focsec>small{display:block;margin:0 2px 6px;font:700 11px/1 var(--fo-font);letter-spacing:.06em;text-transform:uppercase;color:#8b8f98}
+.foseg{margin:0!important}.foseg button{height:32px!important;font-size:13.5px!important}
+.focch{margin:12px 0 10px;padding:12px;border:1px solid var(--fo-line);border-radius:18px;background:var(--fo-card)}
+.focleg{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.focleg span{display:flex;align-items:center;gap:8px;font:700 14px/1 var(--fo-font)}
+.focleg i{width:22px;height:3px;border-radius:2px}.focleg .a{color:#5aa9f8}.focleg .a i{background:#5aa9f8}.focleg .b{color:#f472b6}.focleg .b i{background:repeating-linear-gradient(90deg,#f472b6 0 6px,transparent 6px 9px)}
+.focleg b{color:#fff}
+.focsvg{display:block;width:100%;height:auto}.focsvg text{font:600 9.5px var(--fo-font);fill:#8b8f98}.focsvg .foclab{font:800 10px var(--fo-font);fill:#04101f}
+.focnote{display:block;margin-top:6px;font:500 12px/1.3 var(--fo-font);color:#8b8f98}
+.foctab{width:100%;border-collapse:collapse;border:1px solid var(--fo-line);border-radius:16px;overflow:hidden;background:var(--fo-card);font:500 14px/1.2 var(--fo-font)}
+.foctab th{padding:10px 12px;background:var(--fo-bg2);font:800 14px/1 var(--fo-font);text-align:left}.foctab th.a{color:#5aa9f8}.foctab th.b{color:#f472b6}
+.foctab td{padding:10px 12px;border-top:1px solid var(--fo-line);color:#e6e7ea}.foctab td:first-child{color:#a3a6ad}.foctab td:not(:first-child){font-weight:700;color:#fff}.foctab td.win{color:#4ade80}
+html body .foctab{table-layout:fixed!important;width:100%!important;min-width:0!important;margin:0 0 10px!important}
+html body .foctab th,html body .foctab td{padding:9px 10px!important;font-size:14px!important;letter-spacing:0!important;text-transform:none!important;white-space:normal!important;text-align:left!important;width:auto!important}
+html body .foctab th:first-child,html body .foctab td:first-child{width:36%!important}
+html body .foctab th{border-bottom:0!important;box-shadow:none!important}
