@@ -48,4 +48,8 @@ function confronta(A,B){if(!B.r.length)return A;if(!A.r.length)return B;A.c=A.c|
   B.r.forEach(b=>{if(!b.d)return;let a=A.r.find(x=>x.d===b.d);if(!a){a=A.r.find(x=>!x.d&&x[giu]===b[giu]);if(a){a.d=b.d;a.dub=["d"]}else if(!A.r.some(x=>x[giu]===b[giu])){b.dub=["d"];A.r.push(b)}return}
     for(const k of["pos","gr","st","best","gap"]){if(a[k]==null&&b[k]!=null&&!(k==="gap"&&a.giri))a[k]=b[k],(a.dub=a.dub||[]).push(k);else if(b[k]!=null&&a[k]!=null&&a[k]!==b[k])(a.dub=a.dub||[]).push(k)}if(!a.giri&&b.giri&&a.gap==null)a.giri=b.giri});
   A.r.sort((x,y)=>(x[giu]??99)-(y[giu]??99));return A}
-async function leggiFoto(files,TAG,prog){const w=await lettore(prog),R=[];for(let i=0;i<files.length;i++){const L=[];for(const W of[2600,2150]){prog&&prog({status:"foto",i,n:files.length});const c=await prepara(files[i],W);const{data}=await w.recognize(c);L.push(interpreta(data.text,TAG))}R.push(confronta(...L))}return R}
+async function leggiFoto(files,TAG,prog){const w=await lettore(prog),R=[];for(let i=0;i<files.length;i++){const una=async W=>{prog&&prog({status:"foto",i,n:files.length});const c=await prepara(files[i],W);const{data}=await w.recognize(c);return interpreta(data.text,TAG)};
+    const a=await una(2600),b=await una(2150),B=Object.fromEntries(b.r.filter(x=>x.d).map(x=>[x.d,{...x}])),o=confronta(a,b);
+    /* spareggio: se due letture su tre danno lo stesso valore vince quello e il campo non è più incerto */
+    if(o.r.some(x=>x.dub)){for(const W of[3000,1900]){if(!o.r.some(x=>x.dub&&x.dub.length))break;const c=await una(W);o.r.forEach(x=>{const y=c.r.find(q=>q.d===x.d),z=B[x.d];if(!x.dub||!y)return;x.dub=x.dub.filter(k=>{if(k==="d")return false;if(y[k]==null)return true;if(y[k]===x[k])return false;if(z&&y[k]===z[k]){x[k]=y[k];return false}return true})})}}
+    R.push(o)}return R}

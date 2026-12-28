@@ -11,8 +11,11 @@
 App dal 27/12/2026 al posto di Front Office NBA (salvata nel ramo `archivio-nba`). Due fratelli, `Panno27` (P1) e `AlbaF193` (P2), giocano a F1 25 (stagione 2026) su PS5 contro il computer. Le auto definitive le dirà l'utente (Impostazioni → Auto). Nome "Paddock" e icona provvisori.
 
 ## File (nessuna costruzione: si modificano direttamente)
-- `dati.js` piloti, squadre, circuiti, punti, prima gara di Imola letta dalle foto (posizioni 15-22 mancanti).
-- `leggi.js` lettura foto sul telefono (Tesseract in `lettura/`): due passate a grandezze diverse, i campi che non coincidono diventano gialli. Provata su risultati gara e griglia; schermata qualifiche mai vista.
-- `app.js` dati (`localStorage` `f1_dati`), calcoli (`calc`), schermate (`VI`), revisione, condivisione (link `#g=`, codice, file), menu a ventaglio.
+- `dati.js` piloti, squadre, circuiti, punti.
+- `leggi.js` lettura foto sul telefono (Tesseract in `lettura/`): due passate a grandezze diverse più spareggio; i campi ancora incerti diventano gialli. Provata su risultati gara e griglia; schermata qualifiche mai vista.
+- `app.js` dati (`localStorage` `f1_dati`), calcoli (`calc`), schermate (`VI`), revisione, condivisione (link `#g=`, codice, file).
 - `news.js` articoli automatici. `stile.css` grafica. `sw.js` uso senza rete.
+- Menu (28/12): solo barra in basso con 5 voci dirette, ogni destinazione in un solo posto: Classifiche (Piloti, Costruttori, Statistiche, Confronto) · Gare (calendario+risultati+carica foto) · Home · News · Altro. La Home parla del campionato, non della sfida tra fratelli.
+- Scuderie: stemma nostro (colore + sigla, `bad`), non i loghi ufficiali; l'utente può mettere una propria immagine per squadra (`f1_loghi`, solo sul telefono).
+- Classifica azzerata il 28/12 (dati versione 2, copia in `f1_dati_prima`); da lì in poi i dati degli utenti non si toccano.
 - Punti: gara 25-18-15-12-10-8-6-4-2-1, sprint 8…1, nessun punto per il giro veloce.

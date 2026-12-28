@@ -1,6 +1,6 @@
 /* PADDOCK · funziona anche senza rete. A ogni pubblicazione aumentare CACHE e i ?v= dei file cambiati. */
-const CACHE="paddock-v10",LETT="paddock-lettura-1";
-const BASE=["./","index.html","stile.css?v=10","dati.js?v=10","leggi.js?v=10","app.js?v=10","news.js?v=10","manifest.webmanifest","icone/paddock-180-v1.png","icone/paddock-192-v1.png","font/titillium-web-latin-400-normal.woff2","font/titillium-web-latin-600-normal.woff2","font/titillium-web-latin-700-normal.woff2","font/titillium-web-latin-900-normal.woff2"];
+const CACHE="paddock-v11",LETT="paddock-lettura-1";
+const BASE=["./","index.html","stile.css?v=11","dati.js?v=11","leggi.js?v=11","app.js?v=11","news.js?v=11","manifest.webmanifest","icone/paddock-180-v1.png","icone/paddock-192-v1.png","font/titillium-web-latin-400-normal.woff2","font/titillium-web-latin-600-normal.woff2","font/titillium-web-latin-700-normal.woff2","font/titillium-web-latin-900-normal.woff2"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x!==LETT&&/^(front-office-|paddock-)/.test(x)).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);if(u.origin!==location.origin)return;
