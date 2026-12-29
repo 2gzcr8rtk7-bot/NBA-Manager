@@ -8,7 +8,7 @@
 - Niente loghi ufficiali F1/squadre: grafica propria ispirata alle schermate TV (nero, rosso, Titillium).
 
 ## Cos'è
-App dal 27/12/2026 al posto di Front Office NBA (salvata nel ramo `archivio-nba`). Due fratelli, `Panno27` (P1) e `AlbaF193` (P2), giocano a F1 25 (stagione 2026) su PS5 contro il computer. Le auto definitive le dirà l'utente (Impostazioni → Auto). Nome "Paddock" e icona provvisori.
+App dal 27/12/2026 al posto di Front Office NBA (salvata nel ramo `archivio-nba`). Due fratelli, `Panno27` (P1) e `AlbaF193` (P2), giocano a F1 25 (stagione 2026) su PS5 contro il computer. Le auto definitive le dirà l'utente (Impostazioni → Auto). Nome "Paddock" provvisorio. Icona nostra v4 (semaforo + pista, senza scritta, 29/12): il 29/12 l'utente ha mandato un logo con il marchio ufficiale F1, non usato.
 
 ## File (nessuna costruzione: si modificano direttamente)
 - `dati.js` piloti, squadre, circuiti, punti.
@@ -20,3 +20,4 @@ App dal 27/12/2026 al posto di Front Office NBA (salvata nel ramo `archivio-nba`
 - Classifica azzerata il 28/12 (dati versione 2, copia in `f1_dati_prima`); da lì in poi i dati degli utenti non si toccano.
 - Punti: gara 25-18-15-12-10-8-6-4-2-1, sprint 8…1, nessun punto per il giro veloce.
 - Sigla di AlbaF193 (P2): sempre `DAN` (scelta dall'utente il 28/12), fissa in `cod()`.
+- Pagina ferma (29/12): scorre solo `#main` (`scorri()`), mai la finestra; la barra in basso è fissa e si crea una volta sola. Non usare `scrollTo`/`scrollY` della finestra.
